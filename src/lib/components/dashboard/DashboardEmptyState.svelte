@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { Plus } from 'lucide-svelte';
 	import pairDeviceIllustration from '$lib/assets/illustrations/pair-device.svg?raw';
@@ -35,7 +36,7 @@
 		onclick={() => deviceState.openPairingModal()}
 	>
 		<Plus size={16} aria-hidden="true" />
-		Pair Device
+		{t('Pair Device')}
 	</button>
 
 	<button

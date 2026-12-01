@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { portal } from '$lib/utils/portal';
 	import { modalLock } from '$lib/utils/modalLock';
 	import { X, ArrowRight } from 'lucide-svelte';
@@ -65,7 +66,7 @@
 				type="button"
 				class="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
 				onclick={dismiss}
-				aria-label="Dismiss"
+				aria-label={t('Dismiss')}
 			>
 				<X size={16} />
 			</button>
@@ -100,7 +101,7 @@
 				onclick={learnMore}
 				class="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-[0.875rem] font-medium text-white transition-all duration-100 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] active:bg-primary/80"
 			>
-				<span>Learn more</span>
+				<span>{t('Learn more')}</span>
 				<ArrowRight size={14} aria-hidden="true" />
 			</button>
 		</div>

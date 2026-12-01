@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { Search, X, CornerDownLeft, ArrowUp, ArrowDown, Clock, Sparkles } from 'lucide-svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -10,7 +11,7 @@
 	import { MODEL_SETTINGS } from '$lib/types/settings';
 	import { modalLock } from '$lib/utils/modalLock';
 	import { portal } from '$lib/utils/portal';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import type { FuseResultMatch } from 'fuse.js';
 
 	interface DisplayResult {
@@ -269,7 +270,7 @@
 		class="fixed inset-x-0 top-0 z-[70] mx-auto w-full max-w-xl touch-none md:top-[12vh] md:px-4"
 		role="dialog"
 		aria-modal="true"
-		aria-label="Search settings"
+		aria-label={t('Search settings')}
 		tabindex="-1"
 		onkeydown={handleTab}
 		use:portal
@@ -315,7 +316,7 @@
 				{/if}
 				<button
 					class="rounded-md border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)] px-1.5 py-0.5 text-[0.6875rem] font-medium text-[var(--sl-text-3)] transition-all duration-100 hover:text-[var(--sl-text-1)] active:scale-[0.92] active:bg-[var(--sl-bg-subtle)]"
-					aria-label="Close"
+					aria-label={t('Close')}
 					onclick={() => searchState.close()}
 				>
 					esc
@@ -403,7 +404,7 @@
 									class="text-[0.6875rem] text-[var(--sl-text-3)] transition-all duration-100 hover:text-[var(--sl-text-1)] active:scale-[0.94] active:opacity-80"
 									onclick={() => searchState.clearHistory()}
 								>
-									Clear
+									{t('Clear')}
 								</button>
 							</div>
 							<ul class="mt-2 flex flex-col">

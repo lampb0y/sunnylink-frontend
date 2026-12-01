@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { authState, logtoClient } from '$lib/logto/auth.svelte';
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { goto } from '$lib/sunnyconf/navigation';
+	import { authState, localSession } from '$lib/sunnyconf/session.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { checkDeviceStatus } from '$lib/api/device';
 	import MyDevicesSkeleton from './MyDevicesSkeleton.svelte';
@@ -39,7 +40,7 @@
 		allDevicesHydrated = true;
 
 		(async () => {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) return;
 			const list = deviceState.pairedDevices.slice();
 			const detailTasks = list
@@ -97,7 +98,7 @@
 	}
 
 	async function retryDevice(device: any) {
-		const token = await logtoClient?.getIdToken();
+		const token = await localSession?.getIdToken();
 		if (!token) return;
 		await checkDeviceStatus(device.device_id, token, true);
 	}
@@ -164,14 +165,16 @@
 		{#if devices.length === 0}
 			<!-- API returned but no devices — true empty state -->
 			<div class="flex flex-col items-center justify-center py-16 text-center">
-				<p class="text-sm text-[var(--sl-text-2)]">No devices connected</p>
-				<p class="mt-1 text-xs text-[var(--sl-text-3)]">Pair a sunnypilot device to get started.</p>
+				<p class="text-sm text-[var(--sl-text-2)]">{t('No devices connected')}</p>
+				<p class="mt-1 text-xs text-[var(--sl-text-3)]">
+					{t('Pair a sunnypilot device to get started.')}
+				</p>
 				<button
 					class="btn mt-6 gap-2 border-[var(--sl-border)] bg-[var(--sl-bg-elevated)] text-[var(--sl-text-1)] transition-all duration-100 btn-sm hover:bg-[var(--sl-bg-subtle)] active:scale-[0.97] active:bg-[var(--sl-bg-elevated)]"
 					onclick={() => deviceState.openPairingModal()}
 				>
 					<Plus size={16} />
-					Pair Device
+					{t('Pair Device')}
 				</button>
 			</div>
 		{:else}
@@ -180,7 +183,7 @@
 					<h1
 						class="text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)]"
 					>
-						My Devices
+						{t('My Devices')}
 					</h1>
 					<p class="mt-1 text-[0.8125rem] text-[var(--sl-text-2)]">
 						{devices.length} device{devices.length === 1 ? '' : 's'}
@@ -252,8 +255,8 @@
 									<span
 										in:scale={{ duration: 150, start: 0.5 }}
 										class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white"
-										aria-label="Selected device"
-										title="Selected device"
+										aria-label={t('Selected device')}
+										title={t('Selected device')}
 									>
 										<Check size={12} aria-hidden="true" />
 									</span>
@@ -269,7 +272,7 @@
 				</div>
 			{/snippet}
 
-			<div class="flex flex-col gap-3" role="list" aria-label="Device list">
+			<div class="flex flex-col gap-3" role="list" aria-label={t('Device list')}>
 				{#each sortedDevices as device (device.device_id)}
 					{@render deviceCard(device)}
 				{/each}
@@ -287,7 +290,7 @@
 				<p
 					class="text-sm text-[var(--sl-text-3)] transition-colors group-hover:text-[var(--sl-text-2)]"
 				>
-					Pair New Device
+					{t('Pair New Device')}
 				</p>
 			</button>
 		{/if}

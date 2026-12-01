@@ -2,6 +2,11 @@
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { X, ArrowLeft } from 'lucide-svelte';
+	import { invalidate } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
+	import { deviceState } from '$lib/stores/device.svelte';
+	import { pair } from '$lib/sunnyconf/connection';
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { portal } from '$lib/utils/portal';
 
 	let { open = $bindable(false), deviceType = $bindable(null) } = $props<{
@@ -11,6 +16,29 @@
 
 	let step = $state(1); // 1: Select Device, 2: Instructions
 	let selectedDeviceType = $state<'c3' | 'c4' | null>(null);
+
+	let address = $state('');
+	let pin = $state('');
+	let pending = $state(false);
+	let error = $state('');
+
+	async function submit(event: SubmitEvent) {
+		event.preventDefault();
+		if (pending) return;
+		pending = true;
+		error = '';
+		try {
+			const device = await pair(address, pin.trim());
+			deviceState.setSelectedDevice(device.id);
+			await invalidate('app:devices');
+			close();
+			await goto('/dashboard');
+		} catch (failure) {
+			error = failure instanceof Error ? failure.message : 'device_error';
+		} finally {
+			pending = false;
+		}
+	}
 
 	$effect(() => {
 		if (open && deviceType) {
@@ -23,6 +51,8 @@
 
 	function close() {
 		open = false;
+		pin = '';
+		error = '';
 		// Reset state after exit animation completes
 		setTimeout(() => {
 			step = 1;
@@ -147,8 +177,10 @@
 			class="absolute inset-0 bg-[var(--sl-overlay)]"
 			in:fade={{ duration: 400, easing: cubicOut }}
 			out:fade={{ duration: 250 }}
-			onclick={close}
-			aria-label="Close modal"
+			onclick={() => {
+				if (!pending) close();
+			}}
+			aria-label={t('Close modal')}
 		></button>
 
 		<div
@@ -167,17 +199,19 @@
 							<button
 								class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-2)] hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)]"
 								onclick={back}
-								title="Back"
+								title={t('Back')}
 							>
 								<ArrowLeft size={20} />
 							</button>
 						{/if}
-						<h3 class="text-lg font-semibold text-[var(--sl-text-1)]">Pair New Device</h3>
+						<h3 class="text-lg font-semibold text-[var(--sl-text-1)]">{t('Pair New Device')}</h3>
 					</div>
 					<button
 						class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-2)] hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)]"
-						onclick={close}
-						aria-label="Close"
+						onclick={() => {
+							if (!pending) close();
+						}}
+						aria-label={t('Close')}
 					>
 						<X size={20} />
 					</button>
@@ -194,7 +228,7 @@
 						{#if step === 1}
 							<div class="space-y-4">
 								<p class="text-sm text-[var(--sl-text-2)]">
-									Select your comma device model to see pairing instructions.
+									{t('Select your comma device model to see pairing instructions.')}
 								</p>
 
 								<div class="grid gap-4 sm:grid-cols-2">
@@ -228,49 +262,43 @@
 								</div>
 							</div>
 						{:else if step === 2}
-							<div class="space-y-6">
-								<!-- GIF Display -->
-								<div class="overflow-hidden rounded-xl border border-[var(--sl-border)] bg-black">
-									{#if selectedDeviceType === 'c3'}
-										<!-- svelte-ignore a11y_img_redundant_alt -->
-										<img
-											src="/pair_c3.gif"
-											alt="Pairing instructions for comma 3X"
-											class="h-auto w-full object-contain"
-										/>
-									{:else if selectedDeviceType === 'c4'}
-										<!-- svelte-ignore a11y_img_redundant_alt -->
-										<img
-											src="/pair_c4.gif"
-											alt="Pairing instructions for comma four"
-											class="h-auto w-full object-contain"
-										/>
-									{/if}
-								</div>
-
-								<div class="rounded-xl bg-blue-500/10 p-4">
-									<ol class="list-inside list-decimal space-y-2 text-sm text-[var(--sl-text-2)]">
-										<li>Note: <strong>Wi-Fi</strong> is NOT required for pairing.</li>
-										<li>
-											Go to <strong class="text-[var(--sl-text-1)]">Settings &gt; sunnylink</strong>
-											on your device.
-										</li>
-										<li>
-											Tap on
-											{#if selectedDeviceType === 'c4'}
-												<strong class="text-[var(--sl-text-1)]">Pair</strong>
-											{:else}
-												<strong class="text-[var(--sl-text-1)]">Not Paired</strong>
-											{/if}
-											(or <strong class="text-[var(--sl-text-1)]">Paired</strong>
-											if adding another user).
-										</li>
-										<li>
-											Scan the <strong>QR code</strong> shown on your device screen.
-										</li>
-									</ol>
-								</div>
-							</div>
+							<form class="space-y-4" onsubmit={submit}>
+								<p class="text-sm text-[var(--sl-text-2)]">
+									{t(
+										'Connect both devices to the same network and enter the pairing code set in the comma device settings.'
+									)}
+								</p>
+								<label class="flex flex-col gap-1.5 text-sm">
+									{t('Device address')}
+									<input
+										class="input w-full"
+										bind:value={address}
+										required
+										placeholder="192.168.1.42:8765"
+										autocapitalize="none"
+										spellcheck="false"
+										disabled={pending}
+									/>
+								</label>
+								<label class="flex flex-col gap-1.5 text-sm">
+									{t('Pairing code')}
+									<input
+										class="input w-full"
+										bind:value={pin}
+										type="password"
+										inputmode="numeric"
+										autocomplete="off"
+										required
+										disabled={pending}
+									/>
+								</label>
+								{#if error}<p role="alert" class="text-sm text-error">
+										{t(error.startsWith('Failed') ? 'sunnyconf_unreachable' : error)}
+									</p>{/if}
+								<button type="submit" class="btn w-full btn-primary" disabled={pending}
+									>{t(pending ? 'Connecting…' : 'Connect')}</button
+								>
+							</form>
 						{/if}
 					</div>
 				{/key}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { decodeParamValue } from '$lib/utils/device';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { preferences } from '$lib/stores/preferences.svelte';
@@ -104,7 +105,7 @@
 				<div
 					class="rounded-full border border-purple-500/50 bg-[var(--sl-bg-surface)] px-2 py-0.5 text-xs font-bold tracking-wider text-purple-600 uppercase dark:text-purple-400"
 				>
-					Advanced
+					{t('Advanced')}
 				</div>
 			</div>
 		{/if}
@@ -123,15 +124,15 @@
 						<span
 							class="ml-2 rounded bg-primary/20 px-1.5 py-0.5 text-xs font-bold tracking-wider text-primary uppercase"
 						>
-							Modified
+							{t('Modified')}
 						</span>
 					{/if}
 				</h3>
 				<span class="text-xs font-bold tracking-wider text-[var(--sl-text-3)] uppercase">
 					{#if displayValue === true}
-						Enabled
+						{t('Enabled')}
 					{:else}
-						Disabled
+						{t('Disabled')}
 					{/if}
 				</span>
 			</span>
@@ -142,7 +143,8 @@
 			{#if (decodedDefaultValue !== undefined && decodedDefaultValue !== null && !isLoading) || unit}
 				<p class="mt-2 text-xs text-[var(--sl-text-3)]">
 					{#if decodedDefaultValue !== undefined && decodedDefaultValue !== null && !isLoading}
-						Default: {options
+						{t('Default:')}
+						{options
 							? options.find((o) => String(o.value) === String(decodedDefaultValue))?.label ||
 								decodedDefaultValue
 							: decodedDefaultValue}
@@ -151,7 +153,7 @@
 						{#if decodedDefaultValue !== undefined && decodedDefaultValue !== null && !isLoading}
 							<span class="mx-1.5 opacity-50">|</span>
 						{/if}
-						<span>Unit: {unit}</span>
+						<span>{t('Unit:')} {unit}</span>
 					{/if}
 				</p>
 			{/if}
@@ -189,7 +191,7 @@
 				<div
 					class="rounded-full border border-purple-500/50 bg-[var(--sl-bg-surface)] px-2 py-0.5 text-xs font-bold tracking-wider text-purple-600 uppercase dark:text-purple-400"
 				>
-					Advanced
+					{t('Advanced')}
 				</div>
 			</div>
 		{/if}
@@ -208,7 +210,7 @@
 						<span
 							class="ml-2 rounded bg-primary/20 px-1.5 py-0.5 text-xs font-bold tracking-wider text-primary uppercase"
 						>
-							Modified
+							{t('Modified')}
 						</span>
 					{/if}
 				</h3>
@@ -220,7 +222,8 @@
 			{#if (decodedDefaultValue !== undefined && decodedDefaultValue !== null && !isLoading) || unit}
 				<p class="mt-2 text-xs text-[var(--sl-text-3)]">
 					{#if decodedDefaultValue !== undefined && decodedDefaultValue !== null && !isLoading}
-						Default: {options
+						{t('Default:')}
+						{options
 							? options.find((o) => String(o.value) === String(decodedDefaultValue))?.label ||
 								decodedDefaultValue
 							: isJson
@@ -235,7 +238,7 @@
 						{#if decodedDefaultValue !== undefined && decodedDefaultValue !== null && !isLoading}
 							<span class="mx-1.5 opacity-50">|</span>
 						{/if}
-						<span>Unit: {unit}</span>
+						<span>{t('Unit:')} {unit}</span>
 					{/if}
 				</p>
 			{/if}

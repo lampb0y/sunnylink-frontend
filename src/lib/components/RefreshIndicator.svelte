@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { statusPolling } from '$lib/stores/statusPolling.svelte';
 	import { formatRelativeTime } from '$lib/utils/time';
 	import { RefreshCw } from 'lucide-svelte';
@@ -49,7 +50,7 @@
 			onclick={handleRefresh}
 			disabled={statusPolling.isRefreshing}
 			aria-disabled={statusPolling.isRefreshing}
-			aria-label="Refresh device status"
+			aria-label={t('Refresh device status')}
 			title="Refresh now"
 		>
 			{#if statusPolling.isRefreshing}

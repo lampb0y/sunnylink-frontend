@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { Athenav0Client } from '$lib/api/client';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { encodeParamValue } from '$lib/utils/device';
 	import { checkDeviceStatus } from '$lib/api/device';
 	import { Loader2, AlertTriangle } from 'lucide-svelte';
@@ -43,7 +44,7 @@
 		error = null;
 
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 
 			// Prepare payload for OffroadMode
@@ -121,7 +122,7 @@
 			onclick={() => {
 				if (!pushing) open = false;
 			}}
-			aria-label="Close modal"
+			aria-label={t('Close modal')}
 			disabled={pushing}
 		></button>
 		<div
@@ -131,7 +132,7 @@
 			<div class="border-b border-red-500/20 bg-red-500/10 p-6">
 				<div class="flex items-center gap-3 text-red-500">
 					<AlertTriangle size={28} />
-					<h3 class="text-xl font-bold">Enable Always Offroad Mode</h3>
+					<h3 class="text-xl font-bold">{t('Enable Always Offroad Mode')}</h3>
 				</div>
 			</div>
 
@@ -175,7 +176,7 @@
 						/>
 						<span
 							class="label-text pr-1 text-sm leading-relaxed break-words whitespace-normal text-[var(--sl-text-1)]"
-							>I understand the risks and want to proceed</span
+							>{t('I understand the risks and want to proceed')}</span
 						>
 					</label>
 				</div>
@@ -189,7 +190,7 @@
 					onclick={() => (open = false)}
 					disabled={pushing}
 				>
-					Cancel
+					{t('Cancel')}
 				</button>
 				<button
 					class="btn min-w-[140px] transition-transform btn-error active:scale-[0.98] active:brightness-90"
@@ -198,9 +199,9 @@
 				>
 					{#if pushing}
 						<Loader2 size={18} class="mr-2 animate-spin" />
-						Enabling...
+						{t('Enabling...')}
 					{:else}
-						Enable Always Offroad Mode
+						{t('Enable Always Offroad Mode')}
 					{/if}
 				</button>
 			</div>

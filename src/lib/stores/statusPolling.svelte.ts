@@ -1,6 +1,6 @@
 import { checkDeviceStatus } from '$lib/api/device';
 import { deviceState } from '$lib/stores/device.svelte';
-import { logtoClient } from '$lib/logto/auth.svelte';
+import { localSession } from '$lib/sunnyconf/session.svelte';
 
 const STALE_REFRESH_MS = 60_000;
 const STALE_WARN_MS = 240_000;
@@ -19,9 +19,9 @@ async function pollAllDevices(
 	includeOffline: boolean = false
 ) {
 	if (isRefreshing) return;
-	if (!logtoClient) return;
+	if (!localSession) return;
 
-	const token = await logtoClient.getIdToken();
+	const token = await localSession.getIdToken();
 	if (!token) return;
 
 	const allDeviceIds = Object.keys(deviceState.onlineStatuses);

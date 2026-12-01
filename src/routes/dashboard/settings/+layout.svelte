@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
 	import { preferences } from '$lib/stores/preferences.svelte';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { checkDeviceStatus } from '$lib/api/device';
 	import {
 		loadCachedValues,
@@ -117,9 +118,9 @@
 	/** Flush all pending changes to the device via the settings API.
 	 *  Offroad-only items are blocked (not pushed) when the device is onroad. */
 	async function flushPendingChanges(did: string) {
-		if (!logtoClient || pendingChanges.isFlushing(did)) return;
+		if (!localSession || pendingChanges.isFlushing(did)) return;
 
-		const token = await logtoClient.getIdToken();
+		const token = await localSession.getIdToken();
 		if (!token) return;
 
 		const pending = pendingChanges.getByStatus(did, 'pending');
@@ -321,13 +322,13 @@
 	}
 
 	async function handleRetry() {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		retrying = true;
 		retryFailed = false;
 		deviceState.valuesVerifiedThisSession[deviceId] = false;
 		deviceState.valuesStale[deviceId] = true;
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (token) await checkDeviceStatus(deviceId, token, true);
 			const statusAfter = deviceState.onlineStatuses[deviceId];
 			if (statusAfter !== 'online') {
@@ -351,26 +352,27 @@
 				<div class="rounded-full bg-primary/10 p-1.5 text-primary">
 					<Wifi size={16} />
 				</div>
-				<p class="flex-1 text-sm font-medium text-[var(--sl-text-1)]">Device Connection Required</p>
+				<p class="flex-1 text-sm font-medium text-[var(--sl-text-1)]">
+					{t('Device Connection Required')}
+				</p>
 				<button
 					class="btn text-[var(--sl-text-2)] btn-ghost transition-all duration-100 btn-xs active:scale-[0.94] active:bg-[var(--sl-bg-subtle)]"
 					onclick={() => dismissHelp(false)}
 				>
-					Dismiss
+					{t('Dismiss')}
 				</button>
 			</div>
 			<div class="space-y-2 px-4 py-3">
 				<div class="flex gap-2.5">
 					<Shield class="mt-0.5 shrink-0 text-primary" size={16} />
 					<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-						We do <strong class="text-[var(--sl-text-1)]">not</strong> store your device settings on
-						our servers. A direct device connection is required.
+						{t('Settings are read directly from your device over the local network.')}
 					</p>
 				</div>
 				<div class="flex gap-2.5">
 					<Info class="mt-0.5 shrink-0 text-primary" size={16} />
 					<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-						Backups are encrypted with your device's private key. Only your device can decrypt them.
+						{t('Backups are downloaded to your computer as JSON files.')}
 					</p>
 				</div>
 			</div>
@@ -380,7 +382,7 @@
 					class="btn text-[var(--sl-text-2)] btn-ghost transition-all duration-100 btn-xs active:scale-[0.94] active:bg-[var(--sl-bg-subtle)]"
 					onclick={() => dismissHelp(true)}
 				>
-					Don't show again
+					{t("Don't show again")}
 				</button>
 			</div>
 		</div>
@@ -400,12 +402,13 @@
 				<AlertTriangle size={16} class="shrink-0 text-orange-600 dark:text-orange-400" />
 				<div class="flex-1">
 					<p class="text-sm text-orange-800 dark:text-orange-200/80">
-						<span class="font-medium">Connection error</span> — Unable to reach device. Settings may
-						be outdated.
+						<span class="font-medium">{t('Connection error')}</span> — Unable to reach device. Settings
+						may be outdated.
 					</p>
 					{#if lastRetryAt}
 						<p class="mt-0.5 text-[0.6875rem] text-orange-600/60 dark:text-orange-300/50">
-							Checked {formatRelativeTime(lastRetryAt)}
+							{t('Checked')}
+							{formatRelativeTime(lastRetryAt)}
 						</p>
 					{/if}
 				</div>
@@ -414,15 +417,17 @@
 				<div class="flex-1">
 					<p class="text-sm text-amber-800 dark:text-yellow-200/80">
 						{#if retryFailed}
-							<span class="font-medium">Still offline</span> — Device not reachable. Showing cached settings.
+							<span class="font-medium">{t('Still offline')}</span> — Device not reachable. Showing cached
+							settings.
 						{:else}
-							<span class="font-medium">Offline</span> — Showing cached settings. Changes disabled until
-							device is online.
+							<span class="font-medium">{t('Offline')}</span> — Showing cached settings. Changes disabled
+							until device is online.
 						{/if}
 					</p>
 					{#if lastRetryAt}
 						<p class="mt-0.5 text-[0.6875rem] text-amber-600/60 dark:text-yellow-300/50">
-							Checked {formatRelativeTime(lastRetryAt)}
+							{t('Checked')}
+							{formatRelativeTime(lastRetryAt)}
 						</p>
 					{/if}
 				</div>
@@ -436,10 +441,10 @@
 			>
 				{#if retrying}
 					<span class="loading loading-xs loading-spinner"></span>
-					Checking...
+					{t('Checking...')}
 				{:else}
 					<RefreshCw size={14} />
-					Retry
+					{t('Retry')}
 				{/if}
 			</button>
 		</div>

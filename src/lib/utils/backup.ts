@@ -1,7 +1,7 @@
 import { deviceState } from '$lib/stores/device.svelte';
 import { Athenav1Client } from '$lib/api/client';
 import { fetchAllSettings, downloadSettingsBackup } from '$lib/utils/settings';
-import { logtoClient } from '$lib/logto/auth.svelte';
+import { localSession } from '$lib/sunnyconf/session.svelte';
 
 /**
  * Download a settings backup for a device.
@@ -25,7 +25,7 @@ export async function startBackup(deviceId: string, fullRefresh: boolean = false
 	deviceState.startBackup(deviceId);
 
 	try {
-		const token = await logtoClient?.getIdToken();
+		const token = await localSession?.getIdToken();
 		if (!token) throw new Error('Not authenticated');
 
 		const result = await fetchAllSettings(
@@ -90,7 +90,7 @@ export async function retryFailedBackup(): Promise<void> {
 	deviceState.startBackup(deviceId);
 
 	try {
-		const token = await logtoClient?.getIdToken();
+		const token = await localSession?.getIdToken();
 		if (!token) throw new Error('Not authenticated');
 
 		const result = await fetchAllSettings(

@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { Athenav0Client } from '$lib/api/client';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { encodeParamValue, decodeParamValue } from '$lib/utils/device';
 	import { SETTINGS_DEFINITIONS } from '$lib/types/settings';
 	import { Loader2, AlertTriangle, ArrowRight } from 'lucide-svelte';
@@ -68,7 +69,7 @@
 		if (!deviceId || !changes || Object.keys(changes).length === 0) return;
 		fetchingLatest = true;
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) return;
 
 			// We only need to fetch the keys that are changed
@@ -92,7 +93,7 @@
 		error = null;
 
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 
 			// Prepare payload as array of objects
@@ -161,7 +162,7 @@
 			onclick={() => {
 				if (!pushing && !fetchingLatest) open = false;
 			}}
-			aria-label="Close modal"
+			aria-label={t('Close modal')}
 			disabled={pushing || fetchingLatest}
 		></button>
 		<div
@@ -169,7 +170,7 @@
 			transition:fly={{ y: 8, duration: 150, easing: cubicOut, opacity: 0 }}
 		>
 			<div class="border-b border-[var(--sl-border)] bg-[var(--sl-bg-input)] p-6">
-				<h3 class="text-xl font-bold text-[var(--sl-text-1)]">Review Changes</h3>
+				<h3 class="text-xl font-bold text-[var(--sl-text-1)]">{t('Review Changes')}</h3>
 				<p class="mt-1 text-[var(--sl-text-2)]">
 					You are about to push {changeList.length} setting{changeList.length === 1 ? '' : 's'} to
 					{#if alias && alias !== deviceId}
@@ -230,7 +231,7 @@
 					onclick={() => (open = false)}
 					disabled={pushing || fetchingLatest}
 				>
-					Cancel
+					{t('Cancel')}
 				</button>
 				<button
 					class="btn min-w-[120px] transition-all duration-100 btn-primary active:scale-[0.97] active:bg-primary/80 disabled:active:scale-100"

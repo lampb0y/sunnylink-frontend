@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import {
 		EllipsisVertical,
 		Pencil,
@@ -75,7 +76,7 @@
 			? 'relative z-50'
 			: ''}"
 		onclick={toggle}
-		aria-label="Device actions"
+		aria-label={t('Device actions')}
 		aria-haspopup="menu"
 		aria-expanded={open}
 	>
@@ -110,7 +111,7 @@
 					onclick={(e) => handleAction(e, onRename)}
 				>
 					<Pencil size={14} />
-					Rename
+					{t('Rename')}
 				</button>
 				<div class="my-1 border-t border-[var(--sl-border-emphasis)]"></div>
 			{/if}
@@ -118,7 +119,7 @@
 			<div class="px-2.5 pt-1 pb-0.5">
 				<span
 					class="text-[0.6875rem] font-semibold tracking-wider text-[var(--sl-text-3)] uppercase"
-					>Identity</span
+					>{t('Identity')}</span
 				>
 			</div>
 
@@ -185,7 +186,7 @@
 					{:else}
 						<Download size={14} />
 					{/if}
-					Download Backup
+					{t('Download Backup')}
 				</button>
 			{/if}
 
@@ -195,7 +196,8 @@
 					class="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[0.75rem] text-[var(--sl-text-3)]"
 				>
 					<Calendar size={13} />
-					Paired {formatPairedDate(pairedAt)}
+					{t('Paired')}
+					{formatPairedDate(pairedAt)}
 				</div>
 			{/if}
 
@@ -206,7 +208,7 @@
 					onclick={(e) => handleAction(e, onDeregister)}
 				>
 					<Trash2 size={14} />
-					Deregister Device
+					{t('Deregister Device')}
 				</button>
 			{/if}
 		</div>

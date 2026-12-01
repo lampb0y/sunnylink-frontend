@@ -3,7 +3,7 @@
 import { setDeviceParams, fetchSettingsAsync, DeviceRejectionError } from '$lib/api/device';
 import { encodeParamValue, decodeParamValue } from '$lib/utils/device';
 import { deviceState } from '$lib/stores/device.svelte';
-import { logtoClient } from '$lib/logto/auth.svelte';
+import { localSession } from '$lib/sunnyconf/session.svelte';
 import { updateCachedValue } from '$lib/stores/valuesCache';
 import { pushStateStore } from '$lib/stores/pushState.svelte';
 import { driftStore } from '$lib/stores/driftStore.svelte';
@@ -241,7 +241,7 @@ class BatchPushStore {
 		}
 
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) {
 				this.handleDefiniteFailure(
 					deviceId,
@@ -471,7 +471,7 @@ class BatchPushStore {
 
 		// Refresh capabilities so dependent settings update their enablement
 		// (e.g., toggling ICBM updates has_icbm capability → Custom ACC enables)
-		logtoClient?.getIdToken().then((token) => {
+		localSession?.getIdToken().then((token) => {
 			if (token) schemaState.refreshCapabilities(deviceId, token);
 		});
 	}

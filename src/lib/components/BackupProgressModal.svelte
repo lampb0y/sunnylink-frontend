@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import {
 		Loader2,
 		X,
@@ -97,11 +98,11 @@
 				<div class="flex items-center justify-between">
 					<h3 class="text-lg font-semibold text-[var(--sl-text-1)]">
 						{#if hasFailedKeys}
-							Partial Backup
+							{t('Partial Backup')}
 						{:else if deviceState.backupState.isDownloading}
-							Downloading Backup
+							{t('Downloading Backup')}
 						{:else}
-							Backup Status
+							{t('Backup Status')}
 						{/if}
 					</h3>
 					<div class="flex items-center gap-1">
@@ -109,7 +110,7 @@
 							<button
 								onclick={handleClose}
 								class="rounded-lg p-1 text-[var(--sl-text-2)] transition-all duration-100 hover:bg-white/5 hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-white/10"
-								title="Minimize to background"
+								title={t('Minimize to background')}
 							>
 								<Minimize2 size={20} />
 							</button>
@@ -117,7 +118,7 @@
 							<button
 								onclick={handleClose}
 								class="rounded-lg p-1 text-[var(--sl-text-2)] transition-all duration-100 hover:bg-white/5 hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-white/10"
-								title="Close"
+								title={t('Close')}
 							>
 								<X size={20} />
 							</button>
@@ -130,20 +131,20 @@
 				{#if showConfirmStop}
 					<div class="flex flex-col items-center text-center" transition:fade={{ duration: 150 }}>
 						<p class="mb-6 text-[var(--sl-text-2)]">
-							Are you sure you want to stop the backup? Progress will be lost.
+							{t('Are you sure you want to stop the backup? Progress will be lost.')}
 						</p>
 						<div class="flex gap-4">
 							<button
 								class="rounded-lg bg-[var(--sl-bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-slate-600 active:scale-[0.97] active:bg-[var(--sl-bg-subtle)]"
 								onclick={cancelStop}
 							>
-								Cancel
+								{t('Cancel')}
 							</button>
 							<button
 								class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-red-600 active:scale-[0.97] active:bg-red-700"
 								onclick={confirmStop}
 							>
-								Stop Backup
+								{t('Stop Backup')}
 							</button>
 						</div>
 					</div>
@@ -157,7 +158,9 @@
 								<p class="font-medium text-amber-700 dark:text-amber-400">
 									{deviceState.backupState.failedKeys.length} settings could not be fetched
 								</p>
-								<p class="mt-1">You can retry the failed settings or download a partial backup.</p>
+								<p class="mt-1">
+									{t('You can retry the failed settings or download a partial backup.')}
+								</p>
 							</div>
 						</div>
 
@@ -206,7 +209,7 @@
 										onclick={handleRetryFailed}
 									>
 										<RefreshCw size={16} />
-										Retry Failed
+										{t('Retry Failed')}
 									</button>
 								{/if}
 								<button
@@ -214,7 +217,7 @@
 									onclick={handleDownloadPartial}
 								>
 									<Download size={16} />
-									Download Partial
+									{t('Download Partial')}
 								</button>
 							</div>
 							{#if onFullBackup}
@@ -222,7 +225,7 @@
 									class="mt-1 text-xs text-[var(--sl-text-3)] transition-all duration-100 hover:text-[var(--sl-text-2)] active:scale-[0.96] active:opacity-80"
 									onclick={handleFullBackup}
 								>
-									Start new full backup
+									{t('Start new full backup')}
 								</button>
 							{/if}
 						</div>
@@ -253,14 +256,14 @@
 								onclick={handleStop}
 							>
 								<Square size={16} class="fill-current" />
-								Stop Backup
+								{t('Stop Backup')}
 							</button>
 						{:else}
 							<button
 								class="rounded-lg bg-[var(--sl-border)] px-4 py-2 text-sm font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-[#475569] active:scale-[0.97] active:bg-[var(--sl-bg-subtle)]"
 								onclick={handleClose}
 							>
-								Close
+								{t('Close')}
 							</button>
 						{/if}
 					</div>

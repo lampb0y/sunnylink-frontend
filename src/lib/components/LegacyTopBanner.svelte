@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { Info } from 'lucide-svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
 	import { preferences } from '$lib/stores/preferences.svelte';
@@ -50,7 +51,7 @@
 				class="btn text-amber-700 btn-ghost transition-all duration-100 btn-xs hover:bg-amber-500/15 active:scale-[0.94] active:bg-amber-500/25 dark:text-amber-300"
 				onclick={dismissSession}
 			>
-				Dismiss
+				{t('Dismiss')}
 			</button>
 		</div>
 		<div class="px-4 py-3">
@@ -64,14 +65,14 @@
 				class="btn text-amber-700 btn-ghost transition-all duration-100 btn-xs hover:bg-amber-500/15 active:scale-[0.94] active:bg-amber-500/25 dark:text-amber-300"
 				onclick={openLearnMore}
 			>
-				Learn more
+				{t('Learn more')}
 			</button>
 			<button
 				type="button"
 				class="btn text-amber-700 btn-ghost transition-all duration-100 btn-xs hover:bg-amber-500/15 active:scale-[0.94] active:bg-amber-500/25 dark:text-amber-300"
 				onclick={dismissForever}
 			>
-				Don't show again
+				{t("Don't show again")}
 			</button>
 		</div>
 	</div>

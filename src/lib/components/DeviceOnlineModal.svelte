@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { Shield, Info, Wifi } from 'lucide-svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -24,7 +25,7 @@
 	<div
 		role="dialog"
 		aria-modal="true"
-		aria-label="Device connection required"
+		aria-label={t('Device connection required')}
 		class="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-0"
 		use:portal
 		use:modalLock
@@ -33,7 +34,7 @@
 			class="absolute inset-0 bg-[var(--sl-overlay)]"
 			transition:fade={{ duration: 200 }}
 			onclick={handleClose}
-			aria-label="Close modal"
+			aria-label={t('Close modal')}
 		></button>
 		<div
 			class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)] shadow-2xl"
@@ -45,24 +46,23 @@
 						<Wifi size={24} />
 					</div>
 					<h3 class="text-lg font-bold text-[var(--sl-text-1)] sm:text-xl">
-						Device Connection Required
+						{t('Device Connection Required')}
 					</h3>
 				</div>
 			</div>
 
 			<div class="space-y-3 p-4 sm:space-y-4 sm:p-6">
 				<p class="text-sm text-[var(--sl-text-2)] sm:text-base">
-					To configure settings, your device must be online. Here's why:
+					{t("To configure settings, your device must be online. Here's why:")}
 				</p>
 
 				<div class="rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-input)] p-3 sm:p-4">
 					<div class="flex gap-3">
 						<Shield class="shrink-0 text-primary" size={20} />
 						<div>
-							<h4 class="mb-1 font-medium text-[var(--sl-text-1)]">Privacy First</h4>
+							<h4 class="mb-1 font-medium text-[var(--sl-text-1)]">{t('Privacy First')}</h4>
 							<p class="text-sm text-[var(--sl-text-2)]">
-								We do <strong>not</strong> store your device settings on our servers. We require a direct
-								connection to your device to fetch its current configuration.
+								{t('Settings are read directly from your device over the local network.')}
 							</p>
 						</div>
 					</div>
@@ -72,10 +72,9 @@
 					<div class="flex gap-3">
 						<Info class="shrink-0 text-primary" size={20} />
 						<div>
-							<h4 class="mb-1 font-medium text-[var(--sl-text-1)]">Encrypted Backups</h4>
+							<h4 class="mb-1 font-medium text-[var(--sl-text-1)]">{t('Local backups')}</h4>
 							<p class="text-sm text-[var(--sl-text-2)]">
-								While we store backups, they are encrypted with your device's private key. Only your
-								device is able to decrypt them locally.
+								{t('Backups are downloaded to your computer as JSON files.')}
 							</p>
 						</div>
 					</div>
@@ -91,14 +90,16 @@
 						class="checkbox border-slate-500 checkbox-sm checkbox-primary"
 						bind:checked={dontRemind}
 					/>
-					<span class="text-sm text-[var(--sl-text-2)]">Don't remind me again on this browser</span>
+					<span class="text-sm text-[var(--sl-text-2)]"
+						>{t("Don't remind me again on this browser")}</span
+					>
 				</label>
 
 				<button
 					class="btn min-w-[100px] transition-all duration-100 btn-primary active:scale-[0.97] active:bg-primary/80"
 					onclick={handleClose}
 				>
-					Got it
+					{t('Got it')}
 				</button>
 			</div>
 		</div>

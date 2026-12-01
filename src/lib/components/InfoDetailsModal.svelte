@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { Info, X } from 'lucide-svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -68,7 +69,7 @@
 				<button
 					class="ml-2 rounded-lg p-1.5 text-[var(--sl-text-3)] transition-colors hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)]"
 					onclick={close}
-					aria-label="Close"
+					aria-label={t('Close')}
 				>
 					<X size={16} />
 				</button>
@@ -85,7 +86,7 @@
 					class="btn text-[var(--sl-text-2)] btn-ghost transition-transform hover:text-[var(--sl-text-1)] active:scale-[0.98]"
 					onclick={close}
 				>
-					Close
+					{t('Close')}
 				</button>
 			</div>
 		</div>

@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { Athenav0Client } from '$lib/api/client';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { encodeParamValue } from '$lib/utils/device';
 	import { AlertTriangle, Loader2 } from 'lucide-svelte';
 	import { checkDeviceStatus } from '$lib/api/device';
@@ -29,7 +30,7 @@
 		if (!deviceId) return;
 		stopping = true;
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) return;
 
 			// Set OffroadMode to false
@@ -90,7 +91,7 @@
 					aria-hidden="true"
 				/>
 				<p class="text-[0.8125rem] leading-snug text-amber-700 dark:text-amber-300">
-					<span class="font-medium">Always Offroad Mode Active</span>
+					<span class="font-medium">{t('Always Offroad Mode Active')}</span>
 					<span class="text-amber-700/80 dark:text-amber-300/80">
 						• sunnypilot will not engage or enable dashcam recording
 					</span>
@@ -101,13 +102,13 @@
 				onclick={stopForcing}
 				disabled={stopping}
 				class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/15 px-3 text-[0.75rem] font-medium text-amber-700 transition-all duration-100 hover:bg-amber-500/25 focus-visible:outline-2 focus-visible:outline-amber-600 active:scale-[0.96] active:bg-amber-500/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 dark:bg-amber-500/20 dark:text-amber-200 dark:hover:bg-amber-500/30"
-				aria-label="Disable Always Offroad Mode"
+				aria-label={t('Disable Always Offroad Mode')}
 			>
 				{#if stopping}
 					<Loader2 size={12} class="animate-spin" aria-hidden="true" />
-					<span>Disabling…</span>
+					<span>{t('Disabling…')}</span>
 				{:else}
-					<span>Disable</span>
+					<span>{t('Disable')}</span>
 				{/if}
 			</button>
 		</div>

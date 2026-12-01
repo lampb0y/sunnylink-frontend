@@ -2,6 +2,32 @@
 
 Remote management platform for **comma devices running [sunnypilot](https://github.com/sunnypilot/sunnypilot)** - an open-source driver assistance system forked.
 
+## SunnyLink via SunnyConf · 局域网汉化版
+
+This fork uses the original SunnyLink pages, including the dashboard, My Devices, preferences, settings, vehicle, models, and maps. Pair each comma device over its local SunnyConf HTTP API. Chinese is the default interface language. English is available in **Preferences → Language**.
+
+本 fork 沿用原 SunnyLink 的概览、我的设备、偏好设置、参数设置、车型、模型及地图页面。每台 comma 通过自己的 SunnyConf 局域网接口进行配对。界面默认使用简体中文，可在 **偏好设置 → 语言** 切换到英文。新设备参数没有对应译文时会显示设备提供的文案。
+
+1. Install Node.js 22.12+ and run `pnpm install --frozen-lockfile`.
+2. Run `pnpm build:offline`. Open `build-offline/SunnyLink-Offline.html` in your browser.
+3. Open **My Devices → Pair Device**. Enter your comma's private IP or a resolvable `.local` hostname (port `8765` by default) and its SunnyConf pairing code.
+
+1. 安装 Node.js 22.12 或更新版本，然后运行 `pnpm install --frozen-lockfile`。
+2. 运行 `pnpm build:offline`，用浏览器打开 `build-offline/SunnyLink-Offline.html`。
+3. 打开 **我的设备 → 配对设备**，输入局域网 IP 或可解析的 `.local` 主机名（默认端口 `8765`），以及设备上设置的 SunnyConf 配对码。
+
+The browser and comma device must share a local network. If your browser refuses LAN access from a local file, serve a copy named `index.html` with a local HTTP server and open that server's root URL. Pairing tokens are kept in the current browser tab's session storage when available. The pairing code is never saved.
+
+浏览器与 comma 必须处于同一局域网。若浏览器限制本地文件访问局域网，可将 HTML 的副本命名为 `index.html`，用本机 HTTP 服务打开根地址。浏览器允许时，配对令牌保存在当前标签页的会话存储中，配对码不会被保存。
+
+The single file contains the application and map region labels. Model and map data downloads are initiated by the comma device and may require internet access there. Availability of device details and operations depends on the installed [SunnyConf daemon](https://github.com/Falseclock/sunnyconf). The region labels come from the [mapd catalogs](https://github.com/pfeiferj/openpilot-mapd).
+
+单文件包含应用与地图地区名称。设备端实际下载模型和地图数据时可能需要互联网。设备详情与操作以已安装的 SunnyConf 服务所提供的接口为准。地区名称来自原地图页使用的 mapd 目录。
+
+## Upstream project reference
+
+The following describes the upstream SunnyLink service and its original deployment.
+
 ## What It Is
 
 sunnylink is a web-based control center that allows you to remotely manage comma devices running sunnypilot from anywhere in the world. Configure settings, switch driving models, monitor device status, and backup configurations through a secure, modern interface.

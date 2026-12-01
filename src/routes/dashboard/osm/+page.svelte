@@ -1,10 +1,15 @@
 <script lang="ts">
+	import mapNations from '$lib/sunnyconf/map-nations.json';
+	import mapStates from '$lib/sunnyconf/map-states.json';
+	import { getPeer, request } from '$lib/sunnyconf/connection';
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref } from '$lib/sunnyconf/navigation';
 	import { onMount, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { Map as MapIcon, Download, AlertCircle, Loader2, RefreshCw } from 'lucide-svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { setDeviceParams, checkDeviceStatus, fetchSettingsAsync } from '$lib/api/device';
-	import { logtoClient, authState } from '$lib/logto/auth.svelte';
+	import { localSession, authState } from '$lib/sunnyconf/session.svelte';
 	import { decodeParamValue, encodeParamValue } from '$lib/utils/device';
 	import ConfirmationModal from '$lib/components/ConfirmationModal.svelte';
 	import type { OSMRegion } from '$lib/types/osm';
@@ -244,7 +249,7 @@
 		const downloading = isDownloading;
 		if (
 			deviceId &&
-			logtoClient &&
+			localSession &&
 			isOnline &&
 			!downloading &&
 			!untrack(() => osmFetchDone[deviceId])
@@ -254,7 +259,7 @@
 				deviceState.deviceSettings[deviceId]?.some((p: any) => p.key === 'OsmLocationName')
 			);
 			osmFetchDone[deviceId] = true;
-			logtoClient.getIdToken().then((token) => {
+			localSession.getIdToken().then((token) => {
 				if (token) fetchOsmParams(deviceId, token, hasCachedData);
 			});
 		}
@@ -266,7 +271,7 @@
 		if (isDownloading && deviceState.selectedDeviceId) {
 			const deviceId = deviceState.selectedDeviceId;
 			interval = setInterval(() => {
-				logtoClient?.getIdToken().then((token) => {
+				localSession?.getIdToken().then((token) => {
 					if (token) {
 						fetchOsmParams(deviceId, token, true).then(() => {
 							if (localDownloadingOverride) {
@@ -321,15 +326,8 @@
 	async function fetchCountries() {
 		loadingRegions = true;
 		try {
-			const res = await fetch(
-				'https://raw.githubusercontent.com/pfeiferj/openpilot-mapd/main/nation_bounding_boxes.json'
-			);
-			const data = await res.json();
-			countries = Object.entries(data)
-				.map(([k, v]: [string, any]) => ({
-					ref: k,
-					display_name: v.display_name || v.full_name || k
-				}))
+			countries = Object.entries(mapNations)
+				.map(([ref, display_name]) => ({ ref, display_name }))
 				.sort((a, b) => a.display_name.localeCompare(b.display_name));
 		} catch (e) {
 			console.error('Failed to fetch countries', e);
@@ -342,15 +340,8 @@
 	async function fetchStates() {
 		loadingRegions = true;
 		try {
-			const res = await fetch(
-				'https://raw.githubusercontent.com/pfeiferj/openpilot-mapd/main/us_states_bounding_boxes.json'
-			);
-			const data = await res.json();
-			states = Object.entries(data)
-				.map(([k, v]: [string, any]) => ({
-					ref: k,
-					display_name: v.display_name || v.full_name || k
-				}))
+			states = Object.entries(mapStates)
+				.map(([ref, display_name]) => ({ ref, display_name }))
 				.sort((a, b) => a.display_name.localeCompare(b.display_name));
 			states.unshift({ ref: 'All', display_name: 'All states (~6.0 GB)' });
 		} catch (e) {
@@ -361,8 +352,8 @@
 	}
 
 	async function handleSaveAndDownload() {
-		if (!deviceState.selectedDeviceId || !logtoClient) return;
-		const token = await logtoClient.getIdToken();
+		if (!deviceState.selectedDeviceId || !localSession) return;
+		const token = await localSession.getIdToken();
 		if (!token) return;
 
 		localDownloadingOverride = true;
@@ -371,23 +362,34 @@
 			const countryObj = countries.find((c) => c.ref === selectedCountry);
 			const stateObj = states.find((s) => s.ref === selectedState);
 
-			const paramsToSet = [
-				{ key: 'OsmLocationName', value: selectedCountry },
-				{ key: 'OsmLocationTitle', value: countryObj?.display_name || selectedCountry },
-				{ key: 'OsmLocal', value: '1' },
-				{ key: 'OsmDbUpdatesCheck', value: '1' }
-			];
-
+			const peer = getPeer(deviceState.selectedDeviceId);
+			await request(peer, '/maps', {
+				method: 'PUT',
+				body: {
+					countries: [{ ref: selectedCountry, title: countryObj?.display_name ?? selectedCountry }]
+				}
+			});
 			if (selectedCountry === 'US' && stateObj) {
-				paramsToSet.push(
-					{ key: 'OsmStateName', value: selectedState },
-					{ key: 'OsmStateTitle', value: stateObj.display_name }
+				await setDeviceParams(
+					deviceState.selectedDeviceId,
+					[
+						{
+							key: 'OsmStateName',
+							value: encodeParamValue({ key: 'OsmStateName', value: selectedState, type: 'String' })
+						},
+						{
+							key: 'OsmStateTitle',
+							value: encodeParamValue({
+								key: 'OsmStateTitle',
+								value: stateObj.display_name,
+								type: 'String'
+							})
+						}
+					],
+					token
 				);
-			} else {
-				paramsToSet.push({ key: 'OsmStateName', value: '' }, { key: 'OsmStateTitle', value: '' });
 			}
-
-			await setDeviceParams(deviceState.selectedDeviceId, paramsToSet, token);
+			await request(peer, '/actions/osm_update', { method: 'POST' });
 			toast.success('Download started on device');
 		} catch (e) {
 			console.error('Failed to start download', e);
@@ -397,8 +399,8 @@
 	}
 
 	async function handleCheckForUpdates() {
-		if (!deviceState.selectedDeviceId || !logtoClient) return;
-		const token = await logtoClient.getIdToken();
+		if (!deviceState.selectedDeviceId || !localSession) return;
+		const token = await localSession.getIdToken();
 		if (!token) return;
 
 		toast.info('Checking for updates...');
@@ -407,7 +409,12 @@
 		try {
 			await setDeviceParams(
 				deviceState.selectedDeviceId,
-				[{ key: 'OsmDbUpdatesCheck', value: '1' }],
+				[
+					{
+						key: 'OsmDbUpdatesCheck',
+						value: encodeParamValue({ key: 'OsmDbUpdatesCheck', value: true, type: 'Bool' })
+					}
+				],
 				token
 			);
 			toast.success('Update initiated on device');
@@ -418,8 +425,8 @@
 	}
 
 	async function handleDeleteOfflineMaps() {
-		if (!deviceState.selectedDeviceId || !logtoClient) return;
-		const token = await logtoClient.getIdToken();
+		if (!deviceState.selectedDeviceId || !localSession) return;
+		const token = await localSession.getIdToken();
 		if (!token) return;
 
 		clearingCache = true;
@@ -473,18 +480,18 @@
 </script>
 
 <SettingsPageShell
-	title="Maps"
+	title={t('Maps')}
 	description="Manage offline OpenStreetMap data on your device"
 	syncStatus={!loadingOsmParams ? sync.status : undefined}
 	loading={loadingOsmParams}
 	onRefresh={async () => {
 		const did = deviceState.selectedDeviceId;
-		if (!did || !logtoClient) return;
+		if (!did || !localSession) return;
 		// Master invalidation signal — also drives the valuesStale $effect so
 		// the spinner shows "Refreshing..." instantly and consumers re-fetch.
 		deviceState.invalidateAll(did);
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 			await Promise.all([
 				checkDeviceStatus(did, token, true, false),
@@ -503,7 +510,7 @@
 			class="rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-4 py-12 text-center"
 		>
 			<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-3)]">
-				Select a device to manage maps
+				{t('Select a device to manage maps')}
 			</p>
 		</div>
 	{:else if isOffline}
@@ -516,29 +523,29 @@
 				class="rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-4 py-12 text-center"
 			>
 				<p class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
-					Device Offline{selectedDevice?.alias ? `: ${selectedDevice.alias}` : ''}
+					{t('Device Offline')}{selectedDevice?.alias ? `: ${selectedDevice.alias}` : ''}
 				</p>
 				<p class="mt-1 text-[0.75rem] font-[450] text-[var(--sl-text-3)]">
-					Your device needs to be online to manage maps.
+					{t('Your device needs to be online to manage maps.')}
 				</p>
 				<div class="mt-4 flex flex-col items-center gap-3">
 					<button
 						class="btn btn-sm btn-primary"
 						onclick={async () => {
-							if (deviceState.selectedDeviceId && logtoClient) {
-								const token = await logtoClient.getIdToken();
+							if (deviceState.selectedDeviceId && localSession) {
+								const token = await localSession.getIdToken();
 								if (token) await checkDeviceStatus(deviceState.selectedDeviceId, token);
 							}
 						}}
 					>
-						Retry Connection
+						{t('Retry Connection')}
 					</button>
 					{#if devices && devices.length > 1}
 						<a
-							href="/dashboard/devices"
+							href={routeHref('/dashboard/devices')}
 							class="text-[0.8125rem] text-[var(--sl-text-2)] underline decoration-[var(--sl-text-3)]/30 underline-offset-2 hover:text-[var(--sl-text-1)]"
 						>
-							Switch to another device
+							{t('Switch to another device')}
 						</a>
 					{/if}
 				</div>
@@ -548,9 +555,9 @@
 		<div>
 			<!-- ── Current Map Section ──────────────────────────────── -->
 			<div class="px-4">
-				<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">Current Map</p>
+				<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t('Current Map')}</p>
 				<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-					Offline map data downloaded on device
+					{t('Offline map data downloaded on device')}
 				</p>
 			</div>
 
@@ -561,14 +568,14 @@
 					<div class="flex items-center gap-2.5 px-4 py-3.5">
 						<span class="loading loading-xs loading-spinner text-[var(--sl-text-3)]"></span>
 						<span class="text-[0.8125rem] font-[450] text-[var(--sl-text-2)]"
-							>Loading map details...</span
+							>{t('Loading map details...')}</span
 						>
 					</div>
 				{:else if isCheckingStatus && !hasMap}
 					<div class="flex items-center gap-2.5 px-4 py-3.5">
 						<span class="loading loading-xs loading-spinner text-[var(--sl-text-3)]"></span>
 						<span class="text-[0.8125rem] font-[450] text-[var(--sl-text-2)]"
-							>Checking device status...</span
+							>{t('Checking device status...')}</span
 						>
 					</div>
 				{:else if hasMap || isDownloading}
@@ -577,7 +584,7 @@
 							<div>
 								{#if isDownloading && !currentCountryTitle}
 									<p class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
-										Downloading map...
+										{t('Downloading map...')}
 									</p>
 								{:else}
 									<p class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
@@ -593,7 +600,8 @@
 									</p>
 								{:else}
 									<p class="mt-0.5 text-[0.75rem] font-[450] text-[var(--sl-text-3)]">
-										Updated {formatTimeAgo(downloadedDateParam)}
+										{t('Updated')}
+										{formatTimeAgo(downloadedDateParam)}
 									</p>
 								{/if}
 							</div>
@@ -605,7 +613,7 @@
 										class="text-[0.75rem] font-[450] text-[var(--sl-text-2)] transition-colors hover:text-[var(--sl-text-1)]"
 										onclick={handleCheckForUpdates}
 									>
-										Check for Updates
+										{t('Check for Updates')}
 									</button>
 								{/if}
 							</div>
@@ -614,7 +622,7 @@
 				{:else}
 					<div class="px-4 py-8 text-center">
 						<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-3)]">
-							No offline map downloaded on this device
+							{t('No offline map downloaded on this device')}
 						</p>
 					</div>
 				{/if}
@@ -625,7 +633,7 @@
 							onclick={() => (clearCacheModalOpen = true)}
 							disabled={clearingCache}
 						>
-							Delete Offline Maps
+							{t('Delete Offline Maps')}
 						</button>
 					</div>
 				{/if}
@@ -633,9 +641,9 @@
 
 			<!-- ── Download Section: 48px from previous card ──────── -->
 			<div class="mt-12 px-4">
-				<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">Download Map</p>
+				<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t('Download Map')}</p>
 				<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-					Select a region to download for offline use
+					{t('Select a region to download for offline use')}
 				</p>
 			</div>
 
@@ -643,7 +651,7 @@
 				<div class="space-y-4 px-4 py-4">
 					<ComboBox
 						label="Country"
-						placeholder="Select a country"
+						placeholder={t('Select a country')}
 						options={countries.map((c) => ({ value: c.ref, label: c.display_name }))}
 						bind:value={selectedCountry}
 						disabled={isDownloading || loadingRegions}
@@ -652,7 +660,7 @@
 					{#if selectedCountry === 'US'}
 						<ComboBox
 							label="State"
-							placeholder="Select a state"
+							placeholder={t('Select a state')}
 							options={states.map((s) => ({ value: s.ref, label: s.display_name }))}
 							bind:value={selectedState}
 							disabled={isDownloading || loadingRegions}
@@ -661,7 +669,7 @@
 
 					{#if selectedCountry === 'US' && !selectedState}
 						<p class="text-[0.75rem] font-[450] text-[var(--sl-text-3)]">
-							State selection is required for US maps
+							{t('State selection is required for US maps')}
 						</p>
 					{/if}
 				</div>
@@ -669,7 +677,7 @@
 				<div class="border-t border-[var(--sl-border-muted)] px-4 py-3">
 					<div class="flex items-center justify-between">
 						<p class="text-[0.75rem] font-[450] text-[var(--sl-text-3)]">
-							Map downloads can be large (up to several GB)
+							{t('Map downloads can be large (up to several GB)')}
 						</p>
 						<button
 							class="btn btn-sm btn-primary"
@@ -680,10 +688,10 @@
 						>
 							{#if isDownloading}
 								<Loader2 size={14} class="animate-spin" />
-								Downloading...
+								{t('Downloading...')}
 							{:else}
 								<Download size={14} />
-								Download
+								{t('Download')}
 							{/if}
 						</button>
 					</div>
@@ -695,7 +703,7 @@
 
 <ConfirmationModal
 	bind:open={clearCacheModalOpen}
-	title="Delete Offline Maps"
+	title={t('Delete Offline Maps')}
 	message="Are you sure you want to delete all offline maps on this device? This will clear the downloaded map data."
 	confirmText="Delete Offline Maps"
 	variant="danger"

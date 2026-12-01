@@ -1,2 +1,1 @@
-export const prerender = false;
-export const ssr = false;
+// This route uses the client-side application shell.

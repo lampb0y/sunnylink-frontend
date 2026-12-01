@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { ChevronDown, ChevronUp, Check, X } from 'lucide-svelte';
 	import { portal } from '$lib/utils/portal';
 	import { modalLock } from '$lib/utils/modalLock';
@@ -323,7 +324,7 @@
 					? 'bg-[var(--sl-overlay)]'
 					: ''}"
 				onclick={close}
-				aria-label="Close"
+				aria-label={t('Close')}
 			></button>
 		{/if}
 		{#if useBottomSheet}
@@ -353,7 +354,7 @@
 							type="button"
 							onclick={close}
 							class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:bg-[var(--sl-bg-elevated)] focus-visible:outline-none active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
-							aria-label="Close"
+							aria-label={t('Close')}
 						>
 							<X size={16} />
 						</button>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref } from '$lib/sunnyconf/navigation';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { statusPolling } from '$lib/stores/statusPolling.svelte';
 	import { ChevronRight } from 'lucide-svelte';
@@ -52,7 +54,7 @@
 	     Chevron is mobile-hidden and desktop-hover-only — tap affordance is
 	     carried by hover bg + press on mobile. -->
 	<a
-		href="/dashboard/devices/{device.device_id}/details"
+		href={routeHref(`/dashboard/devices/${device.device_id}/details`)}
 		class="group flex items-center gap-3 p-4 transition-colors duration-100 hover:bg-[var(--sl-bg-elevated)]/60 focus-visible:bg-[var(--sl-bg-elevated)]/60 focus-visible:outline-none sm:gap-4 sm:p-5"
 		aria-label="Device details for {alias}"
 	>
@@ -98,7 +100,9 @@
 
 	<dl class="grid grid-cols-3 gap-2 p-4 sm:p-5" aria-label="Device build info">
 		<div class="min-w-0">
-			<dt class="text-[0.6875rem] tracking-wider text-[var(--sl-text-3)] uppercase">Version</dt>
+			<dt class="text-[0.6875rem] tracking-wider text-[var(--sl-text-3)] uppercase">
+				{t('Version')}
+			</dt>
 			<dd class="mt-1 truncate text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
 				{#if !infoLoaded}
 					<span
@@ -112,7 +116,9 @@
 			</dd>
 		</div>
 		<div class="min-w-0">
-			<dt class="text-[0.6875rem] tracking-wider text-[var(--sl-text-3)] uppercase">Branch</dt>
+			<dt class="text-[0.6875rem] tracking-wider text-[var(--sl-text-3)] uppercase">
+				{t('Branch')}
+			</dt>
 			<dd class="mt-1 min-w-0 text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
 				{#if !infoLoaded}
 					<span
@@ -131,7 +137,9 @@
 			</dd>
 		</div>
 		<div class="min-w-0">
-			<dt class="text-[0.6875rem] tracking-wider text-[var(--sl-text-3)] uppercase">Commit</dt>
+			<dt class="text-[0.6875rem] tracking-wider text-[var(--sl-text-3)] uppercase">
+				{t('Commit')}
+			</dt>
 			<dd class="mt-1 truncate text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
 				{#if !infoLoaded}
 					<span

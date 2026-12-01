@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref } from '$lib/sunnyconf/navigation';
 	import {
 		HardDrive,
 		ToggleLeft,
@@ -32,7 +34,7 @@
 			{@const Icon = tile.icon}
 			<li>
 				<a
-					href={tile.href}
+					href={routeHref(tile.href)}
 					class="group flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-2 py-3 text-center transition-all duration-100 hover:border-[var(--sl-text-3)]/40 hover:bg-[var(--sl-bg-elevated)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.97] active:bg-[var(--sl-bg-subtle)] sm:gap-2.5"
 				>
 					<Icon
@@ -41,7 +43,7 @@
 						aria-hidden="true"
 					/>
 					<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
-						{tile.label}
+						{t(tile.label)}
 					</span>
 				</a>
 			</li>

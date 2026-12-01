@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref } from '$lib/sunnyconf/navigation';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-svelte';
 	import { whatsNewStore } from '$lib/stores/whatsNew.svelte';
 	import {
@@ -134,7 +136,7 @@
 
 <div class="mx-auto w-full max-w-2xl xl:max-w-3xl">
 	<a
-		href="/dashboard/whats-new"
+		href={routeHref('/dashboard/whats-new')}
 		class="mb-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[var(--sl-text-2)] transition-colors hover:text-[var(--sl-text-1)] hover:underline"
 	>
 		<ArrowLeft size={14} aria-hidden="true" />
@@ -143,7 +145,7 @@
 
 	{#if fallbackLoading && !topic}
 		<div class="flex items-center justify-center py-20 text-[var(--sl-text-3)]">
-			<Loader2 size={20} class="animate-spin" aria-label="Loading" />
+			<Loader2 size={20} class="animate-spin" aria-label={t('Loading')} />
 		</div>
 	{:else if !topic || fallbackFailed}
 		<div
@@ -154,7 +156,7 @@
 				It may have been removed or is not a sunnylink announcement.
 			</p>
 			<a
-				href="/dashboard/whats-new"
+				href={routeHref('/dashboard/whats-new')}
 				class="mt-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-primary hover:underline"
 			>
 				Back to What's new
@@ -202,7 +204,7 @@
 					</div>
 				{:else}
 					<p class="text-[0.8125rem] text-[var(--sl-text-3)]">
-						No preview available — read the full post on the community forum.
+						{t('No preview available — read the full post on the community forum.')}
 					</p>
 				{/if}
 				<a
@@ -212,12 +214,12 @@
 					onclick={(e) => openOnForum(e, topic)}
 					class="relative mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-[0.9375rem] font-semibold text-white transition-all duration-100 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] active:bg-primary/80"
 				>
-					<span>Read on forum</span>
+					<span>{t('Read on forum')}</span>
 					<ExternalLink size={14} aria-hidden="true" />
 					{#if isUnread}
 						<span
 							class="absolute -top-1 -right-1 inline-flex h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[var(--sl-bg-surface)]"
-							aria-label="Unread announcement"
+							aria-label={t('Unread announcement')}
 						></span>
 					{/if}
 				</a>

@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
 	import { portal } from '$lib/utils/portal';
@@ -125,10 +126,10 @@
 					id="welcome-modal-title"
 					class="text-[1.125rem] font-semibold tracking-[-0.01em] text-[var(--sl-text-1)]"
 				>
-					Welcome to the new sunnylink
+					{t('Welcome to the new sunnylink')}
 				</h2>
 				<p class="mt-2 text-[0.875rem] leading-relaxed text-[var(--sl-text-2)]">
-					A redesigned dashboard and faster device management.
+					{t('A redesigned dashboard and faster device management.')}
 				</p>
 
 				<button
@@ -136,7 +137,7 @@
 					onclick={onGeneralGetStarted}
 					class="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-[0.875rem] font-medium text-white transition-all duration-100 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] active:bg-primary/80"
 				>
-					<span>Get started</span>
+					<span>{t('Get started')}</span>
 					<ArrowRight size={14} aria-hidden="true" />
 				</button>
 			{:else if showNewSchema}
@@ -144,7 +145,7 @@
 					id="welcome-modal-title"
 					class="text-[1.125rem] font-semibold tracking-[-0.01em] text-[var(--sl-text-1)]"
 				>
-					Unlocked: new sunnylink features
+					{t('Unlocked: new sunnylink features')}
 				</h2>
 				<div class="mt-4">
 					<span
@@ -153,7 +154,7 @@
 						New
 					</span>
 					<p class="mt-2 text-[0.875rem] leading-relaxed text-[var(--sl-text-2)]">
-						Smart settings — only what applies to your car.
+						{t('Smart settings — only what applies to your car.')}
 					</p>
 				</div>
 
@@ -162,7 +163,7 @@
 					onclick={onNewSchemaGotIt}
 					class="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-[0.875rem] font-medium text-white transition-all duration-100 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] active:bg-primary/80"
 				>
-					<span>Got it</span>
+					<span>{t('Got it')}</span>
 				</button>
 			{/if}
 		</div>

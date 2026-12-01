@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { Check, ChevronDown, Search, X } from 'lucide-svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { portal } from '$lib/utils/portal';
@@ -154,7 +155,7 @@
 						onkeydown={handleKeydown}
 						type="text"
 						class="w-full rounded-lg bg-[var(--sl-bg-input)] py-2.5 pr-4 pl-9 text-sm text-[var(--sl-text-1)] placeholder-[var(--sl-text-3)] focus:ring-2 focus:ring-primary/50 focus:outline-none"
-						placeholder="Search..."
+						placeholder={t('Search...')}
 					/>
 				</div>
 			</div>
@@ -162,7 +163,9 @@
 			<!-- Options List -->
 			<div class="max-h-60 overflow-y-auto p-1">
 				{#if filteredOptions.length === 0}
-					<div class="px-4 py-3 text-center text-sm text-[var(--sl-text-3)]">No results found</div>
+					<div class="px-4 py-3 text-center text-sm text-[var(--sl-text-3)]">
+						{t('No results found')}
+					</div>
 				{:else}
 					{#each filteredOptions as option (option.value)}
 						<button

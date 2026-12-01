@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { pendingChanges } from '$lib/stores/pendingChanges.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
@@ -172,7 +173,7 @@
 						class="text-xs font-medium text-[var(--sl-text-1)] underline underline-offset-2 transition-all duration-100 hover:no-underline active:scale-[0.94] active:opacity-80"
 						onclick={onRetryFailed}
 					>
-						Retry
+						{t('Retry')}
 					</button>
 				{/if}
 			{/if}
@@ -211,7 +212,7 @@
 				<button
 					class="flex h-11 w-11 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-2)] focus-visible:bg-[var(--sl-bg-subtle)] focus-visible:outline-none active:scale-[0.88] active:bg-[var(--sl-bg-elevated)]"
 					onclick={handleDismissFailed}
-					aria-label="Dismiss"
+					aria-label={t('Dismiss')}
 				>
 					<X size={14} />
 				</button>

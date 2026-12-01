@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { browser } from '$app/environment';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { toast } from 'svelte-sonner';
-	import { authState, logtoClient } from '$lib/logto/auth.svelte';
+	import { authState, localSession } from '$lib/sunnyconf/session.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { AlertTriangle } from 'lucide-svelte';
 	import DashboardSkeleton from './DashboardSkeleton.svelte';
@@ -136,7 +137,7 @@
 		// Master invalidation signal — keeps every page in lock-step with the
 		// header refresh: settings/models/osm re-fetch on next reactive pass.
 		deviceState.invalidateAll(selectedDevice.device_id);
-		const token = await logtoClient?.getIdToken();
+		const token = await localSession?.getIdToken();
 		if (!token) return;
 		const { checkDeviceStatus } = await import('$lib/api/device');
 		await checkDeviceStatus(selectedDevice.device_id, token, true);
@@ -184,7 +185,7 @@
 						/>
 						<div class="min-w-0 flex-1">
 							<p class="text-[0.875rem] font-medium">
-								Device offline{offlineSince ? ` — last seen ${offlineSince}` : ''}
+								{t('Device offline')}{offlineSince ? ` — last seen ${offlineSince}` : ''}
 							</p>
 							<p class="mt-0.5 text-[0.75rem] text-[var(--sl-text-2)]">
 								{offlineSubtitle}
@@ -194,9 +195,9 @@
 							type="button"
 							class="shrink-0 rounded-md border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-2.5 py-1 text-[0.75rem] font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.96] active:bg-[var(--sl-bg-subtle)]"
 							onclick={handleRefreshStatus}
-							aria-label="Refresh device status"
+							aria-label={t('Refresh device status')}
 						>
-							Refresh
+							{t('Refresh')}
 						</button>
 					</div>
 				{/key}

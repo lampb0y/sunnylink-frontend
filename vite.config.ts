@@ -7,7 +7,12 @@ import { readFileSync } from 'node:fs';
 
 const pkgVersion = JSON.parse(readFileSync('./package.json', 'utf-8')).version;
 
+const singleFile = process.env.VITE_SINGLE_FILE === '1';
+
 export default defineConfig({
+	build: singleFile
+		? { modulePreload: false, assetsInlineLimit: Number.MAX_SAFE_INTEGER }
+		: undefined,
 	define: {
 		__APP_VERSION__: JSON.stringify(pkgVersion)
 	},
@@ -27,6 +32,7 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit(),
 		VitePWA({
+			disable: singleFile,
 			registerType: 'autoUpdate',
 			manifestFilename: 'manifest.json',
 			manifest: {

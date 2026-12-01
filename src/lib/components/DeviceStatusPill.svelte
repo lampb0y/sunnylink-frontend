@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { afterNavigate } from '$app/navigation';
 	import { portal } from '$lib/utils/portal';
 	import { modalLock } from '$lib/utils/modalLock';
 	import { deviceState } from '$lib/stores/device.svelte';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { checkDeviceStatus } from '$lib/api/device';
 	import { Athenav0Client } from '$lib/api/client';
 	import { encodeParamValue } from '$lib/utils/device';
@@ -279,7 +280,7 @@
 		if (!deviceId) return;
 		refreshing = true;
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (token) await checkDeviceStatus(deviceId, token, true);
 		} catch (e) {
 			console.error('Failed to refresh device status', e);
@@ -292,7 +293,7 @@
 		if (!deviceId) return;
 		stoppingForce = true;
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) return;
 			const payload = [
 				{
@@ -348,7 +349,7 @@
 		// page re-fetches against the new onroad state without manual reload.
 		deviceState.invalidateAll(deviceId);
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (token) await checkDeviceStatus(deviceId, token, true);
 		} catch {
 			/* ignore */
@@ -400,7 +401,7 @@
 		bind:this={triggerEl}
 		onclick={togglePopover}
 		class="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 transition-all duration-100 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none active:scale-[0.92] active:brightness-95 {pillState.bgClass} {pillState.borderClass}"
-		aria-label="Device status: {pillState.label}, click to view details"
+		aria-label="{t('Device status:')} {t(pillState.label)}, click to view details"
 		aria-expanded={popoverOpen}
 		aria-haspopup="dialog"
 	>
@@ -409,7 +410,7 @@
 			class:animate-pulse={pillState.pulse}
 		></span>
 		<span class="text-[0.75rem] leading-none font-medium {pillState.textClass}">
-			{pillState.label}
+			{t(pillState.label)}
 		</span>
 		<LegacyDeviceBadge {deviceId} variant="dot" className="ml-0.5" />
 		<ChevronDown
@@ -440,7 +441,7 @@
 			class="z-[9999] rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] p-1.5 shadow-sm"
 			style={menuStyle}
 			role="dialog"
-			aria-label="Device status details"
+			aria-label={t('Device status details')}
 		>
 			<div class="px-2.5 pt-2 pb-2">
 				<div class="flex items-center justify-between">
@@ -451,7 +452,7 @@
 						onclick={refreshStatus}
 						disabled={refreshing}
 						class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md bg-[var(--sl-bg-elevated)]/40 text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:bg-[var(--sl-bg-elevated)] focus-visible:outline-none active:scale-[0.88] active:bg-[var(--sl-bg-subtle)] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
-						aria-label="Refresh status"
+						aria-label={t('Refresh status')}
 					>
 						{#if refreshing}
 							<span class="loading loading-spinner text-primary" style="width: 14px; height: 14px;"
@@ -466,7 +467,7 @@
 						class="block h-[6px] w-[6px] shrink-0 rounded-full {pillState.dotClass}"
 						class:animate-pulse={pillState.pulse}
 					></span>
-					<span>{pillState.label}</span>
+					<span>{t(pillState.label)}</span>
 					{#if deviceTypeName}
 						<span class="text-[var(--sl-text-3)]">&middot;</span>
 						<Monitor size={11} class="shrink-0 text-[var(--sl-text-3)]" />
@@ -493,7 +494,7 @@
 			<div class="space-y-0.5 px-1">
 				{#if mayBeOnline}
 					<div class="flex min-h-[28px] items-center justify-between rounded-md px-1.5 py-1">
-						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">Network</span>
+						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">{t('Network')}</span>
 						{#if telemetry}
 							<span class="text-[0.75rem] text-[var(--sl-text-2)]">
 								{formatNetworkType(telemetry.networkType)}
@@ -513,7 +514,7 @@
 						disabled={!branchName}
 						aria-label={branchName ? `Copy branch ${branchName}` : 'Loading branch'}
 					>
-						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">Branch</span>
+						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">{t('Branch')}</span>
 						<span class="flex w-[160px] items-center justify-end gap-1.5 leading-none">
 							{#if !branchName}
 								<span class="h-3 w-20 animate-pulse rounded bg-[var(--sl-bg-elevated)]"></span>
@@ -522,7 +523,7 @@
 									class="flex shrink-0 items-center gap-1 text-[0.6875rem] text-emerald-600 dark:text-emerald-400"
 								>
 									<Check size={12} class="shrink-0" />
-									Copied
+									{t('Copied')}
 								</span>
 							{:else}
 								<span
@@ -555,7 +556,7 @@
 						disabled={!softwareVersion}
 						aria-label={softwareVersion ? `Copy version ${softwareVersion}` : 'Loading version'}
 					>
-						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">Version</span>
+						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">{t('Version')}</span>
 						<span class="flex w-[160px] items-center justify-end gap-1.5 leading-none">
 							{#if !softwareVersion}
 								<span class="h-3 w-20 animate-pulse rounded bg-[var(--sl-bg-elevated)]"></span>
@@ -564,7 +565,7 @@
 									class="flex shrink-0 items-center gap-1 text-[0.6875rem] text-emerald-600 dark:text-emerald-400"
 								>
 									<Check size={12} class="shrink-0" />
-									Copied
+									{t('Copied')}
 								</span>
 							{:else}
 								<span class="text-[0.75rem] text-[var(--sl-text-2)]">{softwareVersion}</span>
@@ -583,7 +584,7 @@
 						disabled={!commitHash}
 						aria-label={commitHash ? `Copy commit ${commitHash}` : 'Loading commit'}
 					>
-						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">Commit</span>
+						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">{t('Commit')}</span>
 						<span class="flex w-[160px] items-center justify-end gap-1.5 leading-none">
 							{#if !commitHash}
 								<span class="h-3 w-16 animate-pulse rounded bg-[var(--sl-bg-elevated)]"></span>
@@ -592,7 +593,7 @@
 									class="flex shrink-0 items-center gap-1 text-[0.6875rem] text-emerald-600 dark:text-emerald-400"
 								>
 									<Check size={12} class="shrink-0" />
-									Copied
+									{t('Copied')}
 								</span>
 							{:else}
 								<span class="font-mono text-[0.75rem] text-[var(--sl-text-2)]">{commitHash}</span>
@@ -606,7 +607,8 @@
 				{/if}
 				{#if lastSeen || mayBeOnline}
 					<div class="flex min-h-[28px] items-center justify-between rounded-md px-1.5 py-1">
-						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">Last seen</span>
+						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]">{t('Last seen')}</span
+						>
 						{#if lastSeen}
 							<!-- Force re-render every 10s via statusPolling tick -->
 							{#key statusPolling.tickCounter}
@@ -627,7 +629,7 @@
 				{:else if onlineStatus === 'offline' && !lastSeen}
 					<div>
 						<span class="text-[0.75rem] leading-none text-[var(--sl-text-3)]"
-							>Device is not connected</span
+							>{t('Device is not connected')}</span
 						>
 					</div>
 				{/if}
@@ -643,11 +645,11 @@
 						: undefined}
 					role="switch"
 					aria-checked={isForceOffroad}
-					aria-label="Always Offroad Mode"
+					aria-label={t('Always Offroad Mode')}
 					class="group flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors focus-visible:bg-[var(--sl-bg-elevated)] focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
 				>
 					<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]"
-						>Always Offroad Mode</span
+						>{t('Always Offroad Mode')}</span
 					>
 					<span
 						aria-hidden="true"
@@ -677,7 +679,7 @@
 				<div
 					class="px-1 pb-0.5 text-[0.6875rem] font-semibold tracking-wider text-[var(--sl-text-3)] uppercase"
 				>
-					sunnylink Device ID
+					{t('sunnylink Device ID')}
 				</div>
 				<button
 					onclick={copyDeviceId}
@@ -690,7 +692,7 @@
 							class="flex shrink-0 items-center gap-1 text-[0.6875rem] text-emerald-600 dark:text-emerald-400"
 						>
 							<Check size={12} class="shrink-0" />
-							Copied
+							{t('Copied')}
 						</span>
 					{:else}
 						<Copy

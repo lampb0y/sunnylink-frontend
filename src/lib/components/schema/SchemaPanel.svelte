@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import SchemaItemRenderer from './SchemaItemRenderer.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
@@ -176,7 +177,7 @@
 										<Tooltip text={sectionReasons.join('. ')}>
 											<span
 												class="bright-badge rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-400"
-												>Unavailable</span
+												>{t('Unavailable')}</span
 											>
 										</Tooltip>
 									{/if}
