@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref } from '$lib/sunnyconf/navigation';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { statusPolling } from '$lib/stores/statusPolling.svelte';
 	import { formatRelativeTime } from '$lib/utils/time';
@@ -103,7 +105,7 @@
 
 <section
 	class="mb-4 overflow-hidden rounded-xl border border-y border-r border-l-[3px] border-y-[var(--sl-border)] border-r-[var(--sl-border)] bg-[var(--sl-bg-surface)] {stripColor}"
-	aria-label="Device identity"
+	aria-label={t('Device identity')}
 	aria-busy={isLoading ? 'true' : undefined}
 >
 	<div class="flex items-start gap-3 px-4 py-3">
@@ -121,11 +123,11 @@
 				{/if}
 				<div class="ml-auto shrink-0">
 					<a
-						href="/dashboard/devices"
+						href={routeHref('/dashboard/devices')}
 						class="flex items-center gap-1 rounded-md px-2 py-1 text-[0.75rem] text-[var(--sl-text-2)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:bg-[var(--sl-bg-elevated)] focus-visible:outline-none active:scale-[0.96] active:bg-[var(--sl-bg-subtle)]"
-						aria-label="Change selected device"
+						aria-label={t('Change selected device')}
 					>
-						<span>Change device</span>
+						<span>{t('Change device')}</span>
 						<ArrowRight size={12} class="shrink-0" />
 					</a>
 				</div>
@@ -138,7 +140,7 @@
 				{@render row('Commit', commit, true, isLoading)}
 				{@render row('Network', networkType, false, isLoading)}
 				<div class="flex items-center gap-3">
-					<span class="w-16 shrink-0 text-[0.75rem] text-[var(--sl-text-3)]">Last seen</span>
+					<span class="w-16 shrink-0 text-[0.75rem] text-[var(--sl-text-3)]">{t('Last seen')}</span>
 					{#key statusPolling.tickCounter}
 						{#if lastSeen}
 							<span class="value-fade-in text-[0.75rem] text-[var(--sl-text-2)]"
@@ -152,11 +154,11 @@
 					{/key}
 				</div>
 				<div class="flex items-center gap-3 sm:col-span-2">
-					<span class="w-16 shrink-0 text-[0.75rem] text-[var(--sl-text-3)]">Device ID</span>
+					<span class="w-16 shrink-0 text-[0.75rem] text-[var(--sl-text-3)]">{t('Device ID')}</span>
 					<button
 						onclick={copyDeviceId}
 						class="group flex min-h-[28px] flex-1 items-center justify-between gap-2 rounded-md px-1 py-0.5 transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] focus-visible:bg-[var(--sl-bg-elevated)] focus-visible:outline-none active:scale-[0.98] active:bg-[var(--sl-bg-subtle)]"
-						aria-label="Copy device ID {deviceId}"
+						aria-label="{t('Copy device ID')} {deviceId}"
 					>
 						<span class="truncate font-mono text-[0.75rem] text-[var(--sl-text-2)]">{deviceId}</span
 						>
@@ -165,7 +167,7 @@
 								class="flex shrink-0 items-center gap-1 text-[0.6875rem] text-emerald-600 dark:text-emerald-400"
 							>
 								<Check size={11} class="shrink-0" />
-								Copied
+								{t('Copied')}
 							</span>
 						{:else}
 							<Copy

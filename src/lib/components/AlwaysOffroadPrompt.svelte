@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { AlertTriangle } from 'lucide-svelte';
 	import ForceOffroadModal from '$lib/components/ForceOffroadModal.svelte';
@@ -34,7 +35,7 @@
 			aria-hidden="true"
 		/>
 		<div class="min-w-0 flex-1">
-			<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">Car is Onroad</p>
+			<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">{t('Car is Onroad')}</p>
 			<p class="mt-0.5 text-[0.75rem] leading-snug text-[var(--sl-text-2)]">
 				Some settings require Always Offroad Mode to take effect. Switch the device to Always
 				Offroad Mode if you need to edit them now.
@@ -47,7 +48,7 @@
 			title={engaged ? 'Disengage sunnypilot first' : undefined}
 			onclick={() => (modalOpen = true)}
 		>
-			Enable Always Offroad Mode
+			{t('Enable Always Offroad Mode')}
 		</button>
 	</div>
 {/if}

@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { untrack } from 'svelte';
 	import { decodeParamValue, encodeParamValue } from '$lib/utils/device';
-	import { authState, logtoClient } from '$lib/logto/auth.svelte';
+	import { authState, localSession } from '$lib/sunnyconf/session.svelte';
 	import { Athenav0Client } from '$lib/api/client';
 	import { checkDeviceStatus, fetchSettingsAsync, fetchDeviceMessage } from '$lib/api/device';
 	import { isModelManifest, type ModelBundle } from '$lib/types/models';
@@ -132,7 +133,7 @@
 	$effect(() => {
 		if (
 			deviceId &&
-			logtoClient &&
+			localSession &&
 			!schemaState.schemas[deviceId] &&
 			!schemaState.loading[deviceId] &&
 			!schemaState.schemaUnavailable[deviceId]
@@ -142,9 +143,9 @@
 	});
 
 	async function loadSchema() {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 			const gitCommit = deviceState.deviceValues[deviceId]?.['GitCommit'] as string | undefined;
 			await schemaState.loadSchema(deviceId, token, gitCommit);
@@ -155,8 +156,8 @@
 
 	// Model-gated settings (custom_model_active) change with the active bundle
 	async function refreshCapabilities() {
-		if (!deviceId || !logtoClient) return;
-		const token = await logtoClient.getIdToken();
+		if (!deviceId || !localSession) return;
+		const token = await localSession.getIdToken();
 		if (token) await schemaState.refreshCapabilities(deviceId, token);
 	}
 
@@ -363,12 +364,12 @@
 	let lastRetryAt = $state<Date | null>(null);
 
 	async function handleRetry() {
-		if (!deviceState.selectedDeviceId || !logtoClient) return;
+		if (!deviceState.selectedDeviceId || !localSession) return;
 		retrying = true;
 		// Reset verification so sync indicator shows "Refreshing..." during retry
 		deviceState.valuesVerifiedThisSession[deviceState.selectedDeviceId] = false;
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (token) await checkDeviceStatus(deviceState.selectedDeviceId, token, true);
 			lastRetryAt = new Date();
 			// If still offline/error after retry
@@ -536,7 +537,7 @@
 			untrack(() => {
 				const status = deviceState.onlineStatuses[deviceId];
 				if (status === undefined || status === 'offline') {
-					logtoClient?.getIdToken().then((token) => {
+					localSession?.getIdToken().then((token) => {
 						if (token && deviceState.selectedDeviceId === deviceId) {
 							checkDeviceStatus(deviceId, token);
 						}
@@ -733,7 +734,7 @@
 
 	async function fetchModelsForDevice(silent = false) {
 		if (isFetchingModels) return;
-		const client = logtoClient;
+		const client = localSession;
 		if (!client) return;
 		const did = deviceState.selectedDeviceId;
 		if (!did) return;
@@ -996,8 +997,8 @@
 	}
 
 	async function recheckStatus() {
-		if (!deviceState.selectedDeviceId || !logtoClient) return;
-		const token = await logtoClient.getIdToken();
+		if (!deviceState.selectedDeviceId || !localSession) return;
+		const token = await localSession.getIdToken();
 		if (token) {
 			await checkDeviceStatus(deviceState.selectedDeviceId, token);
 			await fetchModelsForDevice();
@@ -1005,12 +1006,12 @@
 	}
 
 	async function refreshModels() {
-		if (!logtoClient || !deviceState.selectedDeviceId) return;
+		if (!localSession || !deviceState.selectedDeviceId) return;
 		const refreshDid = deviceState.selectedDeviceId;
 
 		try {
 			loadingModels = true;
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (refreshDid !== deviceState.selectedDeviceId) return;
 
 			const chestnut = deviceState.deviceTelemetry[refreshDid]?.chestnutPresent ?? false;
@@ -1062,7 +1063,7 @@
 	}
 
 	async function pushModelToDevice(bundle: ModelBundle, type: 'qcom' | 'chestnut') {
-		if (!logtoClient) return;
+		if (!localSession) return;
 		if (!deviceState.selectedDeviceId) return;
 		const currentShortName =
 			type === 'chestnut' ? currentBigModelShortName : currentSmallModelShortName;
@@ -1076,7 +1077,7 @@
 			sendingModelType = type;
 
 			// Pre-push check: Verify device is offroad via fresh getMessage
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 
 			const deviceMessage = await fetchDeviceMessage(deviceState.selectedDeviceId, token);
@@ -1145,7 +1146,7 @@
 				},
 				body: params,
 				headers: {
-					Authorization: `Bearer ${await logtoClient.getIdToken()}`
+					Authorization: `Bearer ${await localSession.getIdToken()}`
 				}
 			});
 
@@ -1210,7 +1211,7 @@
 	}
 
 	async function clearModelsCache() {
-		if (!logtoClient || !deviceState.selectedDeviceId) return;
+		if (!localSession || !deviceState.selectedDeviceId) return;
 
 		try {
 			clearingCache = true;
@@ -1232,7 +1233,7 @@
 					}
 				],
 				headers: {
-					Authorization: `Bearer ${await logtoClient.getIdToken()}`
+					Authorization: `Bearer ${await localSession.getIdToken()}`
 				}
 			});
 			toast.success('Models cache cleared successfully!');
@@ -1246,14 +1247,14 @@
 	}
 
 	async function cancelDownload() {
-		if (!logtoClient || !deviceState.selectedDeviceId) return;
+		if (!localSession || !deviceState.selectedDeviceId) return;
 		// downloads by index
 		if (dualModelSupport === false) return;
 		if (downloadingRef === undefined) return;
 		const did = deviceState.selectedDeviceId;
 
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 
 			// Clear the download ref on the device to cancel download
@@ -1344,17 +1345,17 @@
 </script>
 
 <SettingsPageShell
-	title="Models"
+	title={t('Models')}
 	description="Manage and switch driving models & related settings for your device."
 	syncStatus={qcomModelList || chestnutModelList ? sync.status : undefined}
 	loading={!!(loadingModels || isCheckingStatus) && !(qcomModelList || chestnutModelList)}
 	onRefresh={async () => {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		// Master invalidation signal — also drives the valuesStale $effect so
 		// the spinner shows "Refreshing..." instantly and consumers re-fetch.
 		deviceState.invalidateAll(deviceId);
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 			await Promise.all([
 				checkDeviceStatus(deviceId, token, true, false),
@@ -1386,15 +1387,15 @@
 					/>
 				</svg>
 			</div>
-			<h3 class="text-xl font-semibold text-[var(--sl-text-1)]">No Device Selected</h3>
-			<p class="mt-2 text-[var(--sl-text-2)]">Select a device to view available models.</p>
+			<h3 class="text-xl font-semibold text-[var(--sl-text-1)]">{t('No Device Selected')}</h3>
+			<p class="mt-2 text-[var(--sl-text-2)]">{t('Select a device to view available models.')}</p>
 		</div>
 	{:else if (loadingModels || isCheckingStatus) && !(qcomModelList || chestnutModelList)}
 		<div class="animate-pulse space-y-6">
 			{#if isCheckingStatus}
 				<div class="flex items-center gap-2 text-[var(--sl-text-2)]">
 					<span class="loading loading-sm loading-spinner"></span>
-					<span>Checking device status...</span>
+					<span>{t('Checking device status...')}</span>
 				</div>
 			{/if}
 			<div class="h-12 w-full rounded bg-[var(--sl-bg-elevated)]"></div>
@@ -1413,13 +1414,14 @@
 					<AlertTriangle size={16} class="shrink-0 text-orange-600 dark:text-orange-400" />
 					<div class="flex-1">
 						<p class="text-sm text-orange-800 dark:text-orange-200/80">
-							<span class="font-medium">Connection error</span> — {deviceState.lastErrorMessages[
-								deviceState.selectedDeviceId || ''
-							] || 'Unable to reach device.'} Showing cached models.
+							<span class="font-medium">{t('Connection error')}</span> — {deviceState
+								.lastErrorMessages[deviceState.selectedDeviceId || ''] || 'Unable to reach device.'}
+							{t('Showing cached models.')}
 						</p>
 						{#if lastRetryAt}
 							<p class="mt-0.5 text-[0.6875rem] text-orange-600/60 dark:text-orange-300/50">
-								Checked {formatRelativeTime(lastRetryAt)}
+								{t('Checked')}
+								{formatRelativeTime(lastRetryAt)}
 							</p>
 						{/if}
 					</div>
@@ -1428,16 +1430,17 @@
 					<div class="flex-1">
 						<p class="text-sm text-amber-800 dark:text-yellow-200/80">
 							{#if retryFailed}
-								<span class="font-medium">Still offline</span> — Device not reachable. Showing cached
-								models.
+								<span class="font-medium">{t('Still offline')}</span> — Device not reachable. Showing
+								cached models.
 							{:else}
-								<span class="font-medium">Offline</span> — Showing cached models. Changes disabled until
-								device is online.
+								<span class="font-medium">{t('Offline')}</span> — Showing cached models. Changes disabled
+								until device is online.
 							{/if}
 						</p>
 						{#if lastRetryAt}
 							<p class="mt-0.5 text-[0.6875rem] text-amber-600/60 dark:text-yellow-300/50">
-								Checked {formatRelativeTime(lastRetryAt)}
+								{t('Checked')}
+								{formatRelativeTime(lastRetryAt)}
 							</p>
 						{/if}
 					</div>
@@ -1451,10 +1454,10 @@
 				>
 					{#if retrying}
 						<span class="loading loading-xs loading-spinner"></span>
-						Checking...
+						{t('Checking...')}
 					{:else}
 						<RefreshCw size={14} />
-						Retry
+						{t('Retry')}
 					{/if}
 				</button>
 			</div>
@@ -1462,7 +1465,7 @@
 		<div>
 			{#if activeModelCards.length > 0}
 				<div class="mt-2 flex items-center justify-between gap-3 px-4">
-					<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">Active Models</p>
+					<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t('Active Models')}</p>
 					<button
 						class="btn shrink-0 border border-[var(--sl-border)] text-[var(--sl-text-2)] btn-ghost transition-all duration-100 btn-xs hover:border-[var(--sl-border)] hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)] active:scale-[0.94] active:bg-[var(--sl-bg-subtle)] disabled:active:scale-100"
 						onclick={() => (clearCacheModalOpen = true)}
@@ -1471,9 +1474,9 @@
 					>
 						{#if clearingCache}
 							<span class="loading loading-xs loading-spinner"></span>
-							Clearing...
+							{t('Clearing...')}
 						{:else}
-							Clear Models Cache
+							{t('Clear Models Cache')}
 						{/if}
 					</button>
 				</div>
@@ -1486,12 +1489,12 @@
 						{#if sendingModelType === card.type}
 							<div class="flex items-center gap-2 text-xs text-[var(--sl-text-2)]">
 								<span class="loading loading-xs loading-spinner"></span>
-								Sending...
+								{t('Sending...')}
 							</div>
 						{:else if downloading}
 							<div class="flex items-center gap-3 text-xs text-[var(--sl-text-2)]">
 								<span class="loading loading-xs loading-spinner"></span>
-								Downloading
+								{t('Downloading')}
 								{#if dualModelSupport !== false}
 									<button
 										class="text-[0.75rem] text-[var(--sl-text-2)] transition-all duration-100 hover:text-red-600 active:scale-[0.94] active:opacity-80 disabled:opacity-40 disabled:active:scale-100 dark:hover:text-red-400"
@@ -1499,7 +1502,7 @@
 										disabled={sendingModel}
 										title="Cancel the download and clear the download ref on the device"
 									>
-										Cancel Download
+										{t('Cancel Download')}
 									</button>
 								{/if}
 							</div>
@@ -1514,7 +1517,7 @@
 								disabled={sendingModel}
 								title={!isOffroad ? 'Device must be offroad' : undefined}
 							>
-								Reset to Default
+								{t('Reset to Default')}
 							</button>
 						{/if}
 					{/snippet}
@@ -1565,7 +1568,7 @@
 			{/if}
 
 			<div class="mt-12 px-4">
-				<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">Available Models</p>
+				<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t('Available Models')}</p>
 			</div>
 
 			<div
@@ -1581,7 +1584,7 @@
 							: 'border-transparent text-[var(--sl-text-3)] hover:text-[var(--sl-text-2)]'}"
 						onclick={() => switchModelTab('qcom')}
 					>
-						Small Models
+						{t('Small Models')}
 					</button>
 					{#if dualModelSupport !== false}
 						<button
@@ -1591,7 +1594,7 @@
 								: 'border-transparent text-[var(--sl-text-3)] hover:text-[var(--sl-text-2)]'}"
 							onclick={() => switchModelTab('chestnut')}
 						>
-							Big Models
+							{t('Big Models')}
 						</button>
 					{/if}
 					<span class="ml-auto pb-2.5 text-[0.75rem] text-[var(--sl-text-3)]">
@@ -1602,7 +1605,7 @@
 					<div class="relative">
 						<input
 							type="text"
-							placeholder="Search models..."
+							placeholder={t('Search models...')}
 							class="w-full rounded-lg border-none bg-[var(--sl-bg-input)] py-2 pr-9 pl-9 text-[0.8125rem] text-[var(--sl-text-1)] placeholder:text-[var(--sl-text-3)] focus:ring-1 focus:ring-[var(--sl-border)] focus:outline-none"
 							bind:value={searchQuery}
 						/>
@@ -1616,7 +1619,7 @@
 								onclick={() => {
 									searchQuery = '';
 								}}
-								aria-label="Clear search"
+								aria-label={t('Clear search')}
 							>
 								<X size={14} />
 							</button>
@@ -1634,7 +1637,7 @@
 							{#if searchQuery}
 								No models available matching "{searchQuery}"
 							{:else}
-								No models available
+								{t('No models available')}
 							{/if}
 						</div>
 					{:else}
@@ -1717,7 +1720,7 @@
 														{#if favKeyState === 'pending'}
 															<span
 																class="inline-flex items-center rounded-full bg-amber-500/15 px-1.5 py-[3px] text-[0.625rem] leading-none font-semibold text-amber-700 dark:text-amber-400"
-																>Pending</span
+																>{t('Pending')}</span
 															>
 														{:else if isFavSyncing}
 															<span class="loading loading-xs loading-spinner text-primary"></span>
@@ -1774,11 +1777,11 @@
 															<div class="min-w-0 flex-1">
 																<div class="flex max-w-xs flex-col gap-1.5 text-xs">
 																	<div class="flex items-baseline justify-between">
-																		<span class="text-[var(--sl-text-3)]">Short Name</span>
+																		<span class="text-[var(--sl-text-3)]">{t('Short Name')}</span>
 																		<span class="text-[var(--sl-text-2)]">{model.short_name}</span>
 																	</div>
 																	<div class="flex items-baseline justify-between">
-																		<span class="text-[var(--sl-text-3)]">Build Date</span>
+																		<span class="text-[var(--sl-text-3)]">{t('Build Date')}</span>
 																		<span class="text-[var(--sl-text-2)]"
 																			>{model.build_time
 																				? new Date(model.build_time).toLocaleDateString(undefined, {
@@ -1794,7 +1797,7 @@
 														</div>
 														{#if !isOffroad}
 															<p class="mt-3 text-xs text-amber-700 dark:text-amber-400">
-																Device is onroad. Models cannot be changed while driving.
+																{t('Device is onroad. Models cannot be changed while driving.')}
 															</p>
 														{/if}
 														<div class="mt-4 flex items-center gap-3">
@@ -1813,7 +1816,7 @@
 																		stroke-linecap="round"
 																		stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg
 																	>
-																	Active
+																	{t('Active')}
 																</div>
 															{:else}
 																<button
@@ -1825,9 +1828,9 @@
 																>
 																	{#if sendingModel}
 																		<span class="loading mr-1 loading-xs loading-spinner"></span>
-																		Activating...
+																		{t('Activating...')}
 																	{:else}
-																		Activate
+																		{t('Activate')}
 																	{/if}
 																</button>
 															{/if}
@@ -1879,7 +1882,9 @@
 							items: modelSettingItems.map(settingToSchemaItem)
 						}}
 						<div class="mt-12 px-4">
-							<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">Model Settings</p>
+							<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">
+								{t('Model Settings')}
+							</p>
 						</div>
 						<div class="mt-3">
 							<SchemaPanel
@@ -1907,7 +1912,7 @@
 
 <ConfirmationModal
 	bind:open={resetModalOpen}
-	title="Reset to Default Model"
+	title={t('Reset to Default Model')}
 	message={dualModelSupport === false
 		? 'Are you sure you want to reset to the default driving model? This will clear the active bundle on the device.'
 		: `Are you sure you want to reset to the default ${
@@ -1921,7 +1926,7 @@
 
 <ConfirmationModal
 	bind:open={clearCacheModalOpen}
-	title="Clear Models Cache"
+	title={t('Clear Models Cache')}
 	message="Are you sure you want to clear the models cache on this device? This will remove all downloaded models except the active one."
 	confirmText="Clear Models Cache"
 	variant="danger"

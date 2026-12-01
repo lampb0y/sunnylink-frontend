@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { themeState, type ThemePreference } from '$lib/stores/theme.svelte';
 	import { Sun, Moon, Monitor } from 'lucide-svelte';
 
@@ -24,7 +25,7 @@
 		fillWidth ? 'w-full' : 'inline-flex'
 	]}
 	role="group"
-	aria-label="Theme"
+	aria-label={t('Theme')}
 >
 	{#each options as opt}
 		{@const isActive = themeState.preference === opt.value}

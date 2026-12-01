@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { portal } from '$lib/utils/portal';
 	import { cubicOut } from 'svelte/easing';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import {
 		Upload,
 		ArrowRight,
@@ -29,7 +30,7 @@
 	} from '$lib/utils/settings';
 	import { Athenav1Client } from '$lib/api/client';
 	import { checkDeviceStatus } from '$lib/api/device';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { decodeParamValue } from '$lib/utils/device';
 	import { SETTINGS_DEFINITIONS } from '$lib/types/settings';
 	import type { DeviceAuthResponseModel } from '../../sunnylink/types';
@@ -78,7 +79,7 @@
 	let isCheckingStatus = $state(false);
 
 	async function handleRecheckStatus() {
-		const token = await logtoClient?.getIdToken();
+		const token = await localSession?.getIdToken();
 		if (!token) return;
 
 		isCheckingStatus = true;
@@ -212,7 +213,7 @@
 		// Start standard backup
 		deviceState.startBackup(deviceId);
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 
 			const currentValues = deviceState.deviceValues[deviceId] || {};
@@ -296,7 +297,7 @@
 	async function handleSourceSelection() {
 		if (!ms.sourceDeviceId) return;
 
-		const token = await logtoClient?.getIdToken();
+		const token = await localSession?.getIdToken();
 		if (!token) return;
 
 		// Trigger background fetch
@@ -318,7 +319,7 @@
 		let comparing = true;
 
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 
 			// Fetch ALL settings from target to ensure we have latest values
@@ -473,7 +474,7 @@
 			in:fade={{ duration: 400, easing: cubicOut }}
 			out:fade={{ duration: 250 }}
 			onclick={close}
-			aria-label="Close modal"
+			aria-label={t('Close modal')}
 		></button>
 
 		<div
@@ -493,7 +494,7 @@
 						{:else if ms.type === 'new'}
 							New Migration
 						{:else}
-							Resume Migration
+							{t('Resume Migration')}
 						{/if}
 					</h3>
 					<div class="flex items-center gap-1">
@@ -509,7 +510,7 @@
 						<button
 							class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-2)] transition-all duration-100 hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-elevated)]"
 							onclick={close}
-							aria-label="Close"
+							aria-label={t('Close')}
 						>
 							<X size={20} />
 						</button>
@@ -581,7 +582,7 @@
 											<RotateCcw size={24} />
 										</div>
 										<div>
-											<h4 class="font-medium text-[var(--sl-text-1)]">Resume Migration</h4>
+											<h4 class="font-medium text-[var(--sl-text-1)]">{t('Resume Migration')}</h4>
 											<p class="mt-1 text-xs text-[var(--sl-text-2)]">
 												Restore settings from a backup file.
 											</p>
@@ -614,7 +615,7 @@
 												{:else}
 													<RefreshCw size={12} />
 												{/if}
-												Recheck Status
+												{t('Recheck Status')}
 											</button>
 										</div>
 									</div>
@@ -656,7 +657,8 @@
 													<span
 														class="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 dark:text-emerald-600"
 													>
-														<Wifi size={12} /> Online
+														<Wifi size={12} />
+														{t('Online')}
 													</span>
 												</button>
 											{/each}
@@ -739,7 +741,7 @@
 									class="btn text-[var(--sl-text-2)] btn-ghost transition-all duration-100 hover:text-[var(--sl-text-1)] active:scale-[0.97] active:bg-[var(--sl-bg-subtle)]"
 									onclick={() => goToStep(1)}
 								>
-									Back
+									{t('Back')}
 								</button>
 							</div>
 						{:else if ms.step === 3}
@@ -771,14 +773,16 @@
 										class="rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)]/30 p-4"
 									>
 										<div class="mb-4 flex items-center justify-between">
-											<h5 class="font-medium text-[var(--sl-text-1)]">Select Target Device</h5>
+											<h5 class="font-medium text-[var(--sl-text-1)]">
+												{t('Select Target Device')}
+											</h5>
 										</div>
 
 										{#if targetDevices.length === 0}
 											<div
 												class="rounded-lg bg-[var(--sl-bg-surface)] p-4 text-center text-[var(--sl-text-2)]"
 											>
-												No online devices found.
+												{t('No online devices found.')}
 											</div>
 										{:else}
 											<div class="grid max-h-48 gap-3 overflow-y-auto">
@@ -808,7 +812,8 @@
 														<span
 															class="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 dark:text-emerald-600"
 														>
-															<Wifi size={12} /> Online
+															<Wifi size={12} />
+															{t('Online')}
 														</span>
 													</button>
 												{/each}
@@ -829,7 +834,8 @@
 											disabled={!ms.targetDeviceId}
 											onclick={handleTargetSelection}
 										>
-											Next <ArrowRight size={18} class="ml-2" />
+											{t('Next')}
+											<ArrowRight size={18} class="ml-2" />
 										</button>
 									</div>
 								</div>
@@ -838,7 +844,7 @@
 								<div class="flex flex-col space-y-4">
 									<div class="text-center">
 										<h4 class="text-lg font-medium text-[var(--sl-text-1)]">
-											Select Target Device
+											{t('Select Target Device')}
 										</h4>
 										<div class="mt-1 flex items-center justify-center gap-2">
 											<p class="text-[var(--sl-text-2)]">
@@ -849,7 +855,7 @@
 												onclick={handleRecheckStatus}
 											>
 												<RefreshCw size={12} />
-												Recheck Status
+												{t('Recheck Status')}
 											</button>
 										</div>
 									</div>
@@ -858,7 +864,7 @@
 										<div
 											class="rounded-lg bg-[var(--sl-bg-surface)] p-4 text-center text-[var(--sl-text-2)]"
 										>
-											No online devices found.
+											{t('No online devices found.')}
 										</div>
 									{:else}
 										<div class="grid max-h-60 gap-3 overflow-y-auto">
@@ -883,7 +889,8 @@
 													<span
 														class="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 dark:text-emerald-600"
 													>
-														<Wifi size={12} /> Online
+														<Wifi size={12} />
+														{t('Online')}
 													</span>
 												</button>
 											{/each}
@@ -894,7 +901,8 @@
 											disabled={!ms.targetDeviceId}
 											onclick={handleTargetSelection}
 										>
-											Next <ArrowRight size={18} class="ml-2" />
+											{t('Next')}
+											<ArrowRight size={18} class="ml-2" />
 										</button>
 									{/if}
 								</div>
@@ -905,7 +913,7 @@
 									class="btn text-[var(--sl-text-2)] btn-ghost transition-all duration-100 hover:text-[var(--sl-text-1)] active:scale-[0.97] active:bg-[var(--sl-bg-subtle)]"
 									onclick={() => goToStep(2)}
 								>
-									Back
+									{t('Back')}
 								</button>
 							</div>
 						{:else if ms.step === 4}
@@ -967,7 +975,7 @@
 								</div>
 
 								<div class="flex items-center justify-between">
-									<h4 class="font-medium text-[var(--sl-text-1)]">Review Changes</h4>
+									<h4 class="font-medium text-[var(--sl-text-1)]">{t('Review Changes')}</h4>
 								</div>
 
 								{#if ms.isComparing}
@@ -1074,14 +1082,14 @@
 										class="btn text-[var(--sl-text-2)] btn-ghost hover:text-[var(--sl-text-1)]"
 										onclick={() => goToStep(3)}
 									>
-										Back
+										{t('Back')}
 									</button>
 									<button
 										class="btn transition-all duration-100 btn-primary active:scale-[0.97] active:bg-primary/80 disabled:active:scale-100"
 										disabled={ms.comparison.length === 0}
 										onclick={applyChanges}
 									>
-										Apply Changes
+										{t('Apply Changes')}
 									</button>
 								</div>
 							</div>

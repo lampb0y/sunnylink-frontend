@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { X, Search, ChevronRight, Car } from 'lucide-svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { browser } from '$app/environment';
@@ -99,7 +100,7 @@
 		>
 			<!-- Header -->
 			<div class="flex items-center justify-between border-b border-[var(--sl-border)] px-5 py-4">
-				<h2 class="text-[15px] font-semibold text-[var(--sl-text-1)]">Select a Vehicle</h2>
+				<h2 class="text-[15px] font-semibold text-[var(--sl-text-1)]">{t('Select a Vehicle')}</h2>
 				<button
 					class="rounded-md p-1 text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-surface)] hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
 					onclick={() => (open = false)}
@@ -118,7 +119,7 @@
 						bind:this={searchInputEl}
 						type="text"
 						bind:value={searchQuery}
-						placeholder="Search vehicles..."
+						placeholder={t('Search vehicles...')}
 						class="w-full rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-input)] py-2 pr-3 pl-8 text-[13px] text-[var(--sl-text-1)] placeholder-[var(--sl-text-3)] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
 					/>
 				</div>
@@ -128,7 +129,7 @@
 			<div class="min-h-0 flex-1 overflow-y-auto p-2">
 				{#if !carList}
 					<div class="flex h-40 items-center justify-center text-[var(--sl-text-3)]">
-						<span class="flex items-center gap-2"> Loading vehicle list... </span>
+						<span class="flex items-center gap-2"> {t('Loading vehicle list...')} </span>
 					</div>
 				{:else if groupedCars.length === 0}
 					<div class="flex h-40 items-center justify-center text-[var(--sl-text-3)]">

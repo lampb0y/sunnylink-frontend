@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { tick } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { Bell, Sparkles } from 'lucide-svelte';
 	import { portal } from '$lib/utils/portal';
 	import { whatsNewStore } from '$lib/stores/whatsNew.svelte';
@@ -158,14 +160,14 @@
 	<div
 		use:portal
 		role="dialog"
-		aria-label="Notifications"
+		aria-label={t('Notifications')}
 		class="fixed z-[81] w-[min(22rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] shadow-xl"
 		style="top: {panelPos.top}px; left: {panelPos.left}px;"
 		transition:fly={{ y: -4, duration: 150, easing: cubicOut, opacity: 0 }}
 	>
 		<header class="flex items-center gap-2 border-b border-[var(--sl-border-muted)] px-4 py-3">
 			<Sparkles size={14} class="text-primary" aria-hidden="true" />
-			<span class="text-[0.8125rem] font-semibold text-[var(--sl-text-1)]">What's new</span>
+			<span class="text-[0.8125rem] font-semibold text-[var(--sl-text-1)]">{t("What's new")}</span>
 		</header>
 
 		{#if unread.length === 0}

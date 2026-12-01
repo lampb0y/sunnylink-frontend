@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { Loader2, Maximize2 } from 'lucide-svelte';
 	import { fade, slide } from 'svelte/transition';
 	import { deviceState } from '$lib/stores/device.svelte';
@@ -18,12 +19,14 @@
 		>
 			<div class="flex items-center gap-2">
 				<Loader2 size={16} class="animate-spin text-blue-500" />
-				<span class="text-sm font-medium text-[var(--sl-text-1)]">Backing up settings...</span>
+				<span class="text-sm font-medium text-[var(--sl-text-1)]"
+					>{t('Backing up settings...')}</span
+				>
 			</div>
 			<button
 				onclick={handleOpen}
 				class="rounded-lg p-1 text-[var(--sl-text-2)] transition-all duration-100 hover:bg-white/5 hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-white/10"
-				title="Maximize"
+				title={t('Maximize')}
 			>
 				<Maximize2 size={16} />
 			</button>

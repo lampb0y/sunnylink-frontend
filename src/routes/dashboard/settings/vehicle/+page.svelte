@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeUrl } from '$lib/sunnyconf/navigation';
 	import { page } from '$app/state';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { fetchSettingsAsync } from '$lib/api/device';
 	import { decodeParamValue } from '$lib/utils/device';
 	import { createSyncStatus } from '$lib/utils/syncStatus.svelte';
@@ -24,7 +26,7 @@
 	$effect(() => {
 		if (
 			deviceId &&
-			logtoClient &&
+			localSession &&
 			!schemaState.schemas[deviceId] &&
 			!schemaState.loading[deviceId] &&
 			!schemaState.schemaUnavailable[deviceId]
@@ -34,9 +36,9 @@
 	});
 
 	async function loadSchema() {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 			const gitCommit = deviceState.deviceValues[deviceId]?.['GitCommit'] as string | undefined;
 			await schemaState.loadSchema(deviceId, token, gitCommit);
@@ -73,13 +75,13 @@
 	let brandValuesVerified = $state(false);
 
 	$effect(() => {
-		if (deviceId && logtoClient && brandSettings.length > 0) {
+		if (deviceId && localSession && brandSettings.length > 0) {
 			fetchBrandValues();
 		}
 	});
 
 	async function fetchBrandValues(force = false) {
-		if (!deviceId || !logtoClient || brandSettings.length === 0) return;
+		if (!deviceId || !localSession || brandSettings.length === 0) return;
 
 		const existing = deviceState.deviceValues[deviceId] ?? {};
 		const keys = brandSettings.map((item) => item.key);
@@ -92,7 +94,7 @@
 		loadingBrandValues = true;
 		brandValuesFetchFailed = false;
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 
 			const response = await fetchSettingsAsync(deviceId, missing, token);
@@ -131,7 +133,7 @@
 	// Scroll to hash anchor after brand values are ready (search result deep-link).
 	$effect(() => {
 		if (!brandValuesVerified) return;
-		const hash = page.url.hash.slice(1);
+		const hash = routeUrl(page.url).hash.slice(1);
 		if (!hash) return;
 		const timer = window.setTimeout(() => {
 			const el = document.getElementById(hash);
@@ -161,9 +163,9 @@
 		vehicleApiInFlight = false;
 		vehicleApiFailed = !success;
 		// After a successful vehicle change, refresh capabilities to get the new brand
-		if (success && deviceId && logtoClient) {
+		if (success && deviceId && localSession) {
 			try {
-				const token = await logtoClient.getIdToken();
+				const token = await localSession.getIdToken();
 				if (token) await schemaState.refreshCapabilities(deviceId, token);
 			} catch {
 				/* capabilities refresh is best-effort */
@@ -201,14 +203,14 @@
 </script>
 
 <SettingsPageShell
-	title="Vehicle"
+	title={t('Vehicle')}
 	description="Fingerprint and platform selection"
 	syncStatus={sync.status}
 	onRefresh={() => {
 		if (deviceId) deviceState.invalidateAll(deviceId);
 		fetchBrandValues(true);
-		if (deviceId && logtoClient) {
-			logtoClient.getIdToken().then((token) => {
+		if (deviceId && localSession) {
+			localSession.getIdToken().then((token) => {
 				if (token && deviceId) schemaState.refreshCapabilities(deviceId, token);
 			});
 		}
@@ -217,7 +219,7 @@
 	{#if deviceId}
 		<!-- Vehicle section: selector card -->
 		<div class="px-4">
-			<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">Vehicle</p>
+			<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t('Vehicle')}</p>
 		</div>
 		<div class="mt-3">
 			<VehicleSelector

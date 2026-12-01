@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { onMount } from 'svelte';
 	import { scale, slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { toast } from 'svelte-sonner';
 	import {
 		AlertCircle,
@@ -198,7 +200,7 @@
 	<div class="mb-6 flex items-center justify-between gap-3 px-4">
 		<div class="min-w-0">
 			<h2 class="text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)]">
-				What's new
+				{t("What's new")}
 			</h2>
 			<p class="mt-1 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
 				Announcements from the sunnypilot team
@@ -211,7 +213,7 @@
 					onclick={handleManualRefresh}
 					disabled={manualRefreshing}
 					aria-label="Refresh announcements"
-					title="Refresh"
+					title={t('Refresh')}
 					class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] text-[var(--sl-text-2)] transition-all duration-150 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50"
 				>
 					{#if manualRefreshing}
@@ -236,7 +238,7 @@
 
 	{#if whatsNewStore.initialLoading && whatsNewStore.topics.length === 0}
 		<div class="flex items-center justify-center py-16 text-[var(--sl-text-3)]">
-			<Loader2 size={20} class="animate-spin" aria-label="Loading" />
+			<Loader2 size={20} class="animate-spin" aria-label={t('Loading')} />
 		</div>
 	{:else if whatsNewStore.topics.length === 0 && whatsNewStore.fetchError}
 		<div
@@ -263,7 +265,7 @@
 				{:else}
 					<RefreshCw size={12} />
 				{/if}
-				Retry
+				{t('Retry')}
 			</button>
 		</div>
 	{:else if whatsNewStore.topics.length === 0}
@@ -295,7 +297,7 @@
 						{#if isUnread}
 							<span
 								class="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[var(--sl-bg-surface)]"
-								aria-label="Unread"
+								aria-label={t('Unread')}
 							></span>
 						{/if}
 						<button
@@ -370,7 +372,7 @@
 									</p>
 								{:else}
 									<p class="text-[0.8125rem] text-[var(--sl-text-3)]">
-										No preview available — read the full post on the community forum.
+										{t('No preview available — read the full post on the community forum.')}
 									</p>
 								{/if}
 								<div class="mt-4 flex justify-end">
@@ -381,12 +383,12 @@
 										onclick={(e) => openOnForum(e, topic)}
 										class="relative inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)]/60 px-3.5 text-[0.8125rem] font-medium text-[var(--sl-text-2)] transition-colors hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
 									>
-										<span>Read on forum</span>
+										<span>{t('Read on forum')}</span>
 										<ExternalLink size={12} aria-hidden="true" />
 										{#if isUnread}
 											<span
 												class="absolute -top-1 -right-1 inline-flex h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[var(--sl-bg-surface)]"
-												aria-label="Unread announcement"
+												aria-label={t('Unread announcement')}
 											></span>
 										{/if}
 									</a>
@@ -466,7 +468,7 @@
 				>
 					<Mail size={13} aria-hidden="true" />
 					<span class="hidden sm:inline">Mark as unread</span>
-					<span class="sm:hidden">Unread</span>
+					<span class="sm:hidden">{t('Unread')}</span>
 				</button>
 			</div>
 		</div>

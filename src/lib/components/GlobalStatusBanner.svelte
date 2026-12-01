@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { onMount } from 'svelte';
 	import { fade, slide } from 'svelte/transition';
 	import { AlertCircle, AlertTriangle, CheckCircle, ExternalLink, Info, X } from 'lucide-svelte';
@@ -385,7 +386,7 @@
 						<button
 							onclick={() => dismiss(status.id)}
 							class="-mr-2 rounded-lg p-2 opacity-60 transition-all duration-100 hover:bg-white/10 hover:opacity-100 focus:ring-2 focus:ring-white/20 focus:outline-none active:scale-[0.88] active:bg-white/20"
-							aria-label="Dismiss"
+							aria-label={t('Dismiss')}
 						>
 							<X size={18} />
 						</button>

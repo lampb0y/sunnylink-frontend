@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { fetchSettingsAsync } from '$lib/api/device';
 	import { decodeParamValue } from '$lib/utils/device';
 	import { detectDrift, filterMeaningfulDrift } from '$lib/utils/drift';
@@ -52,7 +52,7 @@
 		prefetchDone[did] = true;
 		// All subsequent reads are untracked — we only care about the trigger above
 		const online = untrack(() => isOnline);
-		const client = untrack(() => logtoClient);
+		const client = untrack(() => localSession);
 		if (!online || !client) return;
 		const schema = untrack(() => schemaState.schemas[did]);
 		if (!schema?.panels) return;

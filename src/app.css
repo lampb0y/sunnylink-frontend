@@ -111,6 +111,14 @@
 	--sl-overlay: rgba(0, 0, 0, 0.5);
 }
 
+@font-face {
+	font-family: 'Audiowide';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('./lib/assets/audiowide-latin.woff2?inline') format('woff2');
+}
+
 @theme {
 	--font-audiowide: 'Audiowide', cursive;
 }

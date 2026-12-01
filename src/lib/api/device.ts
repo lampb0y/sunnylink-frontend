@@ -192,88 +192,16 @@ export async function fetchSettingsAsync(
 	token: string,
 	options: AsyncFetchOptions = {}
 ): Promise<AsyncFetchResult> {
-	const {
-		maxPollTimeMs = 30000,
-		// Most async values resolve fast device-side. 500ms was conservative;
-		// 200ms catches the common case in one fewer poll round-trip without
-		// noticeably increasing 404-not-ready noise.
-		initialPollDelayMs = 200,
-		maxPollDelayMs = 1000,
-		signal
-	} = options;
-
 	try {
-		// 1. Initiate async request
-		const initRes = await Athenav1Client.GET('/v1/settings/{deviceId}/async/values', {
-			params: {
-				path: { deviceId },
-				query: { paramKeys }
-			},
+		const response = await Athenav1Client.GET('/v1/settings/{deviceId}/values', {
+			params: { path: { deviceId }, query: { paramKeys } },
 			headers: { Authorization: `Bearer ${token}` },
-			signal
+			signal: options.signal
 		});
-
-		if (initRes.response.status === 404) {
-			return { items: null, error: 'not_found' };
-		}
-
-		if (!initRes.data?.request_id) {
-			return { items: null, error: 'error' };
-		}
-
-		const requestId = initRes.data.request_id;
-		const expiresAt = initRes.data.expires_at ? new Date(initRes.data.expires_at).getTime() : null;
-
-		// 2. Poll for result with exponential backoff until expiration
-		// Note: Server returns 404 for privacy whether pending, not found, or expired
-		// We poll until we get data, hit expiration, or max poll time
-		const startTime = Date.now();
-		let pollDelay = initialPollDelayMs;
-
-		while (Date.now() - startTime < maxPollTimeMs) {
-			if (signal?.aborted) {
-				return { items: null, error: 'error' };
-			}
-
-			// Check if request has expired (use server's expiration time)
-			if (expiresAt && Date.now() > expiresAt) {
-				return { items: null, error: 'expired' };
-			}
-
-			// Wait before polling
-			await new Promise((resolve) => setTimeout(resolve, pollDelay));
-
-			const pollRes = await Athenav1Client.GET('/v1/settings/{deviceId}/async/poll/{requestId}', {
-				params: {
-					path: { deviceId, requestId }
-				},
-				headers: { Authorization: `Bearer ${token}` },
-				signal
-			});
-
-			const status = pollRes.response.status;
-
-			if (status === 200 && pollRes.data?.items) {
-				// Success - data is now deleted on server, must use locally
-				return { items: pollRes.data.items };
-			} else if (status === 204 || status === 404 || status === 410) {
-				// All non-200 statuses: keep polling with backoff until expiration
-				// Server uses 404 for privacy on all "not ready" states
-				pollDelay = Math.min(pollDelay * 2, maxPollDelayMs);
-				continue;
-			} else {
-				// Unexpected status (e.g. 401, 500) - error out
-				return { items: null, error: 'error' };
-			}
-		}
-
-		// Max poll time exceeded
-		return { items: null, error: 'timeout' };
-	} catch (e: unknown) {
-		if ((e as { name?: string })?.name === 'AbortError' || signal?.aborted) {
-			return { items: null, error: 'error' };
-		}
-		console.error(`Failed to fetch settings async for ${deviceId}:`, e);
+		return response.data?.items
+			? { items: response.data.items }
+			: { items: null, error: response.response.status === 404 ? 'not_found' : 'error' };
+	} catch {
 		return { items: null, error: 'error' };
 	}
 }
@@ -319,6 +247,7 @@ export async function fetchParamsMetadata(
 		}
 
 		const json = await response.json();
+		if (json?.local_schema?.panels?.length) return json.local_schema;
 		if (typeof json?.params_metadata !== 'string') {
 			console.error(`getParamsMetadata: missing or invalid params_metadata field`);
 			return null;

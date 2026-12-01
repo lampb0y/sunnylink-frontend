@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import SyncStatusIndicator from '$lib/components/SyncStatusIndicator.svelte';
 	import AlwaysOffroadPrompt from '$lib/components/AlwaysOffroadPrompt.svelte';
 	import type { SyncStatus } from '$lib/utils/syncStatus.svelte';
@@ -21,13 +22,13 @@
 		<h2
 			class="flex items-baseline gap-3 text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)]"
 		>
-			<span>{title}</span>
+			<span>{t(title)}</span>
 			{#if syncStatus}
 				<SyncStatusIndicator status={syncStatus} {onRefresh} />
 			{/if}
 		</h2>
 		{#if description}
-			<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">{description}</p>
+			<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">{t(description)}</p>
 		{/if}
 	</div>
 

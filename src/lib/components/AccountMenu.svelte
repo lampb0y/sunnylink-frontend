@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref } from '$lib/sunnyconf/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { afterNavigate } from '$app/navigation';
-	import { authState, logtoClient } from '$lib/logto/auth.svelte';
+	import { authState } from '$lib/sunnyconf/session.svelte';
 	import { LifeBuoy, Settings, LogOut, ChevronsUpDown } from 'lucide-svelte';
 	import { portal } from '$lib/utils/portal';
 	import { modalLock } from '$lib/utils/modalLock';
@@ -60,7 +63,7 @@
 
 	const handleLogout = async () => {
 		open = false;
-		await logtoClient?.signOut(window.location.origin);
+		await goto('/dashboard/devices');
 	};
 
 	// Outside-click handled by portaled backdrop (use:modalLock); document
@@ -170,7 +173,7 @@
 
 			<div class="space-y-0.5">
 				<a
-					href="/dashboard/preferences"
+					href={routeHref('/dashboard/preferences')}
 					class="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[0.8125rem] text-[var(--sl-text-2)] transition-all duration-150 hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)] active:scale-[0.98] active:bg-[var(--sl-bg-elevated)]"
 					role="menuitem"
 					onclick={() => {
@@ -179,7 +182,7 @@
 					}}
 				>
 					<Settings size={15} class="shrink-0" />
-					<span>Preferences</span>
+					<span>{t('Preferences')}</span>
 				</a>
 				<a
 					href="https://community.sunnypilot.ai/c/bug-reports/8"
@@ -190,7 +193,7 @@
 					onclick={() => (open = false)}
 				>
 					<LifeBuoy size={15} class="shrink-0" />
-					<span>Support</span>
+					<span>{t('Support')}</span>
 				</a>
 			</div>
 
@@ -203,7 +206,7 @@
 				onclick={handleLogout}
 			>
 				<LogOut size={15} class="shrink-0" />
-				<span>Log out</span>
+				<span>{t('Log out')}</span>
 			</button>
 		</div>
 	{/if}

@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { statusPolling } from '$lib/stores/statusPolling.svelte';
 	import { formatRelativeTime } from '$lib/utils/time';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { checkDeviceStatus } from '$lib/api/device';
 	import { APIv0Client } from '$lib/api/client';
 	import { Copy, Check, Pencil, Loader2, Download, ChevronDown, Trash2, X } from 'lucide-svelte';
@@ -28,7 +29,7 @@
 		hydratedFor = id;
 
 		(async () => {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) return;
 
 			const tasks: Promise<unknown>[] = [];
@@ -109,7 +110,7 @@
 		isRenaming = false;
 		saving = true;
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 			// Empty alias clears the server-side value. Schema allows `alias: null`;
 			// we send null so the server can drop the column rather than storing "".
@@ -300,16 +301,16 @@
 								cancelRename();
 							}
 						}}
-						placeholder="Device alias (optional)"
+						placeholder={t('Device alias (optional)')}
 						class="min-w-0 flex-1 rounded-md border border-primary/50 bg-[var(--sl-bg-input)] px-3 text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)] focus:border-primary focus:outline-none"
-						aria-label="Device alias"
+						aria-label={t('Device alias')}
 					/>
 					<button
 						type="button"
 						data-rename-action
 						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary text-white transition-all duration-100 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.9] active:bg-primary/80 disabled:opacity-50"
 						onclick={() => void commitRename()}
-						aria-label="Save alias"
+						aria-label={t('Save alias')}
 						disabled={saving}
 					>
 						<Check size={16} />
@@ -319,7 +320,7 @@
 						data-rename-action
 						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--sl-border)] text-[var(--sl-text-2)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.9] active:bg-[var(--sl-bg-subtle)]"
 						onclick={cancelRename}
-						aria-label="Cancel rename"
+						aria-label={t('Cancel rename')}
 						disabled={saving}
 					>
 						<X size={16} />
@@ -336,7 +337,7 @@
 						type="button"
 						class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:bg-[var(--sl-bg-elevated)] focus-visible:outline-none active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
 						onclick={startRename}
-						aria-label="Rename device"
+						aria-label={t('Rename device')}
 						disabled={saving}
 					>
 						<Pencil size={14} />
@@ -345,7 +346,7 @@
 						<Loader2
 							size={14}
 							class="shrink-0 animate-spin text-[var(--sl-text-3)]"
-							aria-label="Saving alias"
+							aria-label={t('Saving alias')}
 						/>
 					{/if}
 				</div>
@@ -358,7 +359,7 @@
 			class="mt-6 rounded-lg border border-red-500/30 bg-red-500/5 px-4 py-3 text-[0.8125rem] text-red-700 dark:text-red-400"
 			role="alert"
 		>
-			Device not found in paired list.
+			{t('Device not found in paired list.')}
 		</div>
 	{/if}
 
@@ -388,15 +389,15 @@
 			id="actions-heading"
 			class="px-4 text-[1rem] leading-snug font-medium tracking-[-0.01em] text-[var(--sl-text-1)]"
 		>
-			Actions
+			{t('Actions')}
 		</h2>
 		<div
 			class="mt-3 flex flex-col gap-2 rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
 		>
 			<div class="min-w-0 flex-1">
-				<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">Download backup</p>
+				<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">{t('Download backup')}</p>
 				<p class="mt-0.5 text-[0.8125rem] text-[var(--sl-text-2)]">
-					Save this device's settings as a JSON file you can restore later.
+					{t("Save this device's settings as a JSON file you can restore later.")}
 				</p>
 			</div>
 			<button
@@ -407,10 +408,10 @@
 			>
 				{#if deviceState.backupState.isDownloading && deviceState.backupState.deviceId === id}
 					<Loader2 size={14} class="animate-spin" aria-hidden="true" />
-					<span>Backing up…</span>
+					<span>{t('Backing up…')}</span>
 				{:else}
 					<Download size={14} aria-hidden="true" />
-					<span>Download</span>
+					<span>{t('Download')}</span>
 				{/if}
 			</button>
 		</div>
@@ -428,7 +429,7 @@
 				id="advanced-heading"
 				class="text-[1rem] leading-snug font-medium tracking-[-0.01em] text-[var(--sl-text-1)]"
 			>
-				Advanced settings
+				{t('Advanced settings')}
 			</span>
 			<ChevronDown
 				size={16}
@@ -444,12 +445,16 @@
 				class="mt-3 rounded-xl border border-red-500/20 bg-red-500/5 p-4"
 				transition:slide={{ duration: 180 }}
 			>
-				<p class="text-[0.8125rem] font-medium text-red-700 dark:text-red-400">Danger zone</p>
+				<p class="text-[0.8125rem] font-medium text-red-700 dark:text-red-400">
+					{t('Danger zone')}
+				</p>
 				<div
 					class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
 				>
 					<div class="min-w-0 flex-1">
-						<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">Deregister device</p>
+						<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">
+							{t('Deregister device')}
+						</p>
 						<p class="mt-0.5 text-[0.8125rem] text-[var(--sl-text-2)]">
 							Permanently remove this device from your account. This cannot be undone.
 						</p>
@@ -461,7 +466,7 @@
 						class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 text-[0.8125rem] font-medium text-red-700 transition-all duration-100 hover:bg-red-500/20 focus-visible:outline-2 focus-visible:outline-red-500 active:scale-[0.97] active:bg-red-500/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 dark:text-red-400"
 					>
 						<Trash2 size={14} aria-hidden="true" />
-						<span>Deregister</span>
+						<span>{t('Deregister')}</span>
 					</button>
 				</div>
 			</div>
@@ -470,7 +475,7 @@
 
 	{#if !deviceState.pairedDevicesLoaded && !device}
 		<p class="mt-4 text-center text-[0.75rem] text-[var(--sl-text-3)]" aria-live="polite">
-			Loading device details…
+			{t('Loading device details…')}
 		</p>
 	{/if}
 </div>
@@ -507,7 +512,7 @@
 					class="inline-block h-3 w-20 animate-pulse rounded bg-[var(--sl-bg-elevated)]"
 					aria-hidden="true"
 				></span>
-				<span class="sr-only">Loading {label}</span>
+				<span class="sr-only">{t('Loading')} {label}</span>
 			{:else}
 				{value ?? '—'}
 			{/if}
@@ -527,7 +532,7 @@
 
 {#snippet statusRow()}
 	<div class="flex items-center justify-between gap-4 px-4 py-3">
-		<dt class="text-[0.8125rem] text-[var(--sl-text-3)]">Status</dt>
+		<dt class="text-[0.8125rem] text-[var(--sl-text-3)]">{t('Status')}</dt>
 		<dd class="flex flex-wrap items-center justify-end gap-1.5">
 			{@render badgePill(connectivityBadge)}
 			{#if drivingBadge}
@@ -546,7 +551,7 @@
 					class="inline-block h-3 w-32 animate-pulse rounded bg-[var(--sl-bg-elevated)]"
 					aria-hidden="true"
 				></span>
-				<span class="sr-only">Loading {label}</span>
+				<span class="sr-only">{t('Loading')} {label}</span>
 			{:else}
 				<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
 					{value ?? '—'}
@@ -558,14 +563,14 @@
 
 {#snippet commitRow()}
 	<div class="flex items-center justify-between gap-4 px-4 py-3">
-		<dt class="shrink-0 text-[0.8125rem] text-[var(--sl-text-3)]">Commit</dt>
+		<dt class="shrink-0 text-[0.8125rem] text-[var(--sl-text-3)]">{t('Commit')}</dt>
 		<dd class="flex min-w-0 flex-1 items-center justify-end gap-2">
 			{#if !infoLoaded}
 				<span
 					class="inline-block h-3 w-16 animate-pulse rounded bg-[var(--sl-bg-elevated)]"
 					aria-hidden="true"
 				></span>
-				<span class="sr-only">Loading commit hash</span>
+				<span class="sr-only">{t('Loading commit hash')}</span>
 			{:else}
 				<span
 					class="overflow-x-auto text-[0.8125rem] font-medium whitespace-nowrap text-[var(--sl-text-1)]"
@@ -579,7 +584,7 @@
 					type="button"
 					onclick={() => copyValue('commit', commit)}
 					class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
-					aria-label="Copy commit hash"
+					aria-label={t('Copy commit hash')}
 				>
 					{#if copiedField === 'commit'}
 						<Check size={12} class="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
@@ -604,7 +609,7 @@
 					type="button"
 					onclick={() => copyValue(field, value)}
 					class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
-					aria-label="Copy {label}"
+					aria-label="{t('Copy')} {label}"
 				>
 					{#if copiedField === field}
 						<Check size={12} class="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />

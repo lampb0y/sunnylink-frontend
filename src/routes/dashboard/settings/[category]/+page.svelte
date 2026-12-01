@@ -1,6 +1,9 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
+	import { routeHref, routeUrl } from '$lib/sunnyconf/navigation';
 	import { page } from '$app/state';
-	import { goto, beforeNavigate } from '$app/navigation';
+	import { beforeNavigate } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
 	import { searchState } from '$lib/stores/search.svelte';
@@ -11,7 +14,7 @@
 	} from '$lib/types/settings';
 	import type { Panel, SubPanel } from '$lib/types/schema';
 	import { fetchSettingsAsync, checkDeviceStatus } from '$lib/api/device';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 	import { decodeParamValue } from '$lib/utils/device';
 	import { getAllSettings } from '$lib/utils/settings';
 	import { searchSettings } from '$lib/utils/search';
@@ -58,7 +61,7 @@
 	$effect(() => {
 		if (
 			deviceId &&
-			logtoClient &&
+			localSession &&
 			!schemaState.schemas[deviceId] &&
 			!schemaState.loading[deviceId] &&
 			!schemaState.schemaUnavailable[deviceId]
@@ -68,9 +71,9 @@
 	});
 
 	async function loadSchema() {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token) return;
 			// Get GitCommit for cache key
 			const gitCommit = deviceState.deviceValues[deviceId]?.['GitCommit'] as string | undefined;
@@ -97,7 +100,7 @@
 
 	// Derive active sub-panel from URL ?panel= param
 	let activeSubPanel: SubPanel | null = $derived.by(() => {
-		const panelId = page.url.searchParams.get('panel');
+		const panelId = routeUrl(page.url).searchParams.get('panel');
 		if (!panelId || allSubPanels.length === 0) return null;
 		return allSubPanels.find((sp) => sp.id === panelId) ?? null;
 	});
@@ -107,8 +110,8 @@
 	// so subPanelDirection is set before the template re-renders.
 	beforeNavigate(({ type, to }) => {
 		if (type === 'popstate') {
-			const toPanel = to?.url.searchParams.get('panel');
-			const fromPanel = page.url.searchParams.get('panel');
+			const toPanel = to ? routeUrl(to.url).searchParams.get('panel') : undefined;
+			const fromPanel = routeUrl(page.url).searchParams.get('panel');
 			if (fromPanel && !toPanel) {
 				// Going back from sub-panel to parent
 				subPanelDirection = 'back';
@@ -121,14 +124,14 @@
 
 	function openSubPanel(subPanel: SubPanel) {
 		subPanelDirection = 'forward';
-		const url = new URL(page.url);
+		const url = routeUrl(page.url);
 		url.searchParams.set('panel', subPanel.id);
 		goto(url.toString(), { keepFocus: true, noScroll: true });
 	}
 
 	function closeSubPanel() {
 		subPanelDirection = 'back';
-		const url = new URL(page.url);
+		const url = routeUrl(page.url);
 		url.searchParams.delete('panel');
 		goto(url.toString(), { keepFocus: true, noScroll: true });
 	}
@@ -266,7 +269,7 @@
 	let pushModalOpen = $state(false);
 
 	// Fetch values for schema-driven rendering (cancels on nav away)
-	// Tracks: deviceId, category, logtoClient, useSchema, schemaPanel (re-runs when schema loads)
+	// Tracks: deviceId, category, localSession, useSchema, schemaPanel (re-runs when schema loads)
 	// Untracked: isDeviceOfflineOrError, deviceVerified (prevents cascade from store writes)
 	//
 	// Skip the per-page fetch when the layout's global prefetch has already verified
@@ -274,7 +277,7 @@
 	// category navigation (values are already in deviceState.deviceValues from the
 	// layout prefetch). Only fetch on first visit or when explicitly stale.
 	$effect(() => {
-		if (deviceId && logtoClient && useSchema && schemaPanel) {
+		if (deviceId && localSession && useSchema && schemaPanel) {
 			const offline = untrack(() => isDeviceOfflineOrError);
 			if (offline) return;
 			const verified = untrack(() => deviceVerified);
@@ -288,7 +291,7 @@
 
 	// Fetch values for legacy rendering (cancels on nav away)
 	$effect(() => {
-		if (deviceId && logtoClient && !useSchema && categorySettings.length > 0) {
+		if (deviceId && localSession && !useSchema && categorySettings.length > 0) {
 			const offline = untrack(() => isDeviceOfflineOrError);
 			if (offline) return;
 			const verified = untrack(() => deviceVerified);
@@ -301,9 +304,9 @@
 	});
 
 	$effect(() => {
-		if (page.url.searchParams.get('openPush') === 'true') {
+		if (routeUrl(page.url).searchParams.get('openPush') === 'true') {
 			pushModalOpen = true;
-			const newUrl = new URL(page.url);
+			const newUrl = routeUrl(page.url);
 			newUrl.searchParams.delete('openPush');
 			goto(newUrl.toString(), { replaceState: true, keepFocus: true, noScroll: true });
 		}
@@ -317,10 +320,10 @@
 	// same "navigated to X" feedback sighted users get from the pulse.
 	let highlightAnnouncement = $state('');
 	$effect(() => {
-		const key = page.url.searchParams.get('highlight');
+		const key = routeUrl(page.url).searchParams.get('highlight');
 		if (!key) return;
 		if (!deviceVerified) return;
-		const subPanelParam = page.url.searchParams.get('panel');
+		const subPanelParam = routeUrl(page.url).searchParams.get('panel');
 		const subPanelReady = subPanelParam ? activeSubPanel?.id === subPanelParam : !activeSubPanel;
 		if (!subPanelReady) return;
 
@@ -339,7 +342,7 @@
 					el.removeAttribute('data-settings-highlight');
 				}, 2500);
 			}
-			const cleanUrl = new URL(page.url);
+			const cleanUrl = routeUrl(page.url);
 			cleanUrl.searchParams.delete('highlight');
 			goto(cleanUrl.toString(), { replaceState: true, keepFocus: true, noScroll: true });
 		}, 400);
@@ -378,7 +381,7 @@
 	}
 
 	async function fetchSchemaValues(signal?: AbortSignal) {
-		if (!deviceId || !logtoClient || !schemaPanel) return;
+		if (!deviceId || !localSession || !schemaPanel) return;
 		const did = deviceId;
 		valuesFetchFailed = false;
 
@@ -398,7 +401,7 @@
 		else revalidatingValues = true;
 
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token || signal?.aborted) return;
 
 			if (!deviceState.deviceValues[did]) {
@@ -479,7 +482,7 @@
 	}
 
 	async function fetchCurrentValues(signal?: AbortSignal) {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		const did = deviceId; // capture for async closures
 
 		const keysToFetch = categorySettings.map((s) => s.key);
@@ -488,7 +491,7 @@
 		loadingValues = true;
 
 		try {
-			const token = await logtoClient.getIdToken();
+			const token = await localSession.getIdToken();
 			if (!token || signal?.aborted) return;
 
 			if (!deviceState.deviceValues[did]) {
@@ -551,8 +554,8 @@
 		// Refresh values + capabilities after push
 		if (useSchema) {
 			fetchSchemaValues();
-			if (deviceId && logtoClient) {
-				const token = await logtoClient.getIdToken();
+			if (deviceId && localSession) {
+				const token = await localSession.getIdToken();
 				if (token) schemaState.refreshCapabilities(deviceId, token);
 			}
 		} else {
@@ -562,11 +565,11 @@
 	}
 
 	function handleManualRefresh() {
-		if (!deviceId || !logtoClient) return;
+		if (!deviceId || !localSession) return;
 		// Master invalidation signal — settings layout prefetch picks this up
 		// and re-fetches every panel key (full-schema refresh, not slice).
 		deviceState.invalidateAll(deviceId);
-		logtoClient.getIdToken().then((token) => {
+		localSession.getIdToken().then((token) => {
 			if (!token || !deviceId) return;
 			// checkDeviceStatus already calls fetchParamsMetadata internally and
 			// pipes the result into schemaState.schemas (capabilities included),
@@ -621,7 +624,7 @@
 						<h2
 							class="flex items-baseline gap-3 text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)]"
 						>
-							<span>{activeSubPanel.label}</span>
+							<span>{t(activeSubPanel.label)}</span>
 							<SyncStatusIndicator status={sync.status} onRefresh={handleManualRefresh} />
 						</h2>
 					</div>
@@ -664,17 +667,17 @@
 						/>
 					</svg>
 				</div>
-				<h3 class="text-xl font-semibold text-[var(--sl-text-1)]">No Device Selected</h3>
+				<h3 class="text-xl font-semibold text-[var(--sl-text-1)]">{t('No Device Selected')}</h3>
 				<p class="mt-2 max-w-md text-[var(--sl-text-2)]">
-					Pick a device from My Devices to configure its settings.
+					{t('Pick a device from My Devices to configure its settings.')}
 				</p>
 				<div class="mt-6">
 					{#if devs.length > 0}
 						<a
-							href="/dashboard/devices"
+							href={routeHref('/dashboard/devices')}
 							class="inline-flex items-center gap-2 rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-4 py-2 text-sm font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.97] active:bg-[var(--sl-bg-subtle)]"
 						>
-							Go to My Devices
+							{t('Go to My Devices')}
 						</a>
 					{/if}
 				</div>
@@ -695,7 +698,9 @@
 				class="flex flex-col items-center justify-center gap-3 rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-4 py-12 text-center"
 			>
 				<span class="loading loading-md loading-spinner text-primary"></span>
-				<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-3)]">Connecting to device...</p>
+				<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-3)]">
+					{t('Connecting to device...')}
+				</p>
 			</div>
 		</div>
 	{:else if useSchema && schemaPanel}
@@ -738,7 +743,7 @@
 				{#each writableGroups as group, gi (group.label ?? `__default_${gi}`)}
 					{#if group.label}
 						<div class="px-4">
-							<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{group.label}</p>
+							<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t(group.label)}</p>
 						</div>
 					{/if}
 					<div
@@ -758,7 +763,7 @@
 		{/if}
 	{:else if categorySettings.length === 0}
 		<div class="alert border-none bg-[var(--sl-bg-elevated)] text-[var(--sl-text-2)]">
-			<span>No settings found for this category.</span>
+			<span>{t('No settings found for this category.')}</span>
 		</div>
 	{:else}
 		<!-- ═══ Legacy rendering (no schema available) — unified style ═══ -->
@@ -767,7 +772,7 @@
 				{#each writableGroups as group, gi (group.label ?? `__default_${gi}`)}
 					{#if group.label}
 						<div class="px-4">
-							<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{group.label}</p>
+							<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{t(group.label)}</p>
 						</div>
 					{/if}
 					<div
@@ -813,7 +818,9 @@
 						{#each readonlyGroups as group, gi (group.label ?? `__ro_default_${gi}`)}
 							{#if group.label}
 								<div class="mt-4 mb-2 first:mt-0">
-									<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">{group.label}</p>
+									<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">
+										{t(group.label)}
+									</p>
 								</div>
 							{/if}
 							<div

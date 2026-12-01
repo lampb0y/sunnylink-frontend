@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { RefreshCw, Save } from 'lucide-svelte';
@@ -34,7 +35,7 @@
 			>
 				<RefreshCw size={16} class="mr-2" />
 				<span class="hidden sm:inline">Reset</span>
-				<span class="sm:hidden">Clear</span>
+				<span class="sm:hidden">{t('Clear')}</span>
 			</button>
 			<button
 				class="btn shadow-lg shadow-primary/20 transition-all duration-100 btn-sm btn-primary active:scale-[0.97] active:bg-primary/80"

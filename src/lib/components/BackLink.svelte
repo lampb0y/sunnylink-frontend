@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ChevronLeft } from 'lucide-svelte';
-	import { goto } from '$app/navigation';
+	import { goto } from '$lib/sunnyconf/navigation';
 	import { navHistory } from '$lib/stores/navHistory.svelte';
 
 	interface Props {

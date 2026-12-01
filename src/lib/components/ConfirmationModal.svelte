@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { Loader2 } from 'lucide-svelte';
@@ -43,7 +44,7 @@
 			class="absolute inset-0 bg-[var(--sl-overlay)] transition-opacity"
 			transition:fade={{ duration: 200 }}
 			onclick={close}
-			aria-label="Close modal"
+			aria-label={t('Close modal')}
 			disabled={isProcessing}
 		></button>
 

@@ -9,7 +9,7 @@
 // it silently pauses when the tab is backgrounded.
 
 import { toast } from 'svelte-sonner';
-import { goto } from '$app/navigation';
+import { goto } from '$lib/sunnyconf/navigation';
 import {
 	fetchCategoryTopics,
 	fetchTopicDetail,

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -6,7 +7,7 @@
 	import { modalLock } from '$lib/utils/modalLock';
 	import { AlertTriangle, Loader2, Trash2, X, ChevronLeft, ExternalLink } from 'lucide-svelte';
 	import { deregisterDevice, removeUserFromDevice } from '$lib/api/device';
-	import { logtoClient } from '$lib/logto/auth.svelte';
+	import { localSession } from '$lib/sunnyconf/session.svelte';
 
 	let {
 		open = $bindable(false),
@@ -73,7 +74,7 @@
 		fatalError = false;
 
 		try {
-			const token = await logtoClient?.getIdToken();
+			const token = await localSession?.getIdToken();
 			if (!token) throw new Error('Not authenticated');
 
 			try {
@@ -142,7 +143,7 @@
 				class="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.9] active:bg-[var(--sl-bg-subtle)] disabled:opacity-50 disabled:active:scale-100"
 				onclick={close}
 				disabled={isProcessing}
-				aria-label="Dismiss"
+				aria-label={t('Dismiss')}
 			>
 				<X size={16} />
 			</button>
@@ -195,7 +196,7 @@
 						onclick={backToStage1}
 						disabled={isProcessing}
 						class="-ml-2 inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.9] active:bg-[var(--sl-bg-subtle)] disabled:opacity-50 disabled:active:scale-100"
-						aria-label="Back"
+						aria-label={t('Back')}
 					>
 						<ChevronLeft size={16} />
 					</button>
@@ -216,7 +217,9 @@
 					</p>
 					<dl class="mt-1 flex flex-col gap-0.5">
 						<div class="flex items-baseline gap-2">
-							<dt class="shrink-0 text-[0.6875rem] text-[var(--sl-text-3)]">sunnylink Device ID</dt>
+							<dt class="shrink-0 text-[0.6875rem] text-[var(--sl-text-3)]">
+								{t('sunnylink Device ID')}
+							</dt>
 							<dd
 								class="min-w-0 flex-1 truncate text-right text-[0.6875rem] text-[var(--sl-text-2)]"
 							>
@@ -296,7 +299,7 @@
 						<span>Deregistering…</span>
 					{:else}
 						<Trash2 size={14} aria-hidden="true" />
-						<span>Deregister device</span>
+						<span>{t('Deregister device')}</span>
 					{/if}
 				</button>
 			{/if}
