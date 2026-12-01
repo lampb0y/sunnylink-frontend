@@ -347,18 +347,15 @@ export const deviceState = $state({
 
 	// Pairing Modal State
 	pairingState: {
-		isOpen: false,
-		deviceType: null as 'c3' | 'c4' | null
+		isOpen: false
 	},
 
-	openPairingModal(deviceType: 'c3' | 'c4' | null = null) {
+	openPairingModal() {
 		this.pairingState.isOpen = true;
-		this.pairingState.deviceType = deviceType;
 	},
 
 	closePairingModal() {
 		this.pairingState.isOpen = false;
-		this.pairingState.deviceType = null;
 	},
 
 	// Global Backup State

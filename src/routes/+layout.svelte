@@ -976,10 +976,7 @@
 	{devices}
 />
 
-<PairingModal
-	bind:open={deviceState.pairingState.isOpen}
-	bind:deviceType={deviceState.pairingState.deviceType}
-/>
+<PairingModal bind:open={deviceState.pairingState.isOpen} />
 
 {#if authState.isAuthenticated}
 	<WelcomeModal />

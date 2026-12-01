@@ -1,3 +1,6 @@
+packages:
+  - '.'
+
 # Keep the existing package.json build allowlist available to recent pnpm releases.
 allowBuilds:
   esbuild: true
