@@ -101,6 +101,18 @@ export function localAddress(address: string, useDefaultPort = true) {
 	return url.origin;
 }
 
+export function offlineDeviceAddress({
+	protocol,
+	hostname
+}: Pick<Location, 'protocol' | 'hostname'>) {
+	if (protocol !== 'http:' && protocol !== 'https:') return '';
+	try {
+		return localAddress(protocol + '//' + hostname);
+	} catch {
+		return '';
+	}
+}
+
 export class DeviceError extends Error {
 	constructor(
 		message: string,

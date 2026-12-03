@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { forget, localAddress, pair } from './connection';
+import { forget, localAddress, offlineDeviceAddress, pair } from './connection';
 import { dispatch } from './transport';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -8,6 +8,15 @@ it('accepts local SunnyConf addresses and rejects public credential destinations
 	expect(localAddress('192.168.1.42')).toBe('http://192.168.1.42:8765');
 	expect(localAddress('comma4.local:8766')).toBe('http://comma4.local:8766');
 	expect(() => localAddress('https://example.com')).toThrow();
+});
+
+it('suggests the SunnyConf port independently of the offline web server port', () => {
+	expect(offlineDeviceAddress(new URL('http://172.20.10.2:8766/'))).toBe('http://172.20.10.2:8765');
+	expect(offlineDeviceAddress(new URL('http://comma4.local:8765/'))).toBe(
+		'http://comma4.local:8765'
+	);
+	expect(offlineDeviceAddress(new URL('file:///SunnyLink-Offline.html'))).toBe('');
+	expect(offlineDeviceAddress(new URL('https://example.com/'))).toBe('');
 });
 
 it('preserves a false device toggle and confirms an asynchronous write without repeating it', async () => {

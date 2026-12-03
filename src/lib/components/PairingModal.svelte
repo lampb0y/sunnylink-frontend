@@ -9,7 +9,7 @@
 	import {
 		DeviceError,
 		listPeers,
-		localAddress,
+		offlineDeviceAddress,
 		pair,
 		reconnect,
 		type Peer
@@ -28,7 +28,6 @@
 	let savedPeers = $state<Peer[]>([]);
 	let discoveryState = $state<'searching' | 'found' | 'not_found'>('searching');
 	let discovery: AbortController | undefined;
-	let pageOrigin = $state('');
 
 	async function search() {
 		discovery?.abort();
@@ -54,12 +53,7 @@
 		pin = '';
 		error = '';
 		if (singleFile) {
-			try {
-				pageOrigin = localAddress(window.location.origin, false);
-			} catch {
-				pageOrigin = '';
-			}
-			address = pageOrigin;
+			address = offlineDeviceAddress(window.location);
 			return;
 		}
 		untrack(() => void search());
@@ -91,7 +85,7 @@
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();
-		void activate(() => pair(address, pin.trim(), address.trim() !== pageOrigin));
+		void activate(() => pair(address, pin.trim()));
 	}
 
 	function close() {
