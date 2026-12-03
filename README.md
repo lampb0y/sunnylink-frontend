@@ -24,21 +24,12 @@ The single file contains the application and map region labels. Model and map da
 
 单文件包含应用与地图地区名称。设备端实际下载模型和地图数据时可能需要互联网。设备详情与操作以已安装的 SunnyConf 服务所提供的接口为准。地区名称来自原地图页使用的 mapd 目录。
 
-### 从 GitHub Packages 获取离线版
+### 从 GitHub Releases 下载离线版
 
-推送到 `offline` 分支后，GitHub Actions 构建离线网页并发布到
-`ghcr.io/lampb0y/sunnylink-frontend-offline`。使用 `latest` 获取最新构建，
-或换成完整 Git 提交 SHA 获取对应版本。Actions 的运行页面也提供可直接下载的 HTML 构建产物。
+每次向 `offline` 分支推送后，GitHub Actions 会构建单文件离线网页，并将
+`SunnyLink-Offline.html` 附到对应的 Release。发布标签为 `offline-<完整提交 SHA>`。
 
-如包需要认证，先登录 `ghcr.io`。镜像只包含 HTML 文件，可直接提取：
-
-```sh
-image=ghcr.io/lampb0y/sunnylink-frontend-offline:latest
-docker pull "$image"
-container=$(docker create --entrypoint /unused "$image")
-docker cp "$container:/SunnyLink-Offline.html" ./SunnyLink-Offline.html
-docker rm "$container"
-```
+[下载最新离线网页](https://github.com/lampb0y/sunnylink-frontend/releases/latest/download/SunnyLink-Offline.html)
 
 ## Upstream project reference
 

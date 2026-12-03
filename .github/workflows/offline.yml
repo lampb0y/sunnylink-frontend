@@ -39,24 +39,23 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     permissions:
-      packages: write
+      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: SunnyLink-Offline
-          path: package
-      - name: Publish offline HTML to GitHub Packages
+      - name: Publish offline HTML to GitHub Releases
         env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY,,}-offline"
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker build --file - \
-            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --tag "$image:$GITHUB_SHA" --tag "$image:latest" package <<'DOCKERFILE'
-          FROM scratch
-          COPY SunnyLink-Offline.html /SunnyLink-Offline.html
-          DOCKERFILE
-          docker push "$image:$GITHUB_SHA"
-          docker push "$image:latest"
+          tag="offline-$GITHUB_SHA"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+          gh release create "$tag" SunnyLink-Offline.html \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "SunnyLink Offline (${GITHUB_SHA:0:7})" \
+            --notes "Single-file offline web app built from offline commit $GITHUB_SHA." \
+            --latest
