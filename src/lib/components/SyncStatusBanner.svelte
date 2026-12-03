@@ -111,10 +111,18 @@
 
 	let statusText = $derived.by(() => {
 		if (isFlushing)
-			return `Syncing ${queuedCount + pushingCount} change${queuedCount + pushingCount === 1 ? '' : 's'}...`;
-		if (queuedCount > 0) return `${queuedCount} change${queuedCount === 1 ? '' : 's'} pending`;
+			return t(
+				queuedCount + pushingCount === 1 ? 'Syncing {count} change…' : 'Syncing {count} changes…',
+				{ count: queuedCount + pushingCount }
+			);
+		if (queuedCount > 0)
+			return t(queuedCount === 1 ? '{count} change pending' : '{count} changes pending', {
+				count: queuedCount
+			});
 		if (confirmedCount > 0 && failedCount === 0)
-			return `${confirmedCount} change${confirmedCount === 1 ? '' : 's'} synced`;
+			return t(confirmedCount === 1 ? '{count} change synced' : '{count} changes synced', {
+				count: confirmedCount
+			});
 		return '';
 	});
 
@@ -159,14 +167,14 @@
 			{#if statusText}
 				<span class="flex-1 text-sm text-[var(--sl-text-2)]">{statusText}</span>
 				{#if queuedCount > 0 && isOnline && !isFlushing}
-					<span class="text-xs text-[var(--sl-text-3)]">Will sync automatically</span>
+					<span class="text-xs text-[var(--sl-text-3)]">{t('Will sync automatically')}</span>
 				{/if}
 			{/if}
 
 			{#if failedCount > 0}
 				<span class="flex items-center gap-1.5 text-sm leading-none text-red-600 dark:text-red-400">
 					<AlertTriangle size={14} />
-					{failedCount} failed
+					{t('{count} failed', { count: failedCount })}
 				</span>
 				{#if onRetryFailed}
 					<button
@@ -182,7 +190,7 @@
 					class="flex items-center gap-1.5 text-sm leading-none text-orange-600 dark:text-orange-400"
 				>
 					<Shield size={14} />
-					{blockedCount} blocked — vehicle is driving
+					{t('{count} blocked — vehicle is driving', { count: blockedCount })}
 				</span>
 			{/if}
 
@@ -191,13 +199,18 @@
 					class="flex items-center gap-1.5 text-sm leading-none text-amber-700 dark:text-amber-400"
 				>
 					<GitMerge size={14} />
-					{conflictCount} pending {conflictCount === 1 ? 'change' : 'changes'} need review
+					{t(
+						conflictCount === 1
+							? '{count} pending change needs review'
+							: '{count} pending changes need review',
+						{ count: conflictCount }
+					)}
 				</span>
 				<button
 					class="flex items-center gap-0.5 text-xs font-medium text-[var(--sl-text-1)] underline underline-offset-2 transition-all duration-100 hover:no-underline active:scale-[0.94] active:opacity-80"
 					onclick={() => (conflictExpanded = !conflictExpanded)}
 				>
-					{conflictExpanded ? 'Hide' : 'Review'}
+					{t(conflictExpanded ? 'Hide' : 'Review')}
 					{#if conflictExpanded}
 						<ChevronUp size={12} />
 					{:else}
@@ -226,20 +239,20 @@
 			>
 				<div class="mb-2 flex items-center justify-between gap-2">
 					<span class="text-[0.75rem] text-[var(--sl-text-3)]">
-						Device state changed while you were editing. Pick which value wins.
+						{t('Device state changed while you were editing. Pick which value wins.')}
 					</span>
 					<div class="flex shrink-0 gap-2">
 						<button
 							class="rounded-md px-2 py-1 text-xs font-medium text-[var(--sl-text-1)] underline underline-offset-2 transition-all duration-100 hover:no-underline active:scale-[0.94] active:bg-[var(--sl-bg-subtle)]"
 							onclick={() => batchPush.resolveApplyAll(deviceId)}
 						>
-							Apply all yours
+							{t('Apply all yours')}
 						</button>
 						<button
 							class="rounded-md px-2 py-1 text-xs font-medium text-[var(--sl-text-1)] underline underline-offset-2 transition-all duration-100 hover:no-underline active:scale-[0.94] active:bg-[var(--sl-bg-subtle)]"
 							onclick={() => batchPush.resolveKeepAll(deviceId)}
 						>
-							Keep all device
+							{t('Keep all device')}
 						</button>
 					</div>
 				</div>
@@ -253,12 +266,12 @@
 								{title}
 							</div>
 							<div class="mt-0.5 text-xs break-words text-[var(--sl-text-3)]">
-								Your:
+								{t('Your:')}
 								<span class="font-medium text-[var(--sl-text-2)]"
 									>{formatDriftValue(entry.yourValue, entry.key)}</span
 								>
 								<span class="mx-1">·</span>
-								Device:
+								{t('Device:')}
 								<span class="font-medium text-[var(--sl-text-2)]"
 									>{formatDriftValue(entry.deviceValue, entry.key)}</span
 								>
@@ -269,13 +282,13 @@
 								class="rounded-md border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-[var(--sl-bg-subtle)] active:scale-[0.96] active:bg-[var(--sl-bg-elevated)]"
 								onclick={() => batchPush.resolveApply(deviceId, entry.key)}
 							>
-								Apply yours
+								{t('Apply yours')}
 							</button>
 							<button
 								class="rounded-md border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--sl-text-1)] transition-all duration-100 hover:bg-[var(--sl-bg-subtle)] active:scale-[0.96] active:bg-[var(--sl-bg-elevated)]"
 								onclick={() => batchPush.resolveKeep(deviceId, entry.key)}
 							>
-								Keep device
+								{t('Keep device')}
 							</button>
 						</div>
 					</div>

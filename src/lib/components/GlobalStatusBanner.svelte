@@ -407,7 +407,7 @@
 					rel="noreferrer"
 					class="underline underline-offset-2 hover:text-[var(--sl-text-1)]"
 				>
-					View status page →
+					{t('View status page →')}
 				</a>
 			</div>
 		{/if}

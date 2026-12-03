@@ -171,8 +171,9 @@
 						>
 					</h1>
 					<p class="mb-8 text-lg leading-relaxed text-slate-400">
-						Secure, remote access to your comma device, Powered by sunnypilot. View status, change
-						settings, and manage your fleet with a premium, real-time dashboard.
+						{t(
+							'Secure, remote access to your comma device, Powered by sunnypilot. View status, change settings, and manage your fleet with a premium, real-time dashboard.'
+						)}
 					</p>
 					<div class="flex flex-col gap-4 sm:flex-row">
 						<button
@@ -210,7 +211,7 @@
 
 						<img
 							src="/landing-dashboard.png"
-							alt="sunnylink dashboard interface"
+							alt={t('sunnylink dashboard interface')}
 							class="w-full rounded-lg shadow-inner"
 						/>
 					</div>
@@ -227,8 +228,9 @@
 					{t('Everything you need to manage your device')}
 				</h2>
 				<p class="mt-4 text-lg text-slate-400">
-					Essential tools for every user. Simplify device management, whether you're a daily driver
-					or an advanced user.
+					{t(
+						"Essential tools for every user. Simplify device management, whether you're a daily driver or an advanced user."
+					)}
 				</p>
 			</div>
 
@@ -245,8 +247,9 @@
 					</div>
 					<h3 class="mb-3 text-xl font-semibold text-white">{t('Local Device Access')}</h3>
 					<p class="leading-relaxed text-slate-400">
-						Access your comma device from anywhere. No complex network setup, VPNs, or port
-						forwarding required.
+						{t(
+							'Access your comma device from anywhere. No complex network setup, VPNs, or port forwarding required.'
+						)}
 					</p>
 				</div>
 
@@ -262,8 +265,9 @@
 					</div>
 					<h3 class="mb-3 text-xl font-semibold text-white">{t('Real-time Control')}</h3>
 					<p class="leading-relaxed text-slate-400">
-						Toggle settings, check device power status, reboot remotely, and monitor health metrics
-						in real-time.
+						{t(
+							'Toggle settings, check device power status, reboot remotely, and monitor health metrics in real-time.'
+						)}
 					</p>
 				</div>
 
@@ -362,7 +366,8 @@
 					</a>
 				</div>
 				<div class="text-sm text-slate-500">
-					© {new Date().getFullYear()} sunnypilot. All rights reserved.
+					© {new Date().getFullYear()}
+					{t('sunnypilot. All rights reserved.')}
 				</div>
 			</div>
 		</div>

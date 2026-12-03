@@ -45,7 +45,7 @@
 			aria-label={t('Legacy sunnylink on this device')}
 		>
 			<Info size={16} class="shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-			<span class="min-w-0 flex-1 font-medium">Legacy sunnylink</span>
+			<span class="min-w-0 flex-1 font-medium">{t('Legacy sunnylink')}</span>
 			<ChevronRight size={14} class="shrink-0 opacity-60" aria-hidden="true" />
 		</button>
 	{:else if variant === 'chip'}
@@ -56,7 +56,7 @@
 			aria-label={t('Legacy sunnylink on this device')}
 		>
 			<Info size={10} aria-hidden="true" />
-			<span>Legacy</span>
+			<span>{t('Legacy')}</span>
 		</button>
 	{:else}
 		<!-- Dot is visual-only because it lives inside another button (DeviceStatusPill
@@ -67,7 +67,7 @@
 			title={t('Legacy sunnylink on this device')}
 			aria-label={t('Legacy sunnylink on this device')}
 		>
-			<span class="sr-only">Legacy device</span>
+			<span class="sr-only">{t('Legacy device')}</span>
 		</span>
 	{/if}
 

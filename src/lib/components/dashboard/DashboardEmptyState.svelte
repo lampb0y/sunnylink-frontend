@@ -14,7 +14,7 @@
 	<div
 		class="mb-6 h-32 w-32 text-primary"
 		role="img"
-		aria-label="Illustration of a sunnypilot device with pairing signals around it"
+		aria-label={t('Illustration of a sunnypilot device with pairing signals around it')}
 	>
 		{@html pairDeviceIllustration}
 	</div>
@@ -24,10 +24,10 @@
 		tabindex="-1"
 		class="text-[1.5rem] leading-tight font-semibold tracking-[-0.01em] text-[var(--sl-text-1)]"
 	>
-		Pair your first device
+		{t('Pair your first device')}
 	</h1>
 	<p class="mt-2 text-[0.9375rem] leading-relaxed text-[var(--sl-text-2)]">
-		Manage sunnypilot settings, push models, and keep your build in sync from anywhere.
+		{t('Manage sunnypilot settings, push models, and keep your build in sync from anywhere.')}
 	</p>
 
 	<button
@@ -46,7 +46,7 @@
 		aria-expanded={helpOpen}
 		aria-controls="empty-help"
 	>
-		What is pairing?
+		{t('What is pairing?')}
 	</button>
 
 	{#if helpOpen}
@@ -54,9 +54,9 @@
 			id="empty-help"
 			class="mt-3 max-w-[22rem] text-[0.8125rem] leading-relaxed text-[var(--sl-text-2)]"
 		>
-			Pairing links your sunnypilot device to this account over sunnylink so you can remotely view
-			its status, tweak settings, and push model bundles. You can unpair anytime from your device's
-			Account screen or here under My Devices.
+			{t(
+				"Pairing links your sunnypilot device to this account over sunnylink so you can remotely view its status, tweak settings, and push model bundles. You can unpair anytime from your device's Account screen or here under My Devices."
+			)}
 		</p>
 	{/if}
 </section>

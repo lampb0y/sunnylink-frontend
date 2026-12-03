@@ -428,7 +428,7 @@
 			<button
 				type="button"
 				class="ml-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[var(--sl-text-3)] transition-colors hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-[var(--sl-text-2)] active:scale-[0.94]"
-				aria-label="More details about {displayTitle}"
+				aria-label={t('More details about {name}', { name: displayTitle })}
 				onclick={(e) => {
 					e.stopPropagation();
 					detailsOpen = true;
@@ -450,7 +450,7 @@
 					<p
 						class="mt-0.5 text-[0.75rem] leading-snug font-[450] text-amber-700 dark:text-amber-400"
 					>
-						Vehicle engagement is disabled
+						{t('Vehicle engagement is disabled')}
 					</p>
 				{:else if item.description}
 					<p class="mt-0.5 text-[0.75rem] leading-snug font-[450] text-[var(--sl-text-3)]">
@@ -469,7 +469,7 @@
 						disabled={!enabled}
 						onclick={() => handleChange(false)}
 					>
-						Exit Offroad
+						{t('Exit Offroad')}
 					</button>
 				{:else}
 					<button
@@ -860,7 +860,7 @@
 							<button
 								class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-subtle)] disabled:active:scale-100"
 								disabled={!enabled || isPushing}
-								aria-label="Decrease {item.title}"
+								aria-label={t('Decrease {name}', { name: displayTitle })}
 								onclick={() => {
 									const current =
 										displayValue !== undefined ? Number(displayValue) : Number(item.min);
@@ -919,7 +919,7 @@
 							<button
 								class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-3)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-subtle)] disabled:active:scale-100"
 								disabled={!enabled || isPushing}
-								aria-label="Increase {item.title}"
+								aria-label={t('Increase {name}', { name: displayTitle })}
 								onclick={() => {
 									const current =
 										displayValue !== undefined ? Number(displayValue) : Number(item.min);

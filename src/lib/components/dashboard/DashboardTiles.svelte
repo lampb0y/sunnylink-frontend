@@ -28,7 +28,7 @@
 	];
 </script>
 
-<nav aria-label="Device features">
+<nav aria-label={t('Device features')}>
 	<ul class="grid list-none grid-cols-3 gap-3 p-0">
 		{#each TILES as tile}
 			{@const Icon = tile.icon}

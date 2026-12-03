@@ -186,7 +186,7 @@
 				{#if fetchingLatest}
 					<div class="flex flex-col items-center justify-center py-8 text-[var(--sl-text-2)]">
 						<Loader2 size={32} class="mb-4 animate-spin" />
-						<p>Checking for latest changes...</p>
+						<p>{t('Checking for latest changes...')}</p>
 					</div>
 				{:else}
 					{#if error}
@@ -240,9 +240,9 @@
 				>
 					{#if pushing}
 						<Loader2 size={18} class="mr-2 animate-spin" />
-						Pushing...
+						{t('Pushing...')}
 					{:else}
-						Confirm & Push
+						{t('Confirm & Push')}
 					{/if}
 				</button>
 			</div>

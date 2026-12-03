@@ -93,7 +93,7 @@
 				<p class="text-[0.8125rem] leading-snug text-amber-700 dark:text-amber-300">
 					<span class="font-medium">{t('Always Offroad Mode Active')}</span>
 					<span class="text-amber-700/80 dark:text-amber-300/80">
-						• sunnypilot will not engage or enable dashcam recording
+						{t('• sunnypilot will not engage or enable dashcam recording')}
 					</span>
 				</p>
 			</div>

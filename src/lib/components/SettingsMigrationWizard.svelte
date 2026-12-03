@@ -490,9 +490,9 @@
 				<div class="flex items-center justify-between">
 					<h3 class="text-lg font-semibold text-[var(--sl-text-1)]">
 						{#if ms.step === 1}
-							Device Migration Wizard
+							{t('Device Migration Wizard')}
 						{:else if ms.type === 'new'}
-							New Migration
+							{t('New Migration')}
 						{:else}
 							{t('Resume Migration')}
 						{/if}
@@ -502,7 +502,7 @@
 							<button
 								class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-2)] transition-all duration-100 hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-elevated)]"
 								onclick={minimize}
-								title="Minimize"
+								title={t('Minimize')}
 							>
 								<Minimize2 size={20} />
 							</button>
@@ -534,18 +534,17 @@
 									<Info class="mt-1 shrink-0 text-primary" size={24} />
 									<div class="space-y-2 text-sm text-[var(--sl-text-2)]">
 										<p>
-											<strong class="text-[var(--sl-text-1)]">How it works:</strong> This wizard helps
-											you transfer settings from one device to another.
+											<strong class="text-[var(--sl-text-1)]">{t('How it works:')}</strong>
+											{t('This wizard helps you transfer settings from one device to another.')}
 										</p>
 										<p>
-											<strong class="text-[var(--sl-text-1)]">Requirements:</strong> The source
-											device must be
-											<strong class="font-semibold text-[var(--sl-text-1)]">online</strong> to fetch
-											its configuration.
+											<strong class="text-[var(--sl-text-1)]">{t('Requirements:')}</strong>
+											{t('The source device must be online to fetch its configuration.')}
 										</p>
 										<p>
-											If you don't have the new device yet, you can download a backup file to
-											restore later.
+											{t(
+												"If you don't have the new device yet, you can download a backup file to restore later."
+											)}
 										</p>
 									</div>
 								</div>
@@ -562,9 +561,11 @@
 											<Play size={24} />
 										</div>
 										<div>
-											<h4 class="font-medium text-[var(--sl-text-1)]">Start New Migration</h4>
+											<h4 class="font-medium text-[var(--sl-text-1)]">
+												{t('Start New Migration')}
+											</h4>
 											<p class="mt-1 text-xs text-[var(--sl-text-2)]">
-												Copy settings from an online device.
+												{t('Copy settings from an online device.')}
 											</p>
 										</div>
 									</button>
@@ -584,7 +585,7 @@
 										<div>
 											<h4 class="font-medium text-[var(--sl-text-1)]">{t('Resume Migration')}</h4>
 											<p class="mt-1 text-xs text-[var(--sl-text-2)]">
-												Restore settings from a backup file.
+												{t('Restore settings from a backup file.')}
 											</p>
 										</div>
 									</button>
@@ -596,11 +597,11 @@
 								<div class="flex flex-col space-y-4">
 									<div class="text-center">
 										<h4 class="text-lg font-medium text-[var(--sl-text-1)]">
-											Select Source Device
+											{t('Select Source Device')}
 										</h4>
 										<div class="mt-1 flex items-center justify-center gap-2">
 											<p class="text-[var(--sl-text-2)]">
-												Choose an online device to copy settings from.
+												{t('Choose an online device to copy settings from.')}
 											</p>
 											<button
 												class="flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-xs text-primary transition-all duration-100 hover:bg-primary/10 active:scale-[0.94] active:bg-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
@@ -624,7 +625,7 @@
 										<div
 											class="rounded-lg bg-[var(--sl-bg-surface)] p-4 text-center text-[var(--sl-text-2)]"
 										>
-											No online devices found to copy from.
+											{t('No online devices found to copy from.')}
 										</div>
 									{:else}
 										<div class="grid max-h-60 gap-3 overflow-y-auto">
@@ -684,7 +685,7 @@
 														onclick={cancelFetch}
 													>
 														<Square size={16} class="fill-current" />
-														Stop
+														{t('Stop')}
 													</button>
 												</div>
 											</div>
@@ -694,7 +695,8 @@
 												disabled={!ms.sourceDeviceId || ms.isFetching}
 												onclick={handleSourceSelection}
 											>
-												Start Migration <Play size={18} class="ml-2" />
+												{t('Start Migration')}
+												<Play size={18} class="ml-2" />
 											</button>
 										{/if}
 									{/if}
@@ -707,17 +709,17 @@
 									</div>
 									<div class="text-center">
 										<h4 class="text-lg font-medium text-[var(--sl-text-1)]">
-											Upload Settings Backup
+											{t('Upload Settings Backup')}
 										</h4>
 										<p class="mt-1 text-[var(--sl-text-2)]">
-											Select a .json file containing the settings backup.
+											{t('Select a .json file containing the settings backup.')}
 										</p>
 									</div>
 
 									<label
 										class="btn relative transition-all duration-100 btn-primary active:scale-[0.97] active:bg-primary/80"
 									>
-										Choose File
+										{t('Choose File')}
 										<input
 											type="file"
 											accept=".json"
@@ -749,7 +751,9 @@
 								<!-- Start New: Target/Download -->
 								<div class="space-y-6">
 									<div class="text-center">
-										<h4 class="text-lg font-medium text-[var(--sl-text-1)]">Settings Fetched</h4>
+										<h4 class="text-lg font-medium text-[var(--sl-text-1)]">
+											{t('Settings Fetched')}
+										</h4>
 										{#if ms.error}
 											<div
 												class="mx-auto mt-2 flex items-start gap-3 rounded-lg bg-yellow-500/10 p-3 text-left text-sm text-yellow-700 dark:text-yellow-200"
@@ -762,7 +766,8 @@
 											</div>
 										{:else}
 											<p class="text-[var(--sl-text-2)]">
-												Successfully fetched settings from {devices.find(
+												{t('Successfully fetched settings from')}
+												{devices.find(
 													(d: DeviceAuthResponseModel) => d.device_id === ms.sourceDeviceId
 												)?.alias || ms.sourceDeviceId}.
 											</p>
@@ -827,7 +832,7 @@
 											onclick={handleDownloadFetchedBackup}
 										>
 											<Download size={18} class="mr-2" />
-											Download & Finish Later
+											{t('Download & Finish Later')}
 										</button>
 										<button
 											class="btn transition-all duration-100 btn-primary active:scale-[0.97] active:bg-primary/80 disabled:active:scale-100"
@@ -848,7 +853,7 @@
 										</h4>
 										<div class="mt-1 flex items-center justify-center gap-2">
 											<p class="text-[var(--sl-text-2)]">
-												Choose an online device to apply settings to.
+												{t('Choose an online device to apply settings to.')}
 											</p>
 											<button
 												class="flex items-center gap-1 rounded px-2 py-0.5 text-xs text-primary transition-all duration-100 hover:bg-primary/10 active:scale-[0.94] active:bg-primary/20"
@@ -925,7 +930,7 @@
 									<!-- Source -->
 									<div class="flex flex-1 flex-col items-center overflow-hidden text-center">
 										<span class="text-xs font-bold tracking-wider text-[var(--sl-text-3)] uppercase"
-											>Source</span
+											>{t('Source')}</span
 										>
 										<div
 											class="mt-1 w-full truncate font-medium text-[var(--sl-text-1)]"
@@ -953,7 +958,7 @@
 									<!-- Target -->
 									<div class="flex flex-1 flex-col items-center overflow-hidden text-center">
 										<span class="text-xs font-bold tracking-wider text-[var(--sl-text-3)] uppercase"
-											>Target</span
+											>{t('Target')}</span
 										>
 										<div
 											class="mt-1 w-full truncate font-medium text-[var(--sl-text-1)]"
@@ -984,7 +989,7 @@
 									>
 										<Loader2 size={32} class="mb-4 animate-spin text-primary" />
 										<h5 class="text-lg font-medium text-[var(--sl-text-1)]">
-											Comparing Settings...
+											{t('Comparing Settings...')}
 										</h5>
 										<p class="mt-2 text-[var(--sl-text-2)]">{ms.status}</p>
 									</div>
@@ -997,10 +1002,10 @@
 									>
 										<Check size={32} class="mx-auto mb-4 text-emerald-600 dark:text-emerald-400" />
 										<h5 class="text-lg font-medium text-[var(--sl-text-1)]">
-											No Differences Found
+											{t('No Differences Found')}
 										</h5>
 										<p class="mt-2 text-[var(--sl-text-2)]">
-											The target device already has all the settings from the backup.
+											{t('The target device already has all the settings from the backup.')}
 										</p>
 									</div>
 								{:else}
@@ -1013,9 +1018,9 @@
 												class="bg-[var(--sl-bg-elevated)] text-xs font-bold text-[var(--sl-text-2)] uppercase"
 											>
 												<tr>
-													<th class="w-[40%] p-3">Setting</th>
-													<th class="w-[30%] p-3">Current Value</th>
-													<th class="w-[30%] p-3">New Value</th>
+													<th class="w-[40%] p-3">{t('Setting')}</th>
+													<th class="w-[30%] p-3">{t('Current Value')}</th>
+													<th class="w-[30%] p-3">{t('New Value')}</th>
 												</tr>
 											</thead>
 											<tbody class="divide-y divide-[var(--sl-border)]">
@@ -1070,8 +1075,10 @@
 										<p class="flex items-start gap-2">
 											<FileJson size={16} class="mt-0.5 shrink-0" />
 											<span>
-												Clicking "Apply" will <strong>stage</strong> these {ms.comparison.length} changes.
-												You will still need to click "Push to Device" to save them permanently.
+												{t(
+													'Clicking “Apply” will stage these {count} changes. Click “Push to Device” to save them permanently.',
+													{ count: ms.comparison.length }
+												)}
 											</span>
 										</p>
 									</div>

@@ -1,6 +1,7 @@
 import Fuse, { type IFuseOptions, type FuseResultMatch } from 'fuse.js';
 import type { RenderableSetting } from '$lib/types/settings';
 import type { SettingsSchema } from '$lib/types/schema';
+import { settingTitles } from '$lib/sunnyconf/setting-titles';
 
 export interface SearchResult {
 	setting: RenderableSetting;
@@ -11,6 +12,7 @@ export interface SearchResult {
 interface SearchRecord {
 	setting: RenderableSetting;
 	title: string;
+	localizedTitle?: string;
 	key: string;
 	description: string;
 	category: string;
@@ -29,13 +31,14 @@ interface SearchRecord {
 const FUSE_OPTIONS: IFuseOptions<SearchRecord> = {
 	keys: [
 		{ name: 'title', weight: 0.5 },
+		{ name: 'localizedTitle', weight: 0.5 },
 		{ name: 'key', weight: 0.3 },
 		{ name: 'description', weight: 0.15 },
 		{ name: 'category', weight: 0.05 }
 	],
 	threshold: 0.3,
 	ignoreLocation: true,
-	minMatchCharLength: 3,
+	minMatchCharLength: 2,
 	useExtendedSearch: true,
 	includeScore: true,
 	includeMatches: true
@@ -54,6 +57,7 @@ function getFuse(settings: readonly RenderableSetting[]): Fuse<SearchRecord> {
 		const records: SearchRecord[] = settings.map((s) => ({
 			setting: s,
 			title: s._extra?.title || s.label,
+			localizedTitle: settingTitles[s.key],
 			key: s.key,
 			description: s._extra?.description || s.description,
 			category: s.category
@@ -72,6 +76,7 @@ export interface SchemaItemRecord {
 	 *  since sub_items don't get their own DOM id. */
 	anchorKey: string;
 	title: string;
+	localizedTitle?: string;
 	description: string;
 	panelId: string;
 	panelLabel: string;
@@ -89,13 +94,14 @@ export interface SchemaSearchResult {
 const SCHEMA_FUSE_OPTIONS: IFuseOptions<SchemaItemRecord> = {
 	keys: [
 		{ name: 'title', weight: 0.5 },
+		{ name: 'localizedTitle', weight: 0.5 },
 		{ name: 'key', weight: 0.3 },
 		{ name: 'description', weight: 0.15 },
 		{ name: 'panelLabel', weight: 0.05 }
 	],
 	threshold: 0.3,
 	ignoreLocation: true,
-	minMatchCharLength: 3,
+	minMatchCharLength: 2,
 	useExtendedSearch: true,
 	includeScore: true,
 	includeMatches: true
@@ -185,7 +191,13 @@ export function buildSchemaRecords(schema: SettingsSchema): SchemaItemRecord[] {
 function getSchemaFuse(schema: SettingsSchema): Fuse<SchemaItemRecord> {
 	let fuse = schemaFuseCache.get(schema);
 	if (!fuse) {
-		fuse = new Fuse(buildSchemaRecords(schema), SCHEMA_FUSE_OPTIONS);
+		fuse = new Fuse<SchemaItemRecord>(
+			buildSchemaRecords(schema).map((item) => ({
+				...item,
+				localizedTitle: settingTitles[item.key]
+			})),
+			SCHEMA_FUSE_OPTIONS
+		);
 		schemaFuseCache.set(schema, fuse);
 	}
 	return fuse;

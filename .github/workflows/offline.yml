@@ -27,7 +27,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm exec vitest run --project server src/lib/sunnyconf
+      - run: pnpm exec vitest run --project server src/lib/sunnyconf src/lib/utils/search.spec.ts
       - run: pnpm build:offline
       - uses: actions/upload-artifact@v4
         with:

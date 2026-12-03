@@ -139,15 +139,17 @@
 			<div class="p-6">
 				<div class="mb-6 space-y-4 text-[var(--sl-text-2)]">
 					<p class="font-semibold text-[var(--sl-text-1)]">
-						WARNING: This action will immediately stop the vehicle from engaging.
+						{t('WARNING: This action will immediately stop the vehicle from engaging.')}
 					</p>
 					<p>
-						Enabling Always Offroad Mode while driving is extremely dangerous and will cause
-						sunnypilot to disengage immediately.
+						{t(
+							'Enabling Always Offroad Mode while driving is extremely dangerous and will cause sunnypilot to disengage immediately.'
+						)}
 					</p>
 					<p>
-						Only proceed if the vehicle is parked and you need to keep the device in offroad mode
-						for maintenance or updates.
+						{t(
+							'Only proceed if the vehicle is parked and you need to keep the device in offroad mode for maintenance or updates.'
+						)}
 					</p>
 				</div>
 
@@ -156,7 +158,9 @@
 						class="mb-6 flex items-center gap-3 rounded-lg bg-red-50 p-4 text-red-600 dark:bg-red-500/10 dark:text-red-400"
 					>
 						<AlertTriangle size={20} />
-						<p>sunnypilot is currently engaged. Disengage before enabling Always Offroad Mode.</p>
+						<p>
+							{t('sunnypilot is currently engaged. Disengage before enabling Always Offroad Mode.')}
+						</p>
 					</div>
 				{:else if error}
 					<div

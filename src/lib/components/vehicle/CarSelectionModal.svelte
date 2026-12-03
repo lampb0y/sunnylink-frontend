@@ -133,7 +133,7 @@
 					</div>
 				{:else if groupedCars.length === 0}
 					<div class="flex h-40 items-center justify-center text-[var(--sl-text-3)]">
-						No vehicles found matching "{searchQuery}"
+						{t('No vehicles found matching “{query}”', { query: searchQuery })}
 					</div>
 				{:else}
 					<div class="space-y-4 p-2">
