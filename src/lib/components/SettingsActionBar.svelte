@@ -24,7 +24,7 @@
 				<span class="text-sm font-bold">{changeCount}</span>
 			</div>
 			<span class="text-sm font-medium text-[var(--sl-text-1)]">
-				{changeCount === 1 ? 'Setting' : 'Settings'} modified
+				{t(changeCount === 1 ? 'Setting modified' : 'Settings modified')}
 			</span>
 		</div>
 
@@ -34,7 +34,7 @@
 				onclick={onReset}
 			>
 				<RefreshCw size={16} class="mr-2" />
-				<span class="hidden sm:inline">Reset</span>
+				<span class="hidden sm:inline">{t('Reset')}</span>
 				<span class="sm:hidden">{t('Clear')}</span>
 			</button>
 			<button
@@ -42,8 +42,8 @@
 				onclick={onPush}
 			>
 				<Save size={16} class="mr-2" />
-				<span class="hidden sm:inline">Push to Device</span>
-				<span class="sm:hidden">Push</span>
+				<span class="hidden sm:inline">{t('Push to Device')}</span>
+				<span class="sm:hidden">{t('Push')}</span>
 			</button>
 		</div>
 	</div>

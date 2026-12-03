@@ -244,7 +244,7 @@
 			<div class="mt-12">
 				<div class="px-4">
 					<p class="text-[0.9375rem] font-medium text-[var(--sl-text-1)]">
-						{brandData?.title ?? currentBrand}
+						{t(brandData?.title ?? currentBrand ?? '')}
 					</p>
 					{#if brandData?.description}
 						<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">

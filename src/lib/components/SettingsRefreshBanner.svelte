@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { goto } from '$lib/sunnyconf/navigation';
 	import { slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -17,8 +18,8 @@
 
 	let countLabel = $derived(
 		entries.length === 1
-			? '1 setting changed on device'
-			: `${entries.length} settings changed on device`
+			? t('1 setting changed on device')
+			: t('{count} settings changed on device', { count: entries.length })
 	);
 
 	function toggleExpanded() {
@@ -73,11 +74,11 @@
 					</p>
 					{#if tone === 'caution'}
 						<p class="mt-0.5 text-[0.75rem] text-amber-700/80 dark:text-amber-400/80">
-							You have unsaved local changes — review the updated values below.
+							{t('You have unsaved local changes — review the updated values below.')}
 						</p>
 					{:else}
 						<p class="mt-0.5 text-[0.75rem] text-[var(--sl-text-2)]">
-							Changes made on your device. Tap an item to review.
+							{t('Changes made on your device. Tap an item to review.')}
 						</p>
 					{/if}
 				</div>
@@ -97,7 +98,7 @@
 				<button
 					type="button"
 					onclick={dismissAll}
-					aria-label="Dismiss all changed-setting notifications"
+					aria-label={t('Dismiss all changed-setting notifications')}
 					class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--sl-text-2)] transition-all duration-100 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.94]"
 				>
 					<X size={16} aria-hidden="true" />
@@ -137,7 +138,7 @@
 													{entry.newDisplay}
 												</span>
 											{:else}
-												<span class="text-[var(--sl-text-3)]">New:</span>
+												<span class="text-[var(--sl-text-3)]">{t('New:')}</span>
 												<span
 													class="ml-1 font-medium {tone === 'caution'
 														? 'text-amber-700 dark:text-amber-300'

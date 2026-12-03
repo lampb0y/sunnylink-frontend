@@ -724,8 +724,8 @@
 								sunnylink
 							</p>
 							<div class="text-[0.625rem] leading-3 text-[var(--sl-text-3)]">
-								<p>via SunnyConf</p>
-								<p>dev by Terence</p>
+								<p>{t('via SunnyConf')}</p>
+								<p>{t('dev by Terence')}</p>
 							</div>
 						</div>
 					</div>
@@ -976,10 +976,7 @@
 	{devices}
 />
 
-<PairingModal
-	bind:open={deviceState.pairingState.isOpen}
-	bind:deviceType={deviceState.pairingState.deviceType}
-/>
+<PairingModal bind:open={deviceState.pairingState.isOpen} />
 
 {#if authState.isAuthenticated}
 	<WelcomeModal />

@@ -1430,11 +1430,11 @@
 					<div class="flex-1">
 						<p class="text-sm text-amber-800 dark:text-yellow-200/80">
 							{#if retryFailed}
-								<span class="font-medium">{t('Still offline')}</span> — Device not reachable. Showing
-								cached models.
+								<span class="font-medium">{t('Still offline')}</span>
+								{t('— Device not reachable. Showing cached models.')}
 							{:else}
-								<span class="font-medium">{t('Offline')}</span> — Showing cached models. Changes disabled
-								until device is online.
+								<span class="font-medium">{t('Offline')}</span>
+								{t('— Showing cached models. Changes disabled until device is online.')}
 							{/if}
 						</p>
 						{#if lastRetryAt}
@@ -1500,7 +1500,7 @@
 										class="text-[0.75rem] text-[var(--sl-text-2)] transition-all duration-100 hover:text-red-600 active:scale-[0.94] active:opacity-80 disabled:opacity-40 disabled:active:scale-100 dark:hover:text-red-400"
 										onclick={cancelDownload}
 										disabled={sendingModel}
-										title="Cancel the download and clear the download ref on the device"
+										title={t('Cancel the download and clear the download ref on the device')}
 									>
 										{t('Cancel Download')}
 									</button>
@@ -1598,7 +1598,9 @@
 						</button>
 					{/if}
 					<span class="ml-auto pb-2.5 text-[0.75rem] text-[var(--sl-text-3)]">
-						{activeModelList?.length ?? 0} models
+						{t(activeModelList?.length === 1 ? '{count} model' : '{count} models', {
+							count: activeModelList?.length ?? 0
+						})}
 					</span>
 				</div>
 				<div class="border-b border-[var(--sl-border-muted)] bg-[var(--sl-bg-surface)] px-4 py-2.5">
@@ -1635,7 +1637,7 @@
 					{:else if groupedModels.length === 0}
 						<div class="p-6 text-center text-[var(--sl-text-3)]">
 							{#if searchQuery}
-								No models available matching "{searchQuery}"
+								{t('No models available matching “{query}”', { query: searchQuery })}
 							{:else}
 								{t('No models available')}
 							{/if}

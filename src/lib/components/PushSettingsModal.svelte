@@ -172,13 +172,18 @@
 			<div class="border-b border-[var(--sl-border)] bg-[var(--sl-bg-input)] p-6">
 				<h3 class="text-xl font-bold text-[var(--sl-text-1)]">{t('Review Changes')}</h3>
 				<p class="mt-1 text-[var(--sl-text-2)]">
-					You are about to push {changeList.length} setting{changeList.length === 1 ? '' : 's'} to
-					{#if alias && alias !== deviceId}
-						<span class="font-bold text-[var(--sl-text-1)]">{alias}</span>
-						<span class="text-sm italic">({deviceId})</span>
-					{:else}
-						<span class="font-bold text-[var(--sl-text-1)]">{deviceId}</span>
-					{/if}.
+					{t(
+						changeList.length === 1
+							? 'You are about to push {count} setting to {device}.'
+							: 'You are about to push {count} settings to {device}.',
+						{
+							count: changeList.length,
+							device:
+								alias && deviceId && alias !== deviceId
+									? `${alias} (${deviceId})`
+									: (alias ?? deviceId ?? t('Device'))
+						}
+					)}
 				</p>
 			</div>
 
@@ -186,7 +191,7 @@
 				{#if fetchingLatest}
 					<div class="flex flex-col items-center justify-center py-8 text-[var(--sl-text-2)]">
 						<Loader2 size={32} class="mb-4 animate-spin" />
-						<p>Checking for latest changes...</p>
+						<p>{t('Checking for latest changes...')}</p>
 					</div>
 				{:else}
 					{#if error}
@@ -240,9 +245,9 @@
 				>
 					{#if pushing}
 						<Loader2 size={18} class="mr-2 animate-spin" />
-						Pushing...
+						{t('Pushing...')}
 					{:else}
-						Confirm & Push
+						{t('Confirm & Push')}
 					{/if}
 				</button>
 			</div>

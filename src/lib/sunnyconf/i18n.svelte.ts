@@ -165,6 +165,11 @@ const zh: Record<string, string> = {
 	'Record and Upload Driver Camera': '录制并上传驾驶员摄像头视频',
 	'Screen Brightness': '屏幕亮度',
 	'Screen Timeout': '屏幕超时',
+	'Paired devices': '已配对设备',
+	'Find SunnyConf devices': '查找 SunnyConf 设备',
+	'Searching for SunnyConf…': '正在查找 SunnyConf 设备…',
+	'SunnyConf found.': '已找到 SunnyConf 设备。',
+	'No device found. Enter its address manually.': '未找到设备，可手动输入地址。',
 	address: '请输入局域网 IP 或 .local 主机名。',
 	bad_code: '配对码错误。',
 	pairing_disabled: '请先在 comma 设备上设置 SunnyConf 配对码。',
@@ -417,7 +422,424 @@ const zh: Record<string, string> = {
 	'Upload data from the driver facing camera and help improve the driver monitoring algorithm.':
 		'上传驾驶员摄像头数据以帮助改进驾驶员监控算法。',
 	'Record and store microphone audio while driving. The audio will be included in the dashcam video in comma connect.':
-		'行车时录制并保存麦克风音频。comma connect 中的行车视频会包含这些音频。'
+		'行车时录制并保存麦克风音频。comma connect 中的行车视频会包含这些音频。',
+	'(metered)': '（按流量计费）',
+	'A newer sunnypilot pairs better with sunnylink 2.0':
+		'新版 sunnypilot 与 SunnyLink 2.0 兼容性更好',
+	'Access your comma device from anywhere. No complex network setup, VPNs, or port forwarding required.':
+		'在同一局域网内通过 SunnyConf 访问你的 comma 设备。',
+	'All announcements': '所有公告',
+	'Announcements from the sunnypilot team': 'sunnypilot 团队公告',
+	'Apply all yours': '全部使用本地值',
+	'Apply yours': '使用本地值',
+	"Back to What's new": '返回更新动态',
+	'Before you deregister': '注销前请确认',
+	'Cancel selection': '取消选择',
+	'Cancel the download and clear the download ref on the device': '取消下载并清除设备上的下载记录',
+	'Changes made on your device. Tap an item to review.': '设备上的设置已更改。点按设置项查看详情。',
+	'Check back soon for the latest sunnylink updates': '稍后回来查看 SunnyLink 的最新动态',
+	'Checking for latest changes...': '正在检查最新更改…',
+	'Choose File': '选择文件',
+	'Choose an online device to apply settings to.': '选择要接收设置的在线设备。',
+	'Choose an online device to copy settings from.': '选择要复制设置的在线设备。',
+	'Clear query': '清除搜索内容',
+	'Close details': '关闭详情',
+	'Comparing Settings...': '正在比较设置…',
+	'Confirm & Push': '确认并推送',
+	'Confirm deregister': '确认注销设备',
+	'Continue anyway': '仍然继续',
+	'Copy settings from an online device.': '从在线设备复制设置。',
+	"Couldn't load announcements": '无法加载公告',
+	'Current Value': '当前值',
+	'Decrease value': '减小数值',
+	'Deregistering removes this device from your account and is irreversible.':
+		'注销会将此设备从你的账户中移除，且无法撤销。',
+	'Deregistering…': '正在注销…',
+	'Device Migration Wizard': '设备迁移向导',
+	'Device build info': '设备构建信息',
+	'Device features': '设备功能',
+	'Device state changed while you were editing. Pick which value wins.':
+		'编辑期间设备状态发生变化，请选择要保留的值。',
+	'Device:': '设备值：',
+	'Dismiss all changed-setting notifications': '关闭所有设置变更通知',
+	'Download & Finish Later': '下载备份，稍后完成',
+	'Enabling Always Offroad Mode while driving is extremely dangerous and will cause sunnypilot to disengage immediately.':
+		'行驶时启用始终非行车模式非常危险，会导致 sunnypilot 立即退出驾驶辅助。',
+	'Exit Offroad': '退出非行车状态',
+	'Force re-fetch of settings schema from device': '从设备重新获取设置定义',
+	'How it works:': '使用说明：',
+	"If you don't have the new device yet, you can download a backup file to restore later.":
+		'如果新设备还未准备好，可以先下载备份文件，之后再恢复。',
+	'Illustration of a sunnypilot device with pairing signals around it': 'sunnypilot 设备配对示意图',
+	'Increase value': '增大数值',
+	'It may have been removed or is not a sunnylink announcement.':
+		'这条内容可能已被移除，或不属于 SunnyLink 公告。',
+	'Keep all device': '全部保留设备值',
+	'Keep device': '保留设备值',
+	'Keys marked "No Value" typically mean the device is using default values and no custom setting has been saved. These are safe to skip.':
+		'标记为「无值」的项目通常表示设备正在使用默认值，尚未保存自定义设置，可以跳过。',
+	Legacy: '旧版',
+	'Legacy Device Banner': '旧版设备提示',
+	'Legacy device': '旧版设备',
+	'Legacy sunnylink': '旧版 SunnyLink',
+	'Legacy sunnylink banner': '旧版 SunnyLink 提示',
+	'Live vehicle data + capability refresh': '实时车辆数据和设备功能刷新',
+	'Loading branch': '正在加载分支',
+	'Loading commit': '正在加载提交',
+	'Loading preview…': '正在加载预览…',
+	'Loading version': '正在加载版本',
+	'Loading…': '正在加载…',
+	'Manage sunnypilot settings, push models, and keep your build in sync from anywhere.':
+		'管理 sunnypilot 设置、推送模型并同步设备。',
+	'Mark as read': '标记为已读',
+	'Mark as unread': '标记为未读',
+	Minimize: '最小化',
+	"Most issues — device offline, settings not syncing, login problems — don't require a deregister. Reporting a bug on the community forum is almost always the right first step.":
+		'设备离线、设置未同步或登录失败等问题通常无需注销设备。可以先在社区论坛反馈问题。',
+	New: '新功能',
+	'New Migration': '新建迁移',
+	'New Value': '新值',
+	'New:': '新值：',
+	'No Differences Found': '未发现差异',
+	'No announcements yet': '暂无公告',
+	'No online devices found to copy from.': '找不到可以复制设置的在线设备。',
+	'No settings available for this panel': '此面板没有可用的设置',
+	'Only proceed if the vehicle is parked and you need to keep the device in offroad mode for maintenance or updates.':
+		'仅在车辆已停稳，且需要让设备保持在非行车状态以进行维护或更新时继续。',
+	'Open search (press Cmd+K or Ctrl+K)': '打开搜索（按 Cmd+K 或 Ctrl+K）',
+	'Pair your first device': '配对第一台设备',
+	"Pairing links your sunnypilot device to this account over sunnylink so you can remotely view its status, tweak settings, and push model bundles. You can unpair anytime from your device's Account screen or here under My Devices.":
+		'配对后，你可以查看 sunnypilot 设备的状态、调整设置和推送模型。你可以随时从设备上的账户页面或此处的「我的设备」取消配对。',
+	'Permanently remove this device from your account. This cannot be undone.':
+		'将此设备从账户中永久移除。此操作无法撤销。',
+	Pinned: '置顶',
+	'Post not found': '找不到公告',
+	Push: '推送',
+	'Push to Device': '推送到设备',
+	'Pushing...': '正在推送…',
+	RO: '只读',
+	Read: '已读',
+	Recent: '最近使用',
+	"Recommended: update sunnypilot for the changes that work alongside sunnylink 2.0. You'll get:":
+		'建议更新设备上的 sunnypilot，以使用 SunnyLink 2.0 的功能：',
+	'Refresh announcements': '刷新公告',
+	'Refresh now': '立即刷新',
+	'Remove all cached schemas, values, and pending changes':
+		'清除所有缓存的设置定义、设置值和待推送更改',
+	'Remove all pending settings changes for current device': '清除此设备尚未推送的设置更改',
+	'Report an issue on the forum': '在论坛反馈问题',
+	'Requirements:': '前提条件：',
+	Reset: '重置',
+	'Restore settings from a backup file.': '从备份文件恢复设置。',
+	'Scroll for more': '向下滚动查看更多',
+	'Search results': '搜索结果',
+	'Search settings…': '搜索设置…',
+	'Secure, remote access to your comma device, Powered by sunnypilot. View status, change settings, and manage your fleet with a premium, real-time dashboard.':
+		'通过实时仪表盘访问运行 sunnypilot 的 comma 设备，查看状态、修改设置并管理已配对的设备。',
+	'See all announcements': '查看所有公告',
+	'Select Source Device': '选择源设备',
+	'Select a .json file containing the settings backup.': '选择包含设置备份的 .json 文件。',
+	Setting: '设置项',
+	'Settings Fetched': '已读取设置',
+	'Show the top banner when this device runs legacy sunnylink':
+		'设备使用旧版 SunnyLink 时显示顶部提示栏',
+	Source: '来源',
+	'Start Migration': '开始迁移',
+	'Start New Migration': '开始新迁移',
+	'Step 2 of 2': '第 2 步，共 2 步',
+	Stop: '停止',
+	'Successfully fetched settings from': '已成功读取设置，来源：',
+	Suggested: '建议',
+	Target: '目标',
+	'The full sunnylink 2.0 experience': 'SunnyLink 2.0 的全部功能',
+	'The latest settings + toggles': '最新设置和功能开关',
+	'The target device already has all the settings from the backup.': '目标设备的设置已与备份一致。',
+	'This is destructive and permanent.': '此操作会永久移除设备。',
+	'This wizard helps you transfer settings from one device to another.':
+		'此向导可以将设置从一台设备迁移到另一台。',
+	'Update sunnypilot on the device to access newer features.':
+		'更新设备上的 sunnypilot 即可使用较新的功能。',
+	'Upload Settings Backup': '上传设置备份',
+	"Using legacy sunnylink with this device's sunnypilot version":
+		'此设备的 sunnypilot 版本使用旧版 SunnyLink',
+	'Vehicle engagement is disabled': '驾驶辅助已禁用',
+	'View JSON': '查看 JSON',
+	'View status page →': '查看状态页面 →',
+	'WARNING: This action will immediately stop the vehicle from engaging.':
+		'警告：此操作将立即禁止启用驾驶辅助。',
+	'Waiting for device to reconnect': '正在等待设备重新连接',
+	"We'll ping you when the team posts a new update.": '团队发布新动态时，你会收到通知。',
+	'What is pairing?': '什么是配对？',
+	'Will sync automatically': '将自动同步',
+	'You have unsaved local changes — review the updated values below.':
+		'你有尚未保存的本地更改，请检查下方更新后的值。',
+	"You're about to deregister:": '即将注销以下设备：',
+	"You're all caught up": '暂无未读通知',
+	'Your:': '本地值：',
+	close: '关闭',
+	'dev by Terence': 'Terence 开发',
+	navigate: '移动选择',
+	open: '打开',
+	"sunnylink - What's new": 'SunnyLink 更新动态',
+	'sunnylink dashboard interface': 'SunnyLink 仪表盘界面',
+	'sunnypilot is currently engaged. Disengage before enabling Always Offroad Mode.':
+		'sunnypilot 正在提供驾驶辅助。请先退出驾驶辅助，再启用始终非行车模式。',
+	'sunnypilot. All rights reserved.': 'sunnypilot。保留所有权利。',
+	'via SunnyConf': '通过 SunnyConf 连接',
+	'— Device not reachable. Showing cached models.': '设备无法访问，正在显示缓存的模型。',
+	'— Device not reachable. Showing cached settings.': '设备无法访问，正在显示缓存的设置。',
+	'— Showing cached models. Changes disabled until device is online.':
+		'正在显示缓存的模型。设备上线后才能更改。',
+	'— Showing cached settings. Changes disabled until device is online.':
+		'正在显示缓存的设置。设备上线后才能修改。',
+	'— Unable to reach device. Settings may be outdated.': '无法访问设备，显示的设置可能已过时。',
+	'• sunnypilot will not engage or enable dashcam recording':
+		'• sunnypilot 将不会启用驾驶辅助或行车记录。',
+	'Clicking “Apply” will stage these {count} changes. Click “Push to Device” to save them permanently.':
+		'点击「应用」会暂存这 {count} 项更改。点击「推送到设备」后才会保存到设备。',
+	'Decrease {name}': '减小「{name}」',
+	'Device details for {name}': '{name}的设备详情',
+	Hide: '隐藏',
+	'Hide failed keys ({count})': '隐藏读取失败的设置（{count}）',
+	'Increase {name}': '增大「{name}」',
+	'Keep typing — at least {count} characters.': '请继续输入，至少需要 {count} 个字符。',
+	'More details about {name}': '查看「{name}」的详情',
+	'No device selected.': '尚未选择设备。',
+	'No models available matching “{query}”': '没有与「{query}」匹配的模型',
+	'No settings match “{query}”.': '没有与「{query}」匹配的设置。',
+	'No vehicles found matching “{query}”': '没有与「{query}」匹配的车型',
+	'Pending changes cleared.': '已清除待推送的更改。',
+	'Read-Only Settings ({count})': '只读设置（{count}）',
+	Review: '检查',
+	'Schema cache cleared. Will re-fetch on next page load.':
+		'设置定义缓存已清除，下次打开页面时会重新获取。',
+	'Setting modified': '已修改设置',
+	'Settings modified': '已修改设置',
+	'Show failed keys ({count})': '显示读取失败的设置（{count}）',
+	'Syncing {count} changes…': '正在同步 {count} 项更改…',
+	'Syncing {count} change…': '正在同步 {count} 项更改…',
+	'The source device must be online to fetch its configuration.':
+		'源设备必须在线，才能读取其配置。',
+	'{count} blocked — vehicle is driving': '车辆正在行驶，{count} 项更改暂时无法推送',
+	'{count} change pending': '有 {count} 项更改待推送',
+	'{count} change synced': '已同步 {count} 项更改',
+	'{count} changes pending': '有 {count} 项更改待推送',
+	'{count} changes synced': '已同步 {count} 项更改',
+	'{count} device': '{count} 台设备',
+	'{count} devices': '{count} 台设备',
+	'{count} failed': '{count} 项同步失败',
+	'{count} pending change needs review': '有 {count} 项待处理更改需要确认',
+	'{count} pending changes need review': '有 {count} 项待处理更改需要确认',
+	'{count} selected': '已选 {count} 条',
+	'{count} settings could not be fetched': '有 {count} 项设置读取失败',
+	'{unread} unread · {read} read': '{unread} 条未读 · {read} 条已读',
+	Lateral: '横向控制',
+	Experimental: '实验模式',
+	'I understand this is permanent and cannot be undone.': '我了解此操作是永久性的，且无法撤销。',
+	'I want to deregister this device from my account.': '我确认要从账户中注销此设备。',
+	'Type {phrase} to confirm:': '输入 {phrase} 以确认：',
+	'1 setting changed on device': '设备上有 1 项设置已更改',
+	'{count} settings changed on device': '设备上有 {count} 项设置已更改',
+	'Screen brightness, timeout, and interactivity settings': '屏幕亮度、超时与交互设置',
+	'Brightness & Timeout': '亮度与超时',
+	'Screen dimming and sleep behavior while driving': '行车时的屏幕调暗与休眠设置',
+	'Apply a custom timeout for settings UI. This is the time after which settings UI closes automatically if user is not interacting with the screen.':
+		'自定义设置界面的无操作超时时间。达到该时间后，设置界面将自动关闭。',
+	'Show a screen saver when the device is offroad and idle, instead of turning the screen off.':
+		'设备处于非行车状态且空闲时，显示屏幕保护程序。',
+	'How long the screen saver runs before the screen turns off.': '屏幕保护程序运行多久后关闭屏幕。',
+	'Auto (Default)': '自动（默认）',
+	'Auto (Dark)': '自动（较暗）',
+	'Screen Off': '关闭屏幕',
+	'Always On': '始终亮屏',
+	'{count} seconds': '{count} 秒',
+	'{count} minutes': '{count} 分钟',
+	'Lateral control, lane changes, and steering behavior': '横向控制、变道与转向行为',
+	'Modular Assistive Driving System (MADS)': '模块化驾驶辅助系统（MADS）',
+	'Lateral pause behavior during turn signals': '使用转向灯时暂停横向控制的行为',
+	'Steering torque tuning and lateral control method': '转向扭矩调校与横向控制方式',
+	'Torque Settings': '扭矩设置',
+	'Automatic lane change timing and behavior': '自动变道的时机与行为',
+	'Longitudinal control, speed limits, and cruise behavior': '纵向控制、限速与巡航行为',
+	'Custom ACC Speed Intervals': '自定义自适应巡航速度步长',
+	'Custom ACC Speed Intervals Settings': '自定义自适应巡航速度步长设置',
+	'Speed Limits': '限速',
+	'Speed limit detection and offset behavior': '限速识别与偏移设置',
+	'Speed Limit Settings': '限速设置',
+	'Smart Cruise Control': '智能巡航控制',
+	'HUD overlays, alerts, and on-screen display elements': '驾驶画面叠加信息、提醒和显示元素',
+	'HUD Elements': '驾驶画面元素',
+	'Overlays shown on the driving screen': '驾驶画面上显示的叠加信息',
+	'Developer UI Info': '开发者界面信息',
+	'Speedometer and debug display options': '车速及调试信息的显示选项',
+	'Alerts & Extras': '提醒与额外显示',
+	'Traffic light alerts and visual flair': '交通信号灯提醒与视觉效果',
+	'Device behavior, units, and recording settings': '设备行为、计量单位与录制设置',
+	'Power, boot, and unit preferences': '电源、启动与计量单位偏好',
+	'Software update preferences': '软件更新偏好',
+	'Control software updates': '管理软件更新',
+	'Debug tools, remote access, and advanced services': '调试工具、远程访问及高级服务',
+	Connectivity: '连接',
+	'Remote access and debugging interfaces': '远程访问与调试接口',
+	'Test Maneuvers': '测试动作',
+	'DANGER: enabling these maneuvers replaces normal driving behavior with deterministic test sequences. Each toggle requires explicit confirmation per write. Use only in a closed environment.':
+		'危险：启用测试动作后，系统将用预设的测试序列替代正常驾驶行为。每次写入开关状态均需明确确认。仅限封闭环境使用。',
+	'Advanced Settings': '高级设置',
+	'Driving model behavior and camera calibration': '驾驶模型行为与摄像头校准',
+	'Model Behavior': '模型行为',
+	'Lane desire, Blendful lane centering, and lead-vehicle awareness tuning':
+		'车道偏好、Blendful 车道居中与前车感知调校',
+	'Lateral Control': '横向控制',
+	'Neural network lateral control for supported models': '受支持模型的神经网络横向控制',
+	'Camera position and calibration': '摄像头位置与校准',
+	"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device.":
+		'下次设备重启后生效。如果车辆已启动，请先退出驾驶辅助再重启设备。',
+	'Note: For vehicles without LFA/LKAS button, disabling this will prevent lateral control engagement.':
+		'注意：对于没有 LFA/LKAS 按钮的车辆，关闭此设置后将无法启用横向控制。',
+	'Engage lateral and longitudinal control with cruise control engagement. Note: Once lateral control is engaged via UEM, it will remain engaged until it is manually disabled via the MADS button or car shut off.':
+		'启用巡航控制时同时启用横向和纵向控制。注意：通过 UEM 启用横向控制后，它会一直保持启用，直到手动按 MADS 按钮关闭或车辆熄火。',
+	'Choose how Automatic Lane Centering (ALC) behaves after the brake pedal is manually pressed in sunnypilot.':
+		'选择在 sunnypilot 中手动踩下制动踏板后，自动车道居中（ALC）的行为。',
+	'Pause lateral control with blinker when traveling below the desired speed selected.':
+		'当车速低于选定值时，使用转向灯会暂停横向控制。',
+	'Delay before lateral control resumes after the turn signal ends.':
+		'转向灯关闭后，等待指定时间再恢复横向控制。',
+	'Enable this to enforce sunnypilot to steer with Torque lateral control.':
+		'强制 sunnypilot 使用扭矩式横向控制进行转向。',
+	'Looks ahead at planned steering to reduce sudden corrections, so the wheel moves more smoothly through turns. Works with Self-Tune and custom tuning. Thanks to @twilsonco for the implementation.':
+		'提前参考规划的转向轨迹，减少突兀修正，使过弯时的转向更平顺。支持自动调校和自定义调校。感谢 @twilsonco 的实现。',
+	'Enables self-tune for Torque lateral control for platforms that do not use Torque lateral control by default.':
+		'为默认不使用扭矩式横向控制的平台启用自动调校。',
+	'Less strict settings when using Self-Tune. This allows torqued to be more forgiving when learning values.':
+		'放宽自动调校的学习条件，使 torqued 在学习参数时更宽容。',
+	'Enables custom tuning for Torque lateral control. Modifying Lateral Acceleration Factor and Friction below will override the offline values indicated in the YAML files within "opendbc/car/torque_data". The values will also be used live when "Manual Real-Time Tuning" toggle is enabled.':
+		'启用扭矩式横向控制的自定义调校。修改下方的横向加速度系数和摩擦力，将覆盖「opendbc/car/torque_data」目录中 YAML 文件的离线参数。启用「手动实时调校」后，也会在运行时使用这些值。',
+	'Enforces the torque lateral controller to use the fixed values instead of the learned values from Self-Tune. Enabling this toggle overrides Self-Tune values.':
+		'强制扭矩式横向控制器使用固定参数，并覆盖自动调校学习到的值。',
+	'Select the version of Torque Control Tune to use.': '选择要使用的扭矩控制调校版本。',
+	'Set a timer to delay the auto lane change operation when the blinker is used. No nudge on the steering wheel is required to auto lane change if a timer is set. Default is Nudge.':
+		'使用转向灯时，按设定时间延迟自动变道。设置延时后，自动变道无需轻推方向盘。默认需要轻推方向盘确认。',
+	'Please use caution when using this feature. Only use the blinker when traffic and road conditions permit.':
+		'请谨慎使用此功能。仅在交通和道路状况允许时使用转向灯。',
+	'Blocks lane change when the model sees a road edge on the side you signal.':
+		'当模型检测到转向灯一侧存在道路边缘时，阻止变道。',
+	'Toggle to enable a delay timer for lane changes when blind spot monitoring (BSM) detects a vehicle in your blind spot.':
+		'盲区监测（BSM）检测到盲区内有车辆时，启用变道延时。',
+	'When enabled, pressing the accelerator pedal will disengage longitudinal control.':
+		'启用后，踩下加速踏板会退出纵向控制。',
+	'Standard is recommended. In aggressive mode, sunnypilot will follow lead cars closer and be more aggressive with the gas and brake. In relaxed mode sunnypilot will stay further away from lead cars. On supported cars, you can cycle through these personalities with your steering wheel distance button.':
+		'建议使用标准模式。激进模式下，sunnypilot 会缩短跟车距离，并更积极地加速和制动。舒缓模式会保持更大的跟车距离。在支持的车型上，可用方向盘上的车距按钮切换这些模式。',
+	'Use vision path predictions to estimate the appropriate speed to drive through turns ahead.':
+		'根据视觉路径预测，估算通过前方弯道的适当车速。',
+	'Use map data to estimate the appropriate speed to drive through turns ahead.':
+		'根据地图数据，估算通过前方弯道的适当车速。',
+	'Enabling this will display warnings when a vehicle is detected in your blind spot as long as your car has BSM supported.':
+		'如果车辆支持盲区监测，启用后将在盲区检测到车辆时显示警告。',
+	'Display steering arc on the driving screen when lateral control is enabled.':
+		'横向控制启用时，在驾驶画面上显示转向弧线。',
+	'When enabled, visual turn indicators are drawn on the HUD.':
+		'启用后，在驾驶画面上显示转向指示。',
+	'Displays the name of the road the car is traveling on. The OpenStreetMap database of the location must be downloaded to fetch the road name.':
+		'显示车辆当前所在道路的名称。需要先下载当地的 OpenStreetMap 数据。',
+	'Show a timer on the HUD when the car is at a standstill.':
+		'车辆静止时，在驾驶画面上显示计时器。',
+	'Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting.':
+		'在屏幕左侧显示车辆实时加速和减速。显示的是车辆当前的实际动作，而非规划器请求的动作。',
+	'Display real-time parameters and metrics from various sources.':
+		'显示来自不同来源的实时参数与指标。',
+	'For applicable vehicles, always display the true vehicle current speed from wheel speed sensors.':
+		'在支持的车型上，始终使用轮速传感器显示车辆当前实际速度。',
+	'When enabled, the speedometer on the onroad screen is not displayed.':
+		'启用后，将隐藏行车画面上的车速表。',
+	"A chime and on-screen alert will play when the traffic light you are waiting for turns green and you have no vehicle in front of you. On-screen visual alert is only available on comma 3X. Note: This chime is only designed as a notification. It is the driver's responsibility to observe their environment and make decisions accordingly.":
+		'等待的信号灯变绿且前方无车时，会发出提示音并显示屏幕提醒。屏幕提醒仅在 comma 3X 上可用。提示音仅用于提醒，驾驶员仍须观察周围环境并自行判断。',
+	"A chime and on-screen alert will play when you are stopped, and the vehicle in front of you start moving. On-screen visual alert is only available on comma 3X. Note: This chime is only designed as a notification. It is the driver's responsibility to observe their environment and make decisions accordingly.":
+		'车辆停稳后，如果前车开始移动，会发出提示音并显示屏幕提醒。屏幕提醒仅在 comma 3X 上可用。提示音仅用于提醒，驾驶员仍须观察周围环境并自行判断。',
+	'Display a rainbow effect on the path the model wants to take. It does not affect driving in any way.':
+		'在模型规划路径上显示彩虹效果。此效果不会改变车辆的驾驶行为。',
+	'Controls state of the device after boot/sleep. Default: Device will boot/wake-up normally and will be ready to engage. Offroad: Device will be in Always Offroad mode after boot/wake-up.':
+		'设置设备启动或唤醒后的状态。「默认」会正常启动或唤醒，并可启用驾驶辅助。「非行车」会使设备在启动或唤醒后进入始终非行车模式。',
+	'Device will automatically shutdown after set time once the engine is turned off. 30h is the default.':
+		'发动机关闭后，设备将在设定时间到达时自动关机。默认值为 30 小时。',
+	'When enabled, software updates will be off. This requires a reboot to take effect.':
+		'启用后将停用软件更新，重启设备后生效。',
+	'ADB (Android Debug Bridge) allows connecting to your device over USB or over the network. See https://docs.comma.ai/how-to/connect-to-comma for more info.':
+		'ADB（Android 调试桥）可通过 USB 或网络连接设备。详情请见 https://docs.comma.ai/how-to/connect-to-comma 。',
+	"WARNING: sunnypilot longitudinal control is in alpha for this car and will disable Automatic Emergency Braking (AEB). On this car, sunnypilot defaults to the car's built-in ACC instead of sunnypilot's longitudinal control. Enable this to switch to sunnypilot longitudinal control. Enabling Experimental mode is recommended when enabling sunnypilot longitudinal control alpha. Changing this setting will restart sunnypilot if the car is powered on.":
+		'警告：本车型的 sunnypilot 纵向控制仍处于 Alpha 阶段，启用后会禁用自动紧急制动（AEB）。此车型默认使用原车自适应巡航（ACC）。打开此开关可切换到 sunnypilot 纵向控制，建议同时启用实验模式。车辆已通电时修改此设置会重启 sunnypilot。',
+	'Turn-by-turn navigation with a route map. Set a destination from comma connect.':
+		'提供带路线地图的逐向导航。请在 comma connect 中设置目的地。',
+	'Replaces normal lateral control with a deterministic test sequence. NOT for road use.':
+		'以预设测试序列替代正常的横向控制。禁止在公共道路上使用。',
+	'Replaces normal longitudinal control with a deterministic test sequence. NOT for road use.':
+		'以预设测试序列替代正常的纵向控制。禁止在公共道路上使用。',
+	'Toggle visibility of advanced sunnypilot controls. This only changes the visibility of the toggles; it does not change the actual enabled/disabled state.':
+		'控制 sunnypilot 高级开关是否显示。此项只影响显示，不改变各开关实际的启用状态。',
+	'Enables or disables the GitHub runner service.': '启用或停用 GitHub Runner 服务。',
+	'copyparty is a very capable file server, you can use it to download your routes, view your logs and even make some edits on some files from your browser. Requires you to connect to your comma locally via its IP address.':
+		'copyparty 是一个文件服务器。你可以通过浏览器下载行车路线、查看日志或编辑部分文件。需要在同一局域网内通过 comma 设备的 IP 地址连接。',
+	"Adds a gentle nudge toward lane center on top of the model's own steering, stronger when lane lines are clear. Yields around obstacles. Not available with the Default model.":
+		'在模型原有转向的基础上，加入轻微的车道居中修正。车道线清晰时，修正更明显；遇到障碍物时会让行。默认模型不支持此功能。',
+	'If you are driving at 20 mph (32 km/h) or below and have your blinker on, the car will plan a turn in that direction at the nearest drivable path. This prevents situations (like at red lights) where the car might plan the wrong turn direction.':
+		'车速不超过 20 英里/小时（32 公里/小时）且开启转向灯时，系统会沿最近可行驶的路径规划向灯光指示的方向转弯，以减少在红灯等情况下规划错转弯方向的情况。',
+	'Set the maximum speed for lane turn desires.': '设置允许规划转弯的最高车速。',
+	"Allow device to learn and adapt car's steering response time":
+		'让设备学习并适应车辆的转向响应时间。',
+	'Adjust the software delay when Live Learning Steer Delay is toggled off. The default software delay value is 0.2':
+		'关闭「实时学习转向延迟」时，手动调整软件延迟。默认值为 0.2。',
+	'Use a neural network for lateral control instead of the default torque controller.':
+		'使用神经网络进行横向控制，替代默认的扭矩控制器。',
+	"Virtually shift camera's perspective to move model's center to Left(+ values) or Right (- values)":
+		'虚拟偏移摄像头视角，使模型的中心向左（正值）或向右（负值）移动。',
+	'Use a multi-finger press on the infotainment screen to toggle MADS. This allows the use of full MADS functionality when enabled. Selecting a higher finger count may reduce accidental activations. Note: Setting this to Off will reset your MADS settings to default.':
+		'在中控屏上用多指按压来切换 MADS。启用后可使用完整的 MADS 功能。增加所需手指数可能减少误触。注意：设为「关闭」会将 MADS 设置恢复为默认值。',
+	'sunnypilot will not take over control of gas and brakes. Factory Toyota longitudinal control will be used.':
+		'sunnypilot 将不会接管加速和制动，车辆会继续使用原厂的 Toyota 纵向控制。',
+	'sunnypilot will allow some Toyota/Lexus cars to auto resume during stop and go traffic. This feature is only applicable to certain models that are able to use longitudinal control. This is an alpha feature. Use at your own risk.':
+		'sunnypilot 可让部分 Toyota/Lexus 车型在走走停停的路况下自动恢复行驶。仅适用于支持纵向控制的部分车型。此功能处于 Alpha 阶段，使用风险由驾驶员自行承担。',
+	'Enable smoother longitudinal control for TSS2 vehicles. Uses a custom speed-dependent integral gain curve for smoother traffic driving.':
+		'为 TSS2 车型启用更平顺的纵向控制。通过随车速变化的自定义积分增益曲线，改善车流中的行驶平顺性。',
+	'Remain Active': '保持启用',
+	Pause: '暂停',
+	Disengage: '退出驾驶辅助',
+	Nudge: '轻推方向盘确认',
+	Nudgeless: '无需轻推方向盘',
+	Aggressive: '激进',
+	Standard: '标准',
+	Relaxed: '舒缓',
+	Information: '信息提示',
+	Warning: '警告',
+	Assist: '辅助控制',
+	'Car State Only': '仅使用车辆数据',
+	'Map Data Only': '仅使用地图数据',
+	'Car State Priority': '车辆数据优先',
+	'Map Data Priority': '地图数据优先',
+	Combined: '结合车辆与地图数据',
+	Fixed: '固定值',
+	Percentage: '百分比',
+	Distance: '距离',
+	Speed: '速度',
+	Time: '时间',
+	All: '全部',
+	Bottom: '底部',
+	Right: '右侧',
+	'Right & Bottom': '右侧和底部',
+	Dynamic: '动态',
+	Predictive: '预测',
+	General: '常规',
+	Updates: '更新',
+	Camera: '摄像头',
+	'Developer UI': '开发者界面',
+	'30h (Default)': '30 小时（默认）',
+	'{count} hours': '{count} 小时',
+	'{count} model': '{count} 个模型',
+	'{count} models': '{count} 个模型',
+	'You are about to push {count} setting to {device}.': '即将向 {device} 推送 {count} 项设置。',
+	'You are about to push {count} settings to {device}.': '即将向 {device} 推送 {count} 项设置。',
+	'Hyundai / Kia / Genesis Settings': '现代 / 起亚 / 捷尼赛思设置',
+	'Subaru Settings': '斯巴鲁设置',
+	'Tesla Settings': '特斯拉设置',
+	'Toyota / Lexus Settings': '丰田 / 雷克萨斯设置'
 };
 const en: Record<string, string> = {
 	address: 'Enter a private IP address or a .local hostname.',
@@ -448,10 +870,38 @@ export function setLanguage(language: Language) {
 		localStorage.setItem('sunnylink-locale', language);
 	} catch {}
 }
-export function t(text: string) {
-	return (locale.language === 'zh' ? (zh[text] ?? en[text]) : en[text]) ?? text;
+export function t(text: string, values?: Record<string, string | number>) {
+	const translated = (locale.language === 'zh' ? (zh[text] ?? en[text]) : en[text]) ?? text;
+	return values
+		? translated.replace(/\{(\w+)\}/g, (placeholder, name) => String(values[name] ?? placeholder))
+		: translated;
 }
 
 export function settingTitle(key: string, text: string) {
 	return locale.language === 'zh' ? (settingTitles[key] ?? t(text)) : text;
+}
+
+const durationSettings = new Set([
+	'OnroadScreenOffTimer',
+	'InteractivityTimeout',
+	'ScreenSaverTimeout',
+	'MaxTimeOffroad'
+]);
+
+export function settingOptionLabel(key: string, label: string) {
+	if (locale.language === 'zh' && durationSettings.has(key)) {
+		const duration = /^(\d+)\s*([smh])$/.exec(label);
+		if (duration?.[1]) {
+			const unit =
+				duration[2] === 'h'
+					? '{count} hours'
+					: duration[2] === 'm'
+						? '{count} minutes'
+						: '{count} seconds';
+			return t(unit, {
+				count: duration[1]
+			});
+		}
+	}
+	return t(label);
 }

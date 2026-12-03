@@ -456,7 +456,7 @@
 							{t('Deregister device')}
 						</p>
 						<p class="mt-0.5 text-[0.8125rem] text-[var(--sl-text-2)]">
-							Permanently remove this device from your account. This cannot be undone.
+							{t('Permanently remove this device from your account. This cannot be undone.')}
 						</p>
 					</div>
 					<button

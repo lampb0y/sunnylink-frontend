@@ -46,7 +46,7 @@
 			class="absolute inset-0 bg-[var(--sl-overlay)]"
 			transition:fade={{ duration: 150 }}
 			onclick={close}
-			aria-label="Close details"
+			aria-label={t('Close details')}
 		></button>
 		<div
 			class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)] shadow-2xl"

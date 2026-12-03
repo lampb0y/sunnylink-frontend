@@ -51,7 +51,7 @@
 			disabled={statusPolling.isRefreshing}
 			aria-disabled={statusPolling.isRefreshing}
 			aria-label={t('Refresh device status')}
-			title="Refresh now"
+			title={t('Refresh now')}
 		>
 			{#if statusPolling.isRefreshing}
 				<span class="loading loading-spinner text-primary" style="width: 14px; height: 14px;"

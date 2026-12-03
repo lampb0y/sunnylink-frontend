@@ -140,7 +140,7 @@
 		class="mb-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[var(--sl-text-2)] transition-colors hover:text-[var(--sl-text-1)] hover:underline"
 	>
 		<ArrowLeft size={14} aria-hidden="true" />
-		All announcements
+		{t('All announcements')}
 	</a>
 
 	{#if fallbackLoading && !topic}
@@ -151,15 +151,15 @@
 		<div
 			class="rounded-xl border border-dashed border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-6 py-12 text-center"
 		>
-			<p class="text-[0.875rem] font-medium text-[var(--sl-text-2)]">Post not found</p>
+			<p class="text-[0.875rem] font-medium text-[var(--sl-text-2)]">{t('Post not found')}</p>
 			<p class="mt-1 text-[0.8125rem] text-[var(--sl-text-3)]">
-				It may have been removed or is not a sunnylink announcement.
+				{t('It may have been removed or is not a sunnylink announcement.')}
 			</p>
 			<a
 				href={routeHref('/dashboard/whats-new')}
 				class="mt-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-primary hover:underline"
 			>
-				Back to What's new
+				{t("Back to What's new")}
 			</a>
 		</div>
 	{:else}
@@ -190,7 +190,7 @@
 				{#if bodyLoading && !previewText}
 					<div class="flex items-center gap-2 text-[var(--sl-text-3)]">
 						<Loader2 size={14} class="animate-spin" aria-hidden="true" />
-						<span class="text-[0.8125rem]">Loading preview…</span>
+						<span class="text-[0.8125rem]">{t('Loading preview…')}</span>
 					</div>
 				{:else if previewText}
 					<div class="relative">

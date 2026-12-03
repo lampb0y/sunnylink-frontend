@@ -1,78 +1,85 @@
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { X, ArrowLeft } from 'lucide-svelte';
+	import { LocateFixed, Radio, X } from 'lucide-svelte';
+	import { untrack } from 'svelte';
 	import { invalidate } from '$app/navigation';
 	import { goto } from '$lib/sunnyconf/navigation';
 	import { deviceState } from '$lib/stores/device.svelte';
-	import { pair } from '$lib/sunnyconf/connection';
+	import { DeviceError, listPeers, pair, reconnect, type Peer } from '$lib/sunnyconf/connection';
+	import { discoverDevice } from '$lib/sunnyconf/discovery';
 	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { portal } from '$lib/utils/portal';
 
-	let { open = $bindable(false), deviceType = $bindable(null) } = $props<{
-		open: boolean;
-		deviceType?: 'c3' | 'c4' | null;
-	}>();
-
-	let step = $state(1); // 1: Select Device, 2: Instructions
-	let selectedDeviceType = $state<'c3' | 'c4' | null>(null);
+	let { open = $bindable(false) }: { open: boolean } = $props();
 
 	let address = $state('');
+	let addressEdited = $state(false);
 	let pin = $state('');
 	let pending = $state(false);
 	let error = $state('');
+	let savedPeers = $state<Peer[]>([]);
+	let discoveryState = $state<'searching' | 'found' | 'not_found'>('searching');
+	let discovery: AbortController | undefined;
 
-	async function submit(event: SubmitEvent) {
-		event.preventDefault();
+	async function search() {
+		discovery?.abort();
+		const controller = new AbortController();
+		discovery = controller;
+		discoveryState = 'searching';
+		const origin = await discoverDevice(window.location.hostname, savedPeers, controller.signal);
+		if (controller.signal.aborted) return;
+		discoveryState = origin ? 'found' : 'not_found';
+		if (origin && !addressEdited) address = origin;
+	}
+
+	function searchAgain() {
+		addressEdited = false;
+		void search();
+	}
+
+	$effect(() => {
+		if (!open) return;
+		savedPeers = listPeers();
+		address = '';
+		addressEdited = false;
+		pin = '';
+		error = '';
+		untrack(() => void search());
+		return () => discovery?.abort();
+	});
+
+	async function activate(connect: () => Promise<Peer>, previous?: Peer) {
 		if (pending) return;
+		discovery?.abort();
+		if (discoveryState === 'searching') discoveryState = 'not_found';
 		pending = true;
 		error = '';
 		try {
-			const device = await pair(address, pin.trim());
+			const device = await connect();
 			deviceState.setSelectedDevice(device.id);
 			await invalidate('app:devices');
 			close();
 			await goto('/dashboard');
 		} catch (failure) {
-			error = failure instanceof Error ? failure.message : 'device_error';
+			error = failure instanceof DeviceError ? failure.message : 'sunnyconf_unreachable';
+			if (previous && failure instanceof DeviceError && failure.status === 401) {
+				address = previous.origin;
+				addressEdited = true;
+			}
 		} finally {
 			pending = false;
 		}
 	}
 
-	$effect(() => {
-		if (open && deviceType) {
-			selectedDeviceType = deviceType;
-			goToStep(2);
-		} else if (open && !selectedDeviceType) {
-			goToStep(1);
-		}
-	});
+	function submit(event: SubmitEvent) {
+		event.preventDefault();
+		void activate(() => pair(address, pin.trim()));
+	}
 
 	function close() {
 		open = false;
 		pin = '';
-		error = '';
-		// Reset state after exit animation completes
-		setTimeout(() => {
-			step = 1;
-			selectedDeviceType = null;
-			deviceType = null;
-			stepDirection = 'forward';
-		}, 300);
-	}
-
-	function selectDevice(type: 'c3' | 'c4') {
-		selectedDeviceType = type;
-		goToStep(2);
-	}
-
-	function back() {
-		if (deviceType) {
-			deviceType = null;
-		}
-		goToStep(1);
-		selectedDeviceType = null;
 	}
 
 	// iOS page sheet: background shrinks on open, smoothly expands on close.
@@ -155,15 +162,6 @@
 	function emphasizedAccelerate(t: number): number {
 		return t * t * t;
 	}
-
-	const isMobilePairing = typeof window !== 'undefined' && window.innerWidth < 640;
-
-	let stepDirection: 'forward' | 'back' = $state('forward');
-
-	function goToStep(newStep: number) {
-		stepDirection = newStep > step ? 'forward' : 'back';
-		step = newStep;
-	}
 </script>
 
 {#if open}
@@ -195,15 +193,6 @@
 			>
 				<div class="flex items-center justify-between">
 					<div class="flex items-center gap-2">
-						{#if step === 2}
-							<button
-								class="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--sl-text-2)] hover:bg-[var(--sl-bg-subtle)] hover:text-[var(--sl-text-1)]"
-								onclick={back}
-								title={t('Back')}
-							>
-								<ArrowLeft size={20} />
-							</button>
-						{/if}
 						<h3 class="text-lg font-semibold text-[var(--sl-text-1)]">{t('Pair New Device')}</h3>
 					</div>
 					<button
@@ -218,90 +207,89 @@
 				</div>
 			</div>
 
-			<div class="flex-1 overflow-hidden p-4 sm:p-5" style="display: grid; align-content: start;">
-				{#key step}
-					<div
-						style="grid-area: 1 / 1;"
-						in:fly={{ x: stepDirection === 'forward' ? 60 : -60, duration: 200, delay: 120 }}
-						out:fly={{ x: stepDirection === 'forward' ? -30 : 30, duration: 120 }}
-					>
-						{#if step === 1}
-							<div class="space-y-4">
-								<p class="text-sm text-[var(--sl-text-2)]">
-									{t('Select your comma device model to see pairing instructions.')}
-								</p>
-
-								<div class="grid gap-4 sm:grid-cols-2">
-									<button
-										class="group flex flex-col items-center justify-center gap-4 rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)]/50 p-4 transition-all duration-150 hover:border-primary/50 hover:bg-[var(--sl-bg-elevated)] active:scale-[0.98] active:opacity-70"
-										onclick={() => selectDevice('c4')}
+			<div class="flex-1 overflow-y-auto p-4 sm:p-5">
+				{#if savedPeers.length}
+					<section class="mb-5 space-y-2" aria-label={t('Paired devices')}>
+						<h4 class="text-sm font-semibold">{t('Paired devices')}</h4>
+						{#each savedPeers as peer (peer.id)}
+							<button
+								type="button"
+								class="flex w-full items-center gap-3 rounded-lg border border-[var(--sl-border)] px-3 py-2 text-left hover:bg-[var(--sl-bg-elevated)]"
+								disabled={pending}
+								onclick={() => activate(() => reconnect(peer.id), peer)}
+							>
+								<Radio size={16} class="shrink-0 text-primary" aria-hidden="true" />
+								<span class="min-w-0">
+									<span class="block truncate text-sm font-medium"
+										>{peer.alias || peer.status.name || peer.status.model || peer.origin}</span
 									>
-										<div class="flex h-20 w-full items-center justify-center">
-											<img
-												src="/comma_four.png"
-												alt="comma four"
-												class="h-20 w-auto object-contain"
-											/>
-										</div>
-										<div class="text-center">
-											<h4 class="font-bold text-[var(--sl-text-1)]">comma four</h4>
-										</div>
-									</button>
-
-									<button
-										class="group flex flex-col items-center justify-center gap-4 rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)]/50 p-4 transition-all duration-150 hover:border-primary/50 hover:bg-[var(--sl-bg-elevated)] active:scale-[0.98] active:opacity-70"
-										onclick={() => selectDevice('c3')}
+									<span class="block truncate text-xs text-[var(--sl-text-2)]"
+										>{new URL(peer.origin).host}</span
 									>
-										<div class="flex h-20 w-full items-center justify-center">
-											<img src="/comma_3x.png" alt="comma 3X" class="h-20 w-auto object-contain" />
-										</div>
-										<div class="text-center">
-											<h4 class="font-bold text-[var(--sl-text-1)]">comma 3X</h4>
-										</div>
-									</button>
-								</div>
-							</div>
-						{:else if step === 2}
-							<form class="space-y-4" onsubmit={submit}>
-								<p class="text-sm text-[var(--sl-text-2)]">
-									{t(
-										'Connect both devices to the same network and enter the pairing code set in the comma device settings.'
-									)}
-								</p>
-								<label class="flex flex-col gap-1.5 text-sm">
-									{t('Device address')}
-									<input
-										class="input w-full"
-										bind:value={address}
-										required
-										placeholder="192.168.1.42:8765"
-										autocapitalize="none"
-										spellcheck="false"
-										disabled={pending}
-									/>
-								</label>
-								<label class="flex flex-col gap-1.5 text-sm">
-									{t('Pairing code')}
-									<input
-										class="input w-full"
-										bind:value={pin}
-										type="password"
-										inputmode="numeric"
-										autocomplete="off"
-										required
-										disabled={pending}
-									/>
-								</label>
-								{#if error}<p role="alert" class="text-sm text-error">
-										{t(error.startsWith('Failed') ? 'sunnyconf_unreachable' : error)}
-									</p>{/if}
-								<button type="submit" class="btn w-full btn-primary" disabled={pending}
-									>{t(pending ? 'Connecting…' : 'Connect')}</button
-								>
-							</form>
-						{/if}
+								</span>
+							</button>
+						{/each}
+					</section>
+				{/if}
+
+				<form class="space-y-4" onsubmit={submit}>
+					<p class="text-sm text-[var(--sl-text-2)]">
+						{t(
+							'Connect both devices to the same network and enter the pairing code set in the comma device settings.'
+						)}
+					</p>
+					<div class="space-y-1.5">
+						<label for="pair-address" class="text-sm">{t('Device address')}</label>
+						<div class="flex gap-2">
+							<input
+								id="pair-address"
+								class="input min-w-0 flex-1"
+								bind:value={address}
+								required
+								placeholder="192.168.1.42:8765"
+								autocapitalize="none"
+								spellcheck="false"
+								disabled={pending}
+								oninput={() => (addressEdited = true)}
+							/>
+							<button
+								type="button"
+								class="btn btn-square btn-ghost"
+								onclick={searchAgain}
+								disabled={pending || discoveryState === 'searching'}
+								aria-label={t('Find SunnyConf devices')}
+								title={t('Find SunnyConf devices')}
+							>
+								<LocateFixed size={18} aria-hidden="true" />
+							</button>
+						</div>
+						<p role="status" class="text-xs text-[var(--sl-text-2)]">
+							{t(
+								discoveryState === 'searching'
+									? 'Searching for SunnyConf…'
+									: discoveryState === 'found'
+										? 'SunnyConf found.'
+										: 'No device found. Enter its address manually.'
+							)}
+						</p>
 					</div>
-				{/key}
+					<label class="flex flex-col gap-1.5 text-sm">
+						{t('Pairing code')}
+						<input
+							class="input w-full"
+							bind:value={pin}
+							type="password"
+							inputmode="numeric"
+							autocomplete="off"
+							required
+							disabled={pending}
+						/>
+					</label>
+					{#if error}<p role="alert" class="text-sm text-error">{t(error)}</p>{/if}
+					<button type="submit" class="btn w-full btn-primary" disabled={pending}>
+						{t(pending ? 'Connecting…' : 'Connect')}
+					</button>
+				</form>
 			</div>
 		</div>
 	</div>

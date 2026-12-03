@@ -24,20 +24,54 @@ export interface Peer {
 
 const storageKey = 'sunnylink.lan.peers';
 const peers = new Map<string, Peer>();
-try {
-	const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? '[]') as Peer[];
+function load(storage: Storage) {
+	const cached = storage.getItem(storageKey);
+	if (cached === null) return false;
+	const saved: unknown = JSON.parse(cached);
+	if (!Array.isArray(saved)) return false;
 	for (const peer of saved) {
-		if (localAddress(peer.origin) === peer.origin) peers.set(peer.id, peer);
+		try {
+			if (
+				typeof peer?.id === 'string' &&
+				typeof peer.clientId === 'string' &&
+				typeof peer.token === 'string' &&
+				peer.token &&
+				peer.status &&
+				localAddress(peer.origin) === peer.origin
+			)
+				peers.set(peer.id, peer);
+		} catch {
+			// Skip an invalid cached entry without discarding the rest.
+		}
 	}
+	return true;
+}
+
+let restored = false;
+try {
+	restored = load(localStorage);
 } catch {
-	// A local file can run with browser storage disabled.
+	// Fall back to the tab's saved records.
+}
+if (!restored) {
+	try {
+		if (load(sessionStorage)) save();
+	} catch {
+		// Local files can disable browser storage.
+	}
 }
 
 function save() {
+	const data = JSON.stringify([...peers.values()]);
 	try {
-		sessionStorage.setItem(storageKey, JSON.stringify([...peers.values()]));
+		localStorage.setItem(storageKey, data);
 	} catch {
-		// Pairings remain available for the life of this page.
+		/* Fall back to this tab. */
+	}
+	try {
+		sessionStorage.setItem(storageKey, data);
+	} catch {
+		/* In-memory pairing still works. */
 	}
 }
 
@@ -139,6 +173,13 @@ export async function pair(address: string, pin: string) {
 		created: previous?.created ?? new Date().toISOString()
 	};
 	peers.set(id, peer);
+	save();
+	return peer;
+}
+
+export async function reconnect(id: string) {
+	const peer = getPeer(id);
+	peer.status = await request<Status>(peer, '/status');
 	save();
 	return peer;
 }

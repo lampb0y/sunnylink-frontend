@@ -16,9 +16,9 @@ This fork uses the original SunnyLink pages, including the dashboard, My Devices
 2. 运行 `pnpm build:offline`，用浏览器打开 `build-offline/SunnyLink-Offline.html`。
 3. 打开 **我的设备 → 配对设备**，输入局域网 IP 或可解析的 `.local` 主机名（默认端口 `8765`），以及设备上设置的 SunnyConf 配对码。
 
-The browser and comma device must share a local network. If your browser refuses LAN access from a local file, serve a copy named `index.html` with a local HTTP server and open that server's root URL. Pairing tokens are kept in the current browser tab's session storage when available. The pairing code is never saved.
+The browser and comma device must share a local network. If your browser refuses LAN access from a local file, serve a copy named `index.html` with a local HTTP server and open that server's root URL. The pairing dialog checks for SunnyConf automatically and fills in any address it finds. Detection checks known addresses, the common iPhone hotspot range, and the subnet indicated by a private page address or saved device. Browser restrictions or an unknown subnet can require manual entry. Successful pairings are saved in this browser so that a device can be selected and reconnected without typing the code again. The pairing code is never saved.
 
-浏览器与 comma 必须处于同一局域网。若浏览器限制本地文件访问局域网，可将 HTML 的副本命名为 `index.html`，用本机 HTTP 服务打开根地址。浏览器允许时，配对令牌保存在当前标签页的会话存储中，配对码不会被保存。
+浏览器与 comma 必须处于同一局域网。若浏览器限制本地文件访问局域网，可将 HTML 的副本命名为 `index.html`，用本机 HTTP 服务打开根地址。配对弹窗会自动查找 SunnyConf 并填入找到的地址。它会检查已知地址、常见的 iPhone 热点地址，以及从网页私有 IP 或已保存设备识别出的网段。浏览器限制或未知网段时仍可手动输入。配对成功后，当前浏览器会保存设备地址和配对令牌，下次可直接选择设备连接。配对码不会被保存。
 
 The single file contains the application and map region labels. Model and map data downloads are initiated by the comma device and may require internet access there. Availability of device details and operations depends on the installed [SunnyConf daemon](https://github.com/Falseclock/sunnyconf). The region labels come from the [mapd catalogs](https://github.com/pfeiferj/openpilot-mapd).
 

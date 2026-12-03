@@ -619,7 +619,10 @@
 				out:fly={{ x: subPanelDirection === 'forward' ? -30 : 30, duration: 120 }}
 			>
 				{#if activeSubPanel}
-					<BackLink label={schemaPanel?.label ?? category} fallback={closeSubPanel} />
+					<BackLink
+						label={t(schemaPanel?.label ?? category.charAt(0).toUpperCase() + category.slice(1))}
+						fallback={closeSubPanel}
+					/>
 					<div class="px-4">
 						<h2
 							class="flex items-baseline gap-3 text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)]"
@@ -633,12 +636,16 @@
 						<h2
 							class="flex items-baseline gap-3 text-[24px] leading-[32px] font-medium tracking-[-0.16px] text-[var(--sl-text-1)] capitalize"
 						>
-							<span>{schemaPanel?.label ?? category}</span>
+							<span
+								>{t(
+									schemaPanel?.label ?? category.charAt(0).toUpperCase() + category.slice(1)
+								)}</span
+							>
 							<SyncStatusIndicator status={sync.status} onRefresh={handleManualRefresh} />
 						</h2>
 						{#if schemaPanel?.description}
 							<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-								{schemaPanel.description}
+								{t(schemaPanel.description)}
 							</p>
 						{/if}
 					</div>
@@ -799,7 +806,7 @@
 					<summary
 						class="flex cursor-pointer items-center justify-between p-4 font-medium text-[var(--sl-text-2)] hover:text-[var(--sl-text-1)]"
 					>
-						<span>Read-Only Settings ({readonlySettings.length})</span>
+						<span>{t('Read-Only Settings ({count})', { count: readonlySettings.length })}</span>
 						<span class="transition-transform group-open:rotate-180">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"

@@ -156,7 +156,9 @@
 							<AlertTriangle size={20} class="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
 							<div class="text-sm text-[var(--sl-text-2)]">
 								<p class="font-medium text-amber-700 dark:text-amber-400">
-									{deviceState.backupState.failedKeys.length} settings could not be fetched
+									{t('{count} settings could not be fetched', {
+										count: deviceState.backupState.failedKeys.length
+									})}
 								</p>
 								<p class="mt-1">
 									{t('You can retry the failed settings or download a partial backup.')}
@@ -170,8 +172,9 @@
 							>
 								<Info size={16} class="mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" />
 								<p class="text-xs text-[var(--sl-text-2)]">
-									Keys marked "No Value" typically mean the device is using default values and no
-									custom setting has been saved. These are safe to skip.
+									{t(
+										'Keys marked "No Value" typically mean the device is using default values and no custom setting has been saved. These are safe to skip.'
+									)}
 								</p>
 							</div>
 						{/if}
@@ -181,8 +184,9 @@
 							aria-expanded={showFailedDetails}
 							onclick={() => (showFailedDetails = !showFailedDetails)}
 						>
-							{showFailedDetails ? 'Hide' : 'Show'} failed keys ({deviceState.backupState.failedKeys
-								.length})
+							{t(showFailedDetails ? 'Hide failed keys ({count})' : 'Show failed keys ({count})', {
+								count: deviceState.backupState.failedKeys.length
+							})}
 						</button>
 
 						{#if showFailedDetails}
