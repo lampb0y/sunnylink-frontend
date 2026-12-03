@@ -117,7 +117,7 @@
 						<span
 							class="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold tracking-wider text-amber-700 uppercase dark:text-amber-400"
 						>
-							RO
+							{t('RO')}
 						</span>
 					{/if}
 					{#if hasStaged}
@@ -203,7 +203,7 @@
 						<span
 							class="ml-2 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold tracking-wider text-amber-700 uppercase dark:text-amber-400"
 						>
-							RO
+							{t('RO')}
 						</span>
 					{/if}
 					{#if hasStaged}
@@ -266,7 +266,7 @@
 					class="btn w-full text-[var(--sl-text-2)] transition-all duration-100 btn-outline hover:border-primary hover:text-primary active:scale-[0.97] active:bg-[var(--sl-bg-subtle)]"
 					onclick={() => onJsonClick?.(setting.label, displayValue)}
 				>
-					View JSON
+					{t('View JSON')}
 				</button>
 			{:else if !setting.readonly && (isString || isNumber)}
 				{#if isNumber && min !== undefined && max !== undefined}
@@ -291,7 +291,7 @@
 						<div class="flex items-center gap-4">
 							<button
 								class="btn btn-circle text-[var(--sl-text-2)] btn-ghost transition-all duration-100 hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
-								aria-label="Decrease value"
+								aria-label={t('Decrease value')}
 								onclick={() => {
 									let current =
 										displayValue !== undefined
@@ -330,7 +330,7 @@
 							/>
 							<button
 								class="btn btn-circle text-[var(--sl-text-2)] btn-ghost transition-all duration-100 hover:text-[var(--sl-text-1)] active:scale-[0.88] active:bg-[var(--sl-bg-subtle)]"
-								aria-label="Increase value"
+								aria-label={t('Increase value')}
 								onclick={() => {
 									let current =
 										displayValue !== undefined

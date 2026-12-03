@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/sunnyconf/i18n.svelte';
 	import { fly } from 'svelte/transition';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { pendingChanges } from '$lib/stores/pendingChanges.svelte';
@@ -38,9 +39,13 @@
 		>
 			<Clock size={14} class="text-amber-700 dark:text-amber-400" />
 			<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
-				{totalPending} change{totalPending === 1 ? '' : 's'} pending
+				{t(totalPending === 1 ? '{count} change pending' : '{count} changes pending', {
+					count: totalPending
+				})}
 			</span>
-			<span class="text-[0.75rem] text-[var(--sl-text-3)]"> Waiting for device to reconnect </span>
+			<span class="text-[0.75rem] text-[var(--sl-text-3)]">
+				{t('Waiting for device to reconnect')}
+			</span>
 		</div>
 	</div>
 {/if}

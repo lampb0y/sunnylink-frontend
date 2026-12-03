@@ -499,7 +499,7 @@
 							<span class="text-[0.75rem] text-[var(--sl-text-2)]">
 								{formatNetworkType(telemetry.networkType)}
 								{#if telemetry.networkMetered}
-									<span class="text-amber-700 dark:text-amber-400">(metered)</span>
+									<span class="text-amber-700 dark:text-amber-400">{t('(metered)')}</span>
 								{/if}
 							</span>
 						{:else}

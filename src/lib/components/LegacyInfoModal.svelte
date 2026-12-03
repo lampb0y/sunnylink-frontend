@@ -75,24 +75,25 @@
 				id="legacy-modal-title"
 				class="pr-10 text-[1.125rem] font-semibold tracking-[-0.01em] text-[var(--sl-text-1)]"
 			>
-				A newer sunnypilot pairs better with sunnylink 2.0
+				{t('A newer sunnypilot pairs better with sunnylink 2.0')}
 			</h2>
 			<p class="mt-2 text-[0.875rem] leading-relaxed text-[var(--sl-text-2)]">
-				Recommended: update sunnypilot for the changes that work alongside sunnylink 2.0. You'll
-				get:
+				{t(
+					"Recommended: update sunnypilot for the changes that work alongside sunnylink 2.0. You'll get:"
+				)}
 			</p>
 			<ul class="mt-3 space-y-1.5 text-[0.8125rem] text-[var(--sl-text-2)]">
 				<li class="flex gap-2">
 					<span class="text-primary">•</span>
-					<span>The latest settings + toggles</span>
+					<span>{t('The latest settings + toggles')}</span>
 				</li>
 				<li class="flex gap-2">
 					<span class="text-primary">•</span>
-					<span>Live vehicle data + capability refresh</span>
+					<span>{t('Live vehicle data + capability refresh')}</span>
 				</li>
 				<li class="flex gap-2">
 					<span class="text-primary">•</span>
-					<span>The full sunnylink 2.0 experience</span>
+					<span>{t('The full sunnylink 2.0 experience')}</span>
 				</li>
 			</ul>
 

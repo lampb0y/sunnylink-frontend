@@ -193,7 +193,7 @@
 </script>
 
 <svelte:head>
-	<title>sunnylink - What's new</title>
+	<title>{t("sunnylink - What's new")}</title>
 </svelte:head>
 
 <div class="mx-auto w-full max-w-2xl xl:max-w-3xl {selectMode && selectedCount > 0 ? 'pb-24' : ''}">
@@ -203,7 +203,7 @@
 				{t("What's new")}
 			</h2>
 			<p class="mt-1 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-				Announcements from the sunnypilot team
+				{t('Announcements from the sunnypilot team')}
 			</p>
 		</div>
 		<div class="flex shrink-0 items-center gap-2">
@@ -212,7 +212,7 @@
 					type="button"
 					onclick={handleManualRefresh}
 					disabled={manualRefreshing}
-					aria-label="Refresh announcements"
+					aria-label={t('Refresh announcements')}
 					title={t('Refresh')}
 					class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] text-[var(--sl-text-2)] transition-all duration-150 hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-50"
 				>
@@ -249,7 +249,9 @@
 				class="mx-auto mb-2 text-red-600 dark:text-red-400"
 				aria-hidden="true"
 			/>
-			<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">Couldn't load announcements</p>
+			<p class="text-[0.875rem] font-medium text-[var(--sl-text-1)]">
+				{t("Couldn't load announcements")}
+			</p>
 			<p class="mt-1 text-[0.75rem] break-words text-[var(--sl-text-3)]">
 				{whatsNewStore.fetchError}
 			</p>
@@ -272,9 +274,9 @@
 		<div
 			class="rounded-xl border border-dashed border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-6 py-12 text-center"
 		>
-			<p class="text-[0.875rem] font-medium text-[var(--sl-text-2)]">No announcements yet</p>
+			<p class="text-[0.875rem] font-medium text-[var(--sl-text-2)]">{t('No announcements yet')}</p>
 			<p class="mt-1 text-[0.8125rem] text-[var(--sl-text-3)]">
-				Check back soon for the latest sunnylink updates
+				{t('Check back soon for the latest sunnylink updates')}
 			</p>
 		</div>
 	{:else}
@@ -339,7 +341,7 @@
 										<Pin
 											size={12}
 											class="mt-1 shrink-0 text-[var(--sl-text-3)]"
-											aria-label="Pinned"
+											aria-label={t('Pinned')}
 										/>
 									{/if}
 									<h3
@@ -364,7 +366,7 @@
 								{#if bodyLoading && !preview}
 									<div class="flex items-center gap-2 text-[var(--sl-text-3)]">
 										<Loader2 size={14} class="animate-spin" aria-hidden="true" />
-										<span class="text-[0.8125rem]">Loading…</span>
+										<span class="text-[0.8125rem]">{t('Loading…')}</span>
 									</div>
 								{:else if preview}
 									<p class="line-clamp-3 text-[0.875rem] leading-relaxed text-[var(--sl-text-2)]">
@@ -408,7 +410,7 @@
 				{#if whatsNewStore.nextPageLoading}
 					<Loader2 size={16} class="animate-spin" aria-hidden="true" />
 				{:else}
-					<span class="text-[0.75rem]">Scroll for more</span>
+					<span class="text-[0.75rem]">{t('Scroll for more')}</span>
 				{/if}
 			</div>
 		{/if}
@@ -426,17 +428,20 @@
 				type="button"
 				onclick={exitSelectMode}
 				class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--sl-text-3)] transition-colors hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.92]"
-				aria-label="Cancel selection"
+				aria-label={t('Cancel selection')}
 			>
 				<X size={16} aria-hidden="true" />
 			</button>
 			<div class="flex min-w-0 flex-col">
 				<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]">
-					{selectedCount} selected
+					{t('{count} selected', { count: selectedCount })}
 				</span>
 				{#if selectedUnreadCount > 0 && selectedReadCount > 0}
 					<span class="text-[0.6875rem] text-[var(--sl-text-3)]">
-						{selectedUnreadCount} unread · {selectedReadCount} read
+						{t('{unread} unread · {read} read', {
+							unread: selectedUnreadCount,
+							read: selectedReadCount
+						})}
 					</span>
 				{/if}
 			</div>
@@ -456,8 +461,8 @@
 					class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)]/60 px-3 text-[0.8125rem] font-medium text-[var(--sl-text-2)] transition-colors hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					<MailOpen size={13} aria-hidden="true" />
-					<span class="hidden sm:inline">Mark as read</span>
-					<span class="sm:hidden">Read</span>
+					<span class="hidden sm:inline">{t('Mark as read')}</span>
+					<span class="sm:hidden">{t('Read')}</span>
 				</button>
 				<button
 					type="button"
@@ -467,7 +472,7 @@
 					class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--sl-border)] bg-[var(--sl-bg-elevated)]/60 px-3 text-[0.8125rem] font-medium text-[var(--sl-text-2)] transition-colors hover:bg-[var(--sl-bg-elevated)] hover:text-[var(--sl-text-1)] focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					<Mail size={13} aria-hidden="true" />
-					<span class="hidden sm:inline">Mark as unread</span>
+					<span class="hidden sm:inline">{t('Mark as unread')}</span>
 					<span class="sm:hidden">{t('Unread')}</span>
 				</button>
 			</div>

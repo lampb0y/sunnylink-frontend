@@ -402,8 +402,8 @@
 				<AlertTriangle size={16} class="shrink-0 text-orange-600 dark:text-orange-400" />
 				<div class="flex-1">
 					<p class="text-sm text-orange-800 dark:text-orange-200/80">
-						<span class="font-medium">{t('Connection error')}</span> — Unable to reach device. Settings
-						may be outdated.
+						<span class="font-medium">{t('Connection error')}</span>
+						{t('— Unable to reach device. Settings may be outdated.')}
 					</p>
 					{#if lastRetryAt}
 						<p class="mt-0.5 text-[0.6875rem] text-orange-600/60 dark:text-orange-300/50">
@@ -417,11 +417,11 @@
 				<div class="flex-1">
 					<p class="text-sm text-amber-800 dark:text-yellow-200/80">
 						{#if retryFailed}
-							<span class="font-medium">{t('Still offline')}</span> — Device not reachable. Showing cached
-							settings.
+							<span class="font-medium">{t('Still offline')}</span>
+							{t('— Device not reachable. Showing cached settings.')}
 						{:else}
-							<span class="font-medium">{t('Offline')}</span> — Showing cached settings. Changes disabled
-							until device is online.
+							<span class="font-medium">{t('Offline')}</span>
+							{t('— Showing cached settings. Changes disabled until device is online.')}
 						{/if}
 					</p>
 					{#if lastRetryAt}

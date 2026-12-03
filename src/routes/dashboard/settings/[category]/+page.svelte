@@ -799,7 +799,7 @@
 					<summary
 						class="flex cursor-pointer items-center justify-between p-4 font-medium text-[var(--sl-text-2)] hover:text-[var(--sl-text-1)]"
 					>
-						<span>Read-Only Settings ({readonlySettings.length})</span>
+						<span>{t('Read-Only Settings ({count})', { count: readonlySettings.length })}</span>
 						<span class="transition-transform group-open:rotate-180">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"

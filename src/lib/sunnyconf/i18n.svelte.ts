@@ -422,7 +422,224 @@ const zh: Record<string, string> = {
 	'Upload data from the driver facing camera and help improve the driver monitoring algorithm.':
 		'上传驾驶员摄像头数据以帮助改进驾驶员监控算法。',
 	'Record and store microphone audio while driving. The audio will be included in the dashcam video in comma connect.':
-		'行车时录制并保存麦克风音频。comma connect 中的行车视频会包含这些音频。'
+		'行车时录制并保存麦克风音频。comma connect 中的行车视频会包含这些音频。',
+	'(metered)': '（按流量计费）',
+	'A newer sunnypilot pairs better with sunnylink 2.0':
+		'新版 sunnypilot 与 SunnyLink 2.0 兼容性更好',
+	'Access your comma device from anywhere. No complex network setup, VPNs, or port forwarding required.':
+		'在同一局域网内通过 SunnyConf 访问你的 comma 设备。',
+	'All announcements': '所有公告',
+	'Announcements from the sunnypilot team': 'sunnypilot 团队公告',
+	'Apply all yours': '全部使用本地值',
+	'Apply yours': '使用本地值',
+	"Back to What's new": '返回更新动态',
+	'Before you deregister': '注销前请确认',
+	'Cancel selection': '取消选择',
+	'Cancel the download and clear the download ref on the device': '取消下载并清除设备上的下载记录',
+	'Changes made on your device. Tap an item to review.': '设备上的设置已更改。点按设置项查看详情。',
+	'Check back soon for the latest sunnylink updates': '稍后回来查看 SunnyLink 的最新动态',
+	'Checking for latest changes...': '正在检查最新更改…',
+	'Choose File': '选择文件',
+	'Choose an online device to apply settings to.': '选择要接收设置的在线设备。',
+	'Choose an online device to copy settings from.': '选择要复制设置的在线设备。',
+	'Clear query': '清除搜索内容',
+	'Close details': '关闭详情',
+	'Comparing Settings...': '正在比较设置…',
+	'Confirm & Push': '确认并推送',
+	'Confirm deregister': '确认注销设备',
+	'Continue anyway': '仍然继续',
+	'Copy settings from an online device.': '从在线设备复制设置。',
+	"Couldn't load announcements": '无法加载公告',
+	'Current Value': '当前值',
+	'Decrease value': '减小数值',
+	'Deregistering removes this device from your account and is irreversible.':
+		'注销会将此设备从你的账户中移除，且无法撤销。',
+	'Deregistering…': '正在注销…',
+	'Device Migration Wizard': '设备迁移向导',
+	'Device build info': '设备构建信息',
+	'Device features': '设备功能',
+	'Device state changed while you were editing. Pick which value wins.':
+		'编辑期间设备状态发生变化，请选择要保留的值。',
+	'Device:': '设备值：',
+	'Dismiss all changed-setting notifications': '关闭所有设置变更通知',
+	'Download & Finish Later': '下载备份，稍后完成',
+	'Enabling Always Offroad Mode while driving is extremely dangerous and will cause sunnypilot to disengage immediately.':
+		'行驶时启用始终非行车模式非常危险，会导致 sunnypilot 立即退出驾驶辅助。',
+	'Exit Offroad': '退出非行车状态',
+	'Force re-fetch of settings schema from device': '从设备重新获取设置定义',
+	'How it works:': '使用说明：',
+	"If you don't have the new device yet, you can download a backup file to restore later.":
+		'如果新设备还未准备好，可以先下载备份文件，之后再恢复。',
+	'Illustration of a sunnypilot device with pairing signals around it': 'sunnypilot 设备配对示意图',
+	'Increase value': '增大数值',
+	'It may have been removed or is not a sunnylink announcement.':
+		'这条内容可能已被移除，或不属于 SunnyLink 公告。',
+	'Keep all device': '全部保留设备值',
+	'Keep device': '保留设备值',
+	'Keys marked "No Value" typically mean the device is using default values and no custom setting has been saved. These are safe to skip.':
+		'标记为「无值」的项目通常表示设备正在使用默认值，尚未保存自定义设置，可以跳过。',
+	Legacy: '旧版',
+	'Legacy Device Banner': '旧版设备提示',
+	'Legacy device': '旧版设备',
+	'Legacy sunnylink': '旧版 SunnyLink',
+	'Legacy sunnylink banner': '旧版 SunnyLink 提示',
+	'Live vehicle data + capability refresh': '实时车辆数据和设备功能刷新',
+	'Loading branch': '正在加载分支',
+	'Loading commit': '正在加载提交',
+	'Loading preview…': '正在加载预览…',
+	'Loading version': '正在加载版本',
+	'Loading…': '正在加载…',
+	'Manage sunnypilot settings, push models, and keep your build in sync from anywhere.':
+		'管理 sunnypilot 设置、推送模型并同步设备。',
+	'Mark as read': '标记为已读',
+	'Mark as unread': '标记为未读',
+	Minimize: '最小化',
+	"Most issues — device offline, settings not syncing, login problems — don't require a deregister. Reporting a bug on the community forum is almost always the right first step.":
+		'设备离线、设置未同步或登录失败等问题通常无需注销设备。可以先在社区论坛反馈问题。',
+	New: '新功能',
+	'New Migration': '新建迁移',
+	'New Value': '新值',
+	'New:': '新值：',
+	'No Differences Found': '未发现差异',
+	'No announcements yet': '暂无公告',
+	'No online devices found to copy from.': '找不到可以复制设置的在线设备。',
+	'No settings available for this panel': '此面板没有可用的设置',
+	'Only proceed if the vehicle is parked and you need to keep the device in offroad mode for maintenance or updates.':
+		'仅在车辆已停稳，且需要让设备保持在非行车状态以进行维护或更新时继续。',
+	'Open search (press Cmd+K or Ctrl+K)': '打开搜索（按 Cmd+K 或 Ctrl+K）',
+	'Pair your first device': '配对第一台设备',
+	"Pairing links your sunnypilot device to this account over sunnylink so you can remotely view its status, tweak settings, and push model bundles. You can unpair anytime from your device's Account screen or here under My Devices.":
+		'配对后，你可以查看 sunnypilot 设备的状态、调整设置和推送模型。你可以随时从设备上的账户页面或此处的「我的设备」取消配对。',
+	'Permanently remove this device from your account. This cannot be undone.':
+		'将此设备从账户中永久移除。此操作无法撤销。',
+	Pinned: '置顶',
+	'Post not found': '找不到公告',
+	Push: '推送',
+	'Push to Device': '推送到设备',
+	'Pushing...': '正在推送…',
+	RO: '只读',
+	Read: '已读',
+	Recent: '最近使用',
+	"Recommended: update sunnypilot for the changes that work alongside sunnylink 2.0. You'll get:":
+		'建议更新设备上的 sunnypilot，以使用 SunnyLink 2.0 的功能：',
+	'Refresh announcements': '刷新公告',
+	'Refresh now': '立即刷新',
+	'Remove all cached schemas, values, and pending changes':
+		'清除所有缓存的设置定义、设置值和待推送更改',
+	'Remove all pending settings changes for current device': '清除此设备尚未推送的设置更改',
+	'Report an issue on the forum': '在论坛反馈问题',
+	'Requirements:': '前提条件：',
+	Reset: '重置',
+	'Restore settings from a backup file.': '从备份文件恢复设置。',
+	'Scroll for more': '向下滚动查看更多',
+	'Search results': '搜索结果',
+	'Search settings…': '搜索设置…',
+	'Secure, remote access to your comma device, Powered by sunnypilot. View status, change settings, and manage your fleet with a premium, real-time dashboard.':
+		'通过实时仪表盘访问运行 sunnypilot 的 comma 设备，查看状态、修改设置并管理已配对的设备。',
+	'See all announcements': '查看所有公告',
+	'Select Source Device': '选择源设备',
+	'Select a .json file containing the settings backup.': '选择包含设置备份的 .json 文件。',
+	Setting: '设置项',
+	'Settings Fetched': '已读取设置',
+	'Show the top banner when this device runs legacy sunnylink':
+		'设备使用旧版 SunnyLink 时显示顶部提示栏',
+	Source: '来源',
+	'Start Migration': '开始迁移',
+	'Start New Migration': '开始新迁移',
+	'Step 2 of 2': '第 2 步，共 2 步',
+	Stop: '停止',
+	'Successfully fetched settings from': '已成功读取设置，来源：',
+	Suggested: '建议',
+	Target: '目标',
+	'The full sunnylink 2.0 experience': 'SunnyLink 2.0 的全部功能',
+	'The latest settings + toggles': '最新设置和功能开关',
+	'The target device already has all the settings from the backup.': '目标设备的设置已与备份一致。',
+	'This is destructive and permanent.': '此操作会永久移除设备。',
+	'This wizard helps you transfer settings from one device to another.':
+		'此向导可以将设置从一台设备迁移到另一台。',
+	'Update sunnypilot on the device to access newer features.':
+		'更新设备上的 sunnypilot 即可使用较新的功能。',
+	'Upload Settings Backup': '上传设置备份',
+	"Using legacy sunnylink with this device's sunnypilot version":
+		'此设备的 sunnypilot 版本使用旧版 SunnyLink',
+	'Vehicle engagement is disabled': '驾驶辅助已禁用',
+	'View JSON': '查看 JSON',
+	'View status page →': '查看状态页面 →',
+	'WARNING: This action will immediately stop the vehicle from engaging.':
+		'警告：此操作将立即禁止启用驾驶辅助。',
+	'Waiting for device to reconnect': '正在等待设备重新连接',
+	"We'll ping you when the team posts a new update.": '团队发布新动态时，你会收到通知。',
+	'What is pairing?': '什么是配对？',
+	'Will sync automatically': '将自动同步',
+	'You have unsaved local changes — review the updated values below.':
+		'你有尚未保存的本地更改，请检查下方更新后的值。',
+	"You're about to deregister:": '即将注销以下设备：',
+	"You're all caught up": '暂无未读通知',
+	'Your:': '本地值：',
+	close: '关闭',
+	'dev by Terence': 'Terence 开发',
+	navigate: '移动选择',
+	open: '打开',
+	"sunnylink - What's new": 'SunnyLink 更新动态',
+	'sunnylink dashboard interface': 'SunnyLink 仪表盘界面',
+	'sunnypilot is currently engaged. Disengage before enabling Always Offroad Mode.':
+		'sunnypilot 正在提供驾驶辅助。请先退出驾驶辅助，再启用始终非行车模式。',
+	'sunnypilot. All rights reserved.': 'sunnypilot。保留所有权利。',
+	'via SunnyConf': '通过 SunnyConf 连接',
+	'— Device not reachable. Showing cached models.': '设备无法访问，正在显示缓存的模型。',
+	'— Device not reachable. Showing cached settings.': '设备无法访问，正在显示缓存的设置。',
+	'— Showing cached models. Changes disabled until device is online.':
+		'正在显示缓存的模型。设备上线后才能更改。',
+	'— Showing cached settings. Changes disabled until device is online.':
+		'正在显示缓存的设置。设备上线后才能修改。',
+	'— Unable to reach device. Settings may be outdated.': '无法访问设备，显示的设置可能已过时。',
+	'• sunnypilot will not engage or enable dashcam recording':
+		'• sunnypilot 将不会启用驾驶辅助或行车记录。',
+	'Clicking “Apply” will stage these {count} changes. Click “Push to Device” to save them permanently.':
+		'点击「应用」会暂存这 {count} 项更改。点击「推送到设备」后才会保存到设备。',
+	'Decrease {name}': '减小「{name}」',
+	'Device details for {name}': '{name}的设备详情',
+	Hide: '隐藏',
+	'Hide failed keys ({count})': '隐藏读取失败的设置（{count}）',
+	'Increase {name}': '增大「{name}」',
+	'Keep typing — at least {count} characters.': '请继续输入，至少需要 {count} 个字符。',
+	'More details about {name}': '查看「{name}」的详情',
+	'No device selected.': '尚未选择设备。',
+	'No models available matching “{query}”': '没有与「{query}」匹配的模型',
+	'No settings match “{query}”.': '没有与「{query}」匹配的设置。',
+	'No vehicles found matching “{query}”': '没有与「{query}」匹配的车型',
+	'Pending changes cleared.': '已清除待推送的更改。',
+	'Read-Only Settings ({count})': '只读设置（{count}）',
+	Review: '检查',
+	'Schema cache cleared. Will re-fetch on next page load.':
+		'设置定义缓存已清除，下次打开页面时会重新获取。',
+	'Setting modified': '已修改设置',
+	'Settings modified': '已修改设置',
+	'Show failed keys ({count})': '显示读取失败的设置（{count}）',
+	'Syncing {count} changes…': '正在同步 {count} 项更改…',
+	'Syncing {count} change…': '正在同步 {count} 项更改…',
+	'The source device must be online to fetch its configuration.':
+		'源设备必须在线，才能读取其配置。',
+	'{count} blocked — vehicle is driving': '车辆正在行驶，{count} 项更改暂时无法推送',
+	'{count} change pending': '有 {count} 项更改待推送',
+	'{count} change synced': '已同步 {count} 项更改',
+	'{count} changes pending': '有 {count} 项更改待推送',
+	'{count} changes synced': '已同步 {count} 项更改',
+	'{count} device': '{count} 台设备',
+	'{count} devices': '{count} 台设备',
+	'{count} failed': '{count} 项同步失败',
+	'{count} pending change needs review': '有 {count} 项待处理更改需要确认',
+	'{count} pending changes need review': '有 {count} 项待处理更改需要确认',
+	'{count} selected': '已选 {count} 条',
+	'{count} settings could not be fetched': '有 {count} 项设置读取失败',
+	'{unread} unread · {read} read': '{unread} 条未读 · {read} 条已读',
+	Lateral: '横向控制',
+	Experimental: '实验模式',
+	'I understand this is permanent and cannot be undone.': '我了解此操作是永久性的，且无法撤销。',
+	'I want to deregister this device from my account.': '我确认要从账户中注销此设备。',
+	'Type {phrase} to confirm:': '输入 {phrase} 以确认：',
+	'1 setting changed on device': '设备上有 1 项设置已更改',
+	'{count} settings changed on device': '设备上有 {count} 项设置已更改'
 };
 const en: Record<string, string> = {
 	address: 'Enter a private IP address or a .local hostname.',
@@ -453,8 +670,11 @@ export function setLanguage(language: Language) {
 		localStorage.setItem('sunnylink-locale', language);
 	} catch {}
 }
-export function t(text: string) {
-	return (locale.language === 'zh' ? (zh[text] ?? en[text]) : en[text]) ?? text;
+export function t(text: string, values?: Record<string, string | number>) {
+	const translated = (locale.language === 'zh' ? (zh[text] ?? en[text]) : en[text]) ?? text;
+	return values
+		? translated.replace(/\{(\w+)\}/g, (placeholder, name) => String(values[name] ?? placeholder))
+		: translated;
 }
 
 export function settingTitle(key: string, text: string) {

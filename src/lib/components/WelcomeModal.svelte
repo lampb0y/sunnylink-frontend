@@ -151,7 +151,7 @@
 					<span
 						class="inline-flex items-center rounded-full bg-primary/10 px-1.5 py-[1px] text-[0.6875rem] font-semibold tracking-wide text-primary uppercase"
 					>
-						New
+						{t('New')}
 					</span>
 					<p class="mt-2 text-[0.875rem] leading-relaxed text-[var(--sl-text-2)]">
 						{t('Smart settings — only what applies to your car.')}

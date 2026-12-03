@@ -16,9 +16,9 @@
 		const deviceId = deviceState.selectedDeviceId;
 		if (deviceId) {
 			schemaState.clearCache(deviceId);
-			toast.success('Schema cache cleared. Will re-fetch on next page load.');
+			toast.success(t('Schema cache cleared. Will re-fetch on next page load.'));
 		} else {
-			toast.error('No device selected.');
+			toast.error(t('No device selected.'));
 		}
 	}
 
@@ -26,9 +26,9 @@
 		const deviceId = deviceState.selectedDeviceId;
 		if (deviceId) {
 			pendingChanges.clearAll(deviceId);
-			toast.success('Pending changes cleared.');
+			toast.success(t('Pending changes cleared.'));
 		} else {
-			toast.error('No device selected.');
+			toast.error(t('No device selected.'));
 		}
 	}
 
@@ -144,10 +144,10 @@
 				<label
 					for="pref-legacy-banner"
 					class="cursor-pointer text-[0.8125rem] font-medium text-[var(--sl-text-1)]"
-					>Legacy Device Banner</label
+					>{t('Legacy Device Banner')}</label
 				>
 				<p class="mt-0.5 text-[0.75rem] text-[var(--sl-text-2)]">
-					Show the top banner when this device runs legacy sunnylink
+					{t('Show the top banner when this device runs legacy sunnylink')}
 				</p>
 			</div>
 			<input
@@ -186,7 +186,7 @@
 					{t('Clear Schema Cache')}
 				</p>
 				<p class="mt-0.5 text-[0.75rem] text-[var(--sl-text-2)]">
-					Force re-fetch of settings schema from device
+					{t('Force re-fetch of settings schema from device')}
 				</p>
 			</div>
 			<button
@@ -205,7 +205,7 @@
 					{t('Clear Pending Changes')}
 				</p>
 				<p class="mt-0.5 text-[0.75rem] text-[var(--sl-text-2)]">
-					Remove all pending settings changes for current device
+					{t('Remove all pending settings changes for current device')}
 				</p>
 			</div>
 			<button
@@ -224,7 +224,7 @@
 					{t('Clear All Cached Data')}
 				</p>
 				<p class="mt-0.5 text-[0.75rem] text-[var(--sl-text-2)]">
-					Remove all cached schemas, values, and pending changes
+					{t('Remove all cached schemas, values, and pending changes')}
 				</p>
 			</div>
 			<button

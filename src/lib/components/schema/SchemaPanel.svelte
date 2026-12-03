@@ -345,7 +345,7 @@
 		class="rounded-xl border border-[var(--sl-border)] bg-[var(--sl-bg-surface)] px-4 py-12 text-center"
 	>
 		<p class="text-[0.8125rem] font-[450] text-[var(--sl-text-3)]">
-			No settings available for this panel
+			{t('No settings available for this panel')}
 		</p>
 	</div>
 {/if}

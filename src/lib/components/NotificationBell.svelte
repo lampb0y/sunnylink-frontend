@@ -172,9 +172,11 @@
 
 		{#if unread.length === 0}
 			<div class="px-4 py-10 text-center">
-				<p class="text-[0.8125rem] font-medium text-[var(--sl-text-2)]">You're all caught up</p>
+				<p class="text-[0.8125rem] font-medium text-[var(--sl-text-2)]">
+					{t("You're all caught up")}
+				</p>
 				<p class="mt-1 text-[0.75rem] text-[var(--sl-text-3)]">
-					We'll ping you when the team posts a new update.
+					{t("We'll ping you when the team posts a new update.")}
 				</p>
 			</div>
 		{:else}
@@ -210,7 +212,7 @@
 				onclick={goToAll}
 				class="flex w-full items-center justify-center px-4 py-2.5 text-[0.75rem] font-medium text-[var(--sl-text-2)] transition-colors hover:bg-[var(--sl-bg-elevated)]/60 hover:text-[var(--sl-text-1)] focus-visible:bg-[var(--sl-bg-elevated)]/60 focus-visible:outline-none"
 			>
-				See all announcements
+				{t('See all announcements')}
 			</button>
 		</footer>
 	</div>

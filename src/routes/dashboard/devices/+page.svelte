@@ -186,7 +186,9 @@
 						{t('My Devices')}
 					</h1>
 					<p class="mt-1 text-[0.8125rem] text-[var(--sl-text-2)]">
-						{devices.length} device{devices.length === 1 ? '' : 's'}
+						{t(devices.length === 1 ? '{count} device' : '{count} devices', {
+							count: devices.length
+						})}
 					</p>
 				</div>
 				<RefreshIndicator />
