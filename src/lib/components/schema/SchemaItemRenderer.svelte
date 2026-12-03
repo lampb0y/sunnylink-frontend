@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { settingTitle, t } from '$lib/sunnyconf/i18n.svelte';
+	import { settingOptionLabel, settingTitle, t } from '$lib/sunnyconf/i18n.svelte';
 	import { deviceState } from '$lib/stores/device.svelte';
 	import { schemaState } from '$lib/stores/schema.svelte';
 	import {
@@ -339,13 +339,19 @@
 
 	type SegmentMode = 'normal' | 'compact' | 'dropdown';
 
+	let localizedOptions = $derived(
+		item.options?.map((option) => ({
+			...option,
+			label: settingOptionLabel(item.key, option.label)
+		}))
+	);
+
 	let segmentMode: SegmentMode = $derived.by(() => {
-		if (item.widget !== 'multiple_button' || !item.options || item.options.length === 0)
-			return 'normal';
+		if (item.widget !== 'multiple_button' || !localizedOptions?.length) return 'normal';
 		const containerPx = isMobile ? MOBILE_CONTAINER_PX : DESKTOP_CONTAINER_PX;
 		if (
 			!wouldTruncate(
-				item.options,
+				localizedOptions,
 				containerPx,
 				'500 14px system-ui, -apple-system, sans-serif',
 				NORMAL_PAD_PX
@@ -354,7 +360,7 @@
 			return 'normal';
 		if (
 			!wouldTruncate(
-				item.options,
+				localizedOptions,
 				containerPx,
 				'500 13px system-ui, -apple-system, sans-serif',
 				COMPACT_PAD_PX
@@ -587,7 +593,9 @@
 					{/if}
 					{#if item.needs_onroad_cycle && enabled && !isDeviceOnly}
 						<Tooltip
-							text="Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							text={t(
+								"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							)}
 						>
 							<span
 								class="bright-badge rounded-md bg-orange-500/15 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wider text-orange-700 uppercase dark:text-orange-400"
@@ -634,7 +642,7 @@
 				{/if}
 			</div>
 		</div>
-	{:else if item.widget === 'option' && item.options && !(item.min !== undefined && item.max !== undefined)}
+	{:else if item.widget === 'option' && localizedOptions && !(item.min !== undefined && item.max !== undefined)}
 		<!-- ── Dropdown Row (Linear-style inline select) ────────────────── -->
 		<div class="flex items-center justify-between gap-4 px-4 py-3.5">
 			<div class="min-w-0 flex-1">
@@ -719,7 +727,9 @@
 					{/if}
 					{#if item.needs_onroad_cycle && enabled && !isDeviceOnly}
 						<Tooltip
-							text="Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							text={t(
+								"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							)}
 						>
 							<span
 								class="bright-badge rounded-md bg-orange-500/15 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wider text-orange-700 uppercase dark:text-orange-400"
@@ -739,7 +749,7 @@
 					<div class="skeleton-shimmer h-8 w-20 rounded-lg"></div>
 				{:else}
 					<SelectDropdown
-						options={item.options}
+						options={localizedOptions}
 						value={displayValue}
 						disabled={!enabled || isPushing}
 						disabledValues={disabledOptionValues}
@@ -816,7 +826,9 @@
 				{/if}
 				{#if item.needs_onroad_cycle && enabled && !isDeviceOnly}
 					<Tooltip
-						text="Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+						text={t(
+							"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+						)}
 					>
 						<span
 							class="bright-badge rounded-md bg-orange-500/15 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wider text-orange-700 uppercase dark:text-orange-400"
@@ -1029,7 +1041,9 @@
 					{/if}
 					{#if item.needs_onroad_cycle && enabled && !isDeviceOnly}
 						<Tooltip
-							text="Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							text={t(
+								"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							)}
 						>
 							<span
 								class="bright-badge rounded-md bg-orange-500/15 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wider text-orange-700 uppercase dark:text-orange-400"
@@ -1119,7 +1133,9 @@
 					{/if}
 					{#if item.needs_onroad_cycle && enabled && !isDeviceOnly}
 						<Tooltip
-							text="Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							text={t(
+								"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device."
+							)}
 						>
 							<span
 								class="bright-badge rounded-md bg-orange-500/15 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wider text-orange-700 uppercase dark:text-orange-400"
@@ -1137,10 +1153,10 @@
 			<div class="shrink-0">
 				{#if isLoading}
 					<div class="skeleton-shimmer h-9 w-32 rounded-lg"></div>
-				{:else if item.options && useDropdownForSegments}
+				{:else if localizedOptions && useDropdownForSegments}
 					<!-- Dropdown fallback when too many / too long options for compact segmented -->
 					<SelectDropdown
-						options={item.options}
+						options={localizedOptions}
 						value={displayValue}
 						disabled={!enabled || isPushing}
 						disabledValues={disabledOptionValues}
@@ -1150,11 +1166,11 @@
 							handleChange(isNaN(numVal) ? val : numVal);
 						}}
 					/>
-				{:else if item.options}
-					{@const selectedIdx = item.options.findIndex(
+				{:else if localizedOptions}
+					{@const selectedIdx = localizedOptions.findIndex(
 						(o) => String(displayValue) === String(o.value)
 					)}
-					{@const optCount = item.options.length}
+					{@const optCount = localizedOptions.length}
 					<div
 						class="relative flex min-w-[200px] rounded-lg bg-[var(--sl-bg-input)] p-1 transition-opacity duration-200 md:min-w-[280px]"
 						class:opacity-50={isPushing}
@@ -1170,7 +1186,7 @@
 								style="width: calc((100% - 0.5rem) / {optCount}); transform: translateX(calc({selectedIdx} * 100%));"
 							></div>
 						{/if}
-						{#each item.options as option, oi}
+						{#each localizedOptions as option, oi}
 							{@const isSelected = oi === selectedIdx}
 							{@const optEnabled = isOptionEnabled(option)}
 							<button
@@ -1190,7 +1206,7 @@
 								aria-disabled={!optEnabled || !enabled}
 								onclick={() => handleChange(option.value)}
 							>
-								{t(option.label)}
+								{option.label}
 							</button>
 						{/each}
 					</div>
@@ -1220,7 +1236,7 @@
 	{/if}
 
 	{#if item.details}
-		<InfoDetailsModal bind:open={detailsOpen} title={displayTitle} details={item.details} />
+		<InfoDetailsModal bind:open={detailsOpen} title={displayTitle} details={t(item.details)} />
 	{/if}
 </div>
 

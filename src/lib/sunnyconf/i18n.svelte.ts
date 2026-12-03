@@ -639,7 +639,61 @@ const zh: Record<string, string> = {
 	'I want to deregister this device from my account.': '我确认要从账户中注销此设备。',
 	'Type {phrase} to confirm:': '输入 {phrase} 以确认：',
 	'1 setting changed on device': '设备上有 1 项设置已更改',
-	'{count} settings changed on device': '设备上有 {count} 项设置已更改'
+	'{count} settings changed on device': '设备上有 {count} 项设置已更改',
+	'Screen brightness, timeout, and interactivity settings': '屏幕亮度、超时与交互设置',
+	'Brightness & Timeout': '亮度与超时',
+	'Screen dimming and sleep behavior while driving': '行车时的屏幕调暗与休眠设置',
+	'Apply a custom timeout for settings UI. This is the time after which settings UI closes automatically if user is not interacting with the screen.':
+		'自定义设置界面的无操作超时时间。达到该时间后，设置界面将自动关闭。',
+	'Show a screen saver when the device is offroad and idle, instead of turning the screen off.':
+		'设备处于非行车状态且空闲时，显示屏幕保护程序。',
+	'How long the screen saver runs before the screen turns off.': '屏幕保护程序运行多久后关闭屏幕。',
+	'Auto (Default)': '自动（默认）',
+	'Auto (Dark)': '自动（较暗）',
+	'Screen Off': '关闭屏幕',
+	'Always On': '始终亮屏',
+	'{count} seconds': '{count} 秒',
+	'{count} minutes': '{count} 分钟',
+	'Lateral control, lane changes, and steering behavior': '横向控制、变道与转向行为',
+	'Modular Assistive Driving System (MADS)': '模块化驾驶辅助系统（MADS）',
+	'Lateral pause behavior during turn signals': '使用转向灯时暂停横向控制的行为',
+	'Steering torque tuning and lateral control method': '转向扭矩调校与横向控制方式',
+	'Torque Settings': '扭矩设置',
+	'Automatic lane change timing and behavior': '自动变道的时机与行为',
+	'Longitudinal control, speed limits, and cruise behavior': '纵向控制、限速与巡航行为',
+	'Custom ACC Speed Intervals': '自定义自适应巡航速度步长',
+	'Custom ACC Speed Intervals Settings': '自定义自适应巡航速度步长设置',
+	'Speed Limits': '限速',
+	'Speed limit detection and offset behavior': '限速识别与偏移设置',
+	'Speed Limit Settings': '限速设置',
+	'Smart Cruise Control': '智能巡航控制',
+	'HUD overlays, alerts, and on-screen display elements': '驾驶画面叠加信息、提醒和显示元素',
+	'HUD Elements': '驾驶画面元素',
+	'Overlays shown on the driving screen': '驾驶画面上显示的叠加信息',
+	'Developer UI Info': '开发者界面信息',
+	'Speedometer and debug display options': '车速及调试信息的显示选项',
+	'Alerts & Extras': '提醒与额外显示',
+	'Traffic light alerts and visual flair': '交通信号灯提醒与视觉效果',
+	'Device behavior, units, and recording settings': '设备行为、计量单位与录制设置',
+	'Power, boot, and unit preferences': '电源、启动与计量单位偏好',
+	'Software update preferences': '软件更新偏好',
+	'Control software updates': '管理软件更新',
+	'Debug tools, remote access, and advanced services': '调试工具、远程访问及高级服务',
+	Connectivity: '连接',
+	'Remote access and debugging interfaces': '远程访问与调试接口',
+	'Test Maneuvers': '测试动作',
+	'DANGER: enabling these maneuvers replaces normal driving behavior with deterministic test sequences. Each toggle requires explicit confirmation per write. Use only in a closed environment.':
+		'危险：启用测试动作后，系统将用预设的测试序列替代正常驾驶行为。每次写入开关状态均需明确确认。仅限封闭环境使用。',
+	'Advanced Settings': '高级设置',
+	'Driving model behavior and camera calibration': '驾驶模型行为与摄像头校准',
+	'Model Behavior': '模型行为',
+	'Lane desire, Blendful lane centering, and lead-vehicle awareness tuning':
+		'车道偏好、Blendful 车道居中与前车感知调校',
+	'Lateral Control': '横向控制',
+	'Neural network lateral control for supported models': '受支持模型的神经网络横向控制',
+	'Camera position and calibration': '摄像头位置与校准',
+	"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device.":
+		'下次设备重启后生效。如果车辆已启动，请先退出驾驶辅助再重启设备。'
 };
 const en: Record<string, string> = {
 	address: 'Enter a private IP address or a .local hostname.',
@@ -679,4 +733,22 @@ export function t(text: string, values?: Record<string, string | number>) {
 
 export function settingTitle(key: string, text: string) {
 	return locale.language === 'zh' ? (settingTitles[key] ?? t(text)) : text;
+}
+
+const displayDurationSettings = new Set([
+	'OnroadScreenOffTimer',
+	'InteractivityTimeout',
+	'ScreenSaverTimeout'
+]);
+
+export function settingOptionLabel(key: string, label: string) {
+	if (locale.language === 'zh' && displayDurationSettings.has(key)) {
+		const duration = /^(\d+)\s*([sm])$/.exec(label);
+		if (duration?.[1]) {
+			return t(duration[2] === 's' ? '{count} seconds' : '{count} minutes', {
+				count: duration[1]
+			});
+		}
+	}
+	return t(label);
 }
