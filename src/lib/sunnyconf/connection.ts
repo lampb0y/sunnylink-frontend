@@ -37,7 +37,7 @@ function load(storage: Storage) {
 				typeof peer.token === 'string' &&
 				peer.token &&
 				peer.status &&
-				localAddress(peer.origin) === peer.origin
+				localAddress(peer.origin, false) === peer.origin
 			)
 				peers.set(peer.id, peer);
 		} catch {
@@ -75,7 +75,7 @@ function save() {
 	}
 }
 
-export function localAddress(address: string) {
+export function localAddress(address: string, useDefaultPort = true) {
 	const raw = address.trim();
 	if (!/^(?:https?:\/\/)?(?:[a-z\d.-]+|\[[a-f\d:]+\])(?::[1-9]\d{0,4})?\/?$/i.test(raw)) {
 		throw new Error('address');
@@ -97,7 +97,7 @@ export function localAddress(address: string) {
 		!host.endsWith('.local')
 	)
 		throw new Error('address');
-	if (!/:\d+\/?$/.test(raw)) url.port = '8765';
+	if (useDefaultPort && !/:\d+\/?$/.test(raw)) url.port = '8765';
 	return url.origin;
 }
 
@@ -143,10 +143,10 @@ export function getPeer(id: string) {
 
 export const listPeers = () => [...peers.values()];
 
-export async function pair(address: string, pin: string) {
+export async function pair(address: string, pin: string, useDefaultPort = true) {
 	let origin: string;
 	try {
-		origin = localAddress(address);
+		origin = localAddress(address, useDefaultPort);
 	} catch {
 		throw new DeviceError('address', 400);
 	}

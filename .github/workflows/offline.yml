@@ -1,0 +1,62 @@
+name: Publish SunnyLink Offline
+
+on:
+  push:
+    branches: [offline]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sunnylink-offline
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm exec vitest run --project server src/lib/sunnyconf
+      - run: pnpm build:offline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SunnyLink-Offline
+          path: build-offline/SunnyLink-Offline.html
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SunnyLink-Offline
+          path: package
+      - name: Publish offline HTML to GitHub Packages
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-offline"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build --file - \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$image:$GITHUB_SHA" --tag "$image:latest" package <<'DOCKERFILE'
+          FROM scratch
+          COPY SunnyLink-Offline.html /SunnyLink-Offline.html
+          DOCKERFILE
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:latest"

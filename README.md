@@ -16,13 +16,29 @@ This fork uses the original SunnyLink pages, including the dashboard, My Devices
 2. 运行 `pnpm build:offline`，用浏览器打开 `build-offline/SunnyLink-Offline.html`。
 3. 打开 **我的设备 → 配对设备**，输入局域网 IP 或可解析的 `.local` 主机名（默认端口 `8765`），以及设备上设置的 SunnyConf 配对码。
 
-The browser and comma device must share a local network. If your browser refuses LAN access from a local file, serve a copy named `index.html` with a local HTTP server and open that server's root URL. The pairing dialog checks for SunnyConf automatically and fills in any address it finds. Detection checks known addresses, the common iPhone hotspot range, and the subnet indicated by a private page address or saved device. Browser restrictions or an unknown subnet can require manual entry. Successful pairings are saved in this browser so that a device can be selected and reconnected without typing the code again. The pairing code is never saved.
+The browser and comma device must share a local network. If your browser refuses LAN access from a local file, serve a copy named `index.html` with a local HTTP server and open that server's root URL. When SunnyConf serves the offline page at its own local HTTP address, the pairing dialog uses that address without scanning the network. For a local file or a separate web server, enter the device address manually if needed. The regular web build retains automatic discovery. Successful pairings are saved in this browser so that a device can be selected and reconnected without typing the code again. The pairing code is never saved.
 
-浏览器与 comma 必须处于同一局域网。若浏览器限制本地文件访问局域网，可将 HTML 的副本命名为 `index.html`，用本机 HTTP 服务打开根地址。配对弹窗会自动查找 SunnyConf 并填入找到的地址。它会检查已知地址、常见的 iPhone 热点地址，以及从网页私有 IP 或已保存设备识别出的网段。浏览器限制或未知网段时仍可手动输入。配对成功后，当前浏览器会保存设备地址和配对令牌，下次可直接选择设备连接。配对码不会被保存。
+浏览器与 comma 必须处于同一局域网。若浏览器限制本地文件访问局域网，可将 HTML 的副本命名为 `index.html`，用本机 HTTP 服务打开根地址。SunnyConf 用自己的局域网 HTTP 地址提供离线网页时，配对弹窗直接使用当前网页地址，无需扫描网络。使用本地文件或独立网页服务器时，可手动填写设备地址。常规网页版本仍支持自动发现。配对成功后，当前浏览器会保存设备地址和配对令牌，下次可直接选择设备连接。配对码不会被保存。
 
 The single file contains the application and map region labels. Model and map data downloads are initiated by the comma device and may require internet access there. Availability of device details and operations depends on the installed [SunnyConf daemon](https://github.com/Falseclock/sunnyconf). The region labels come from the [mapd catalogs](https://github.com/pfeiferj/openpilot-mapd).
 
 单文件包含应用与地图地区名称。设备端实际下载模型和地图数据时可能需要互联网。设备详情与操作以已安装的 SunnyConf 服务所提供的接口为准。地区名称来自原地图页使用的 mapd 目录。
+
+### 从 GitHub Packages 获取离线版
+
+推送到 `offline` 分支后，GitHub Actions 构建离线网页并发布到
+`ghcr.io/lampb0y/sunnylink-frontend-offline`。使用 `latest` 获取最新构建，
+或换成完整 Git 提交 SHA 获取对应版本。Actions 的运行页面也提供可直接下载的 HTML 构建产物。
+
+如包需要认证，先登录 `ghcr.io`。镜像只包含 HTML 文件，可直接提取：
+
+```sh
+image=ghcr.io/lampb0y/sunnylink-frontend-offline:latest
+docker pull "$image"
+container=$(docker create --entrypoint /unused "$image")
+docker cp "$container:/SunnyLink-Offline.html" ./SunnyLink-Offline.html
+docker rm "$container"
+```
 
 ## Upstream project reference
 
