@@ -171,7 +171,7 @@
 									<p
 										class="text-[1rem] leading-snug font-medium tracking-[-0.01em] text-[var(--sl-text-1)]"
 									>
-										{section.title}
+										{t(section.title)}
 									</p>
 									{#if !sectionEnabled && sectionReasons.length > 0}
 										<Tooltip text={sectionReasons.join('. ')}>
@@ -185,7 +185,7 @@
 								{#if section.description}
 									<!-- 7px title→desc (Linear), mt-2 = 8px closest match -->
 									<p class="mt-2 text-[0.8125rem] font-[450] text-[var(--sl-text-2)]">
-										{section.description}
+										{t(section.description)}
 									</p>
 								{/if}
 							</div>
@@ -223,7 +223,7 @@
 											}}
 										>
 											<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]"
-												>{spMap[item.key]?.label}</span
+												>{t(spMap[item.key]?.label ?? '')}</span
 											>
 											<ChevronRight size={16} class="text-[var(--sl-text-3)]" />
 										</button>
@@ -242,7 +242,7 @@
 										onclick={() => onSubPanelOpen?.(subPanel)}
 									>
 										<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]"
-											>{subPanel.label}</span
+											>{t(subPanel.label)}</span
 										>
 										<ChevronRight size={16} class="text-[var(--sl-text-3)]" />
 									</button>
@@ -264,7 +264,7 @@
 							<p
 								class="text-[1rem] leading-snug font-medium tracking-[-0.01em] text-[var(--sl-text-1)]"
 							>
-								{group.label}
+								{t(group.label)}
 							</p>
 						</div>
 					{/if}
@@ -294,7 +294,7 @@
 									}}
 								>
 									<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]"
-										>{subPanelByTrigger[item.key]?.label}</span
+										>{t(subPanelByTrigger[item.key]?.label ?? '')}</span
 									>
 									<ChevronRight size={16} class="text-[var(--sl-text-3)]" />
 								</button>
@@ -313,7 +313,7 @@
 								onclick={() => onSubPanelOpen?.(subPanel)}
 							>
 								<span class="text-[0.8125rem] font-medium text-[var(--sl-text-1)]"
-									>{subPanel.label}</span
+									>{t(subPanel.label)}</span
 								>
 								<ChevronRight size={16} class="text-[var(--sl-text-3)]" />
 							</button>

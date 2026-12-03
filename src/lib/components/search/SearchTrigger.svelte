@@ -16,7 +16,7 @@
 >
 	<Search class="h-4 w-4 shrink-0" aria-hidden="true" />
 	<span class="min-w-0 flex-1 truncate">
-		{searchState.query || 'Search settings…'}
+		{searchState.query || t('Search settings…')}
 	</span>
 	<span class="hidden items-center gap-1 text-[0.6875rem] md:flex">
 		<kbd
