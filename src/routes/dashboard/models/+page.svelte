@@ -1598,7 +1598,9 @@
 						</button>
 					{/if}
 					<span class="ml-auto pb-2.5 text-[0.75rem] text-[var(--sl-text-3)]">
-						{activeModelList?.length ?? 0} models
+						{t(activeModelList?.length === 1 ? '{count} model' : '{count} models', {
+							count: activeModelList?.length ?? 0
+						})}
 					</span>
 				</div>
 				<div class="border-b border-[var(--sl-border-muted)] bg-[var(--sl-bg-surface)] px-4 py-2.5">

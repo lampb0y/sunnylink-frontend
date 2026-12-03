@@ -693,7 +693,153 @@ const zh: Record<string, string> = {
 	'Neural network lateral control for supported models': '受支持模型的神经网络横向控制',
 	'Camera position and calibration': '摄像头位置与校准',
 	"Takes effect after the next device reboot. If your car is on, you'll need to disengage and reboot the device.":
-		'下次设备重启后生效。如果车辆已启动，请先退出驾驶辅助再重启设备。'
+		'下次设备重启后生效。如果车辆已启动，请先退出驾驶辅助再重启设备。',
+	'Note: For vehicles without LFA/LKAS button, disabling this will prevent lateral control engagement.':
+		'注意：对于没有 LFA/LKAS 按钮的车辆，关闭此设置后将无法启用横向控制。',
+	'Engage lateral and longitudinal control with cruise control engagement. Note: Once lateral control is engaged via UEM, it will remain engaged until it is manually disabled via the MADS button or car shut off.':
+		'启用巡航控制时同时启用横向和纵向控制。注意：通过 UEM 启用横向控制后，它会一直保持启用，直到手动按 MADS 按钮关闭或车辆熄火。',
+	'Choose how Automatic Lane Centering (ALC) behaves after the brake pedal is manually pressed in sunnypilot.':
+		'选择在 sunnypilot 中手动踩下制动踏板后，自动车道居中（ALC）的行为。',
+	'Pause lateral control with blinker when traveling below the desired speed selected.':
+		'当车速低于选定值时，使用转向灯会暂停横向控制。',
+	'Delay before lateral control resumes after the turn signal ends.':
+		'转向灯关闭后，等待指定时间再恢复横向控制。',
+	'Enable this to enforce sunnypilot to steer with Torque lateral control.':
+		'强制 sunnypilot 使用扭矩式横向控制进行转向。',
+	'Looks ahead at planned steering to reduce sudden corrections, so the wheel moves more smoothly through turns. Works with Self-Tune and custom tuning. Thanks to @twilsonco for the implementation.':
+		'提前参考规划的转向轨迹，减少突兀修正，使过弯时的转向更平顺。支持自动调校和自定义调校。感谢 @twilsonco 的实现。',
+	'Enables self-tune for Torque lateral control for platforms that do not use Torque lateral control by default.':
+		'为默认不使用扭矩式横向控制的平台启用自动调校。',
+	'Less strict settings when using Self-Tune. This allows torqued to be more forgiving when learning values.':
+		'放宽自动调校的学习条件，使 torqued 在学习参数时更宽容。',
+	'Enables custom tuning for Torque lateral control. Modifying Lateral Acceleration Factor and Friction below will override the offline values indicated in the YAML files within "opendbc/car/torque_data". The values will also be used live when "Manual Real-Time Tuning" toggle is enabled.':
+		'启用扭矩式横向控制的自定义调校。修改下方的横向加速度系数和摩擦力，将覆盖「opendbc/car/torque_data」目录中 YAML 文件的离线参数。启用「手动实时调校」后，也会在运行时使用这些值。',
+	'Enforces the torque lateral controller to use the fixed values instead of the learned values from Self-Tune. Enabling this toggle overrides Self-Tune values.':
+		'强制扭矩式横向控制器使用固定参数，并覆盖自动调校学习到的值。',
+	'Select the version of Torque Control Tune to use.': '选择要使用的扭矩控制调校版本。',
+	'Set a timer to delay the auto lane change operation when the blinker is used. No nudge on the steering wheel is required to auto lane change if a timer is set. Default is Nudge.':
+		'使用转向灯时，按设定时间延迟自动变道。设置延时后，自动变道无需轻推方向盘。默认需要轻推方向盘确认。',
+	'Please use caution when using this feature. Only use the blinker when traffic and road conditions permit.':
+		'请谨慎使用此功能。仅在交通和道路状况允许时使用转向灯。',
+	'Blocks lane change when the model sees a road edge on the side you signal.':
+		'当模型检测到转向灯一侧存在道路边缘时，阻止变道。',
+	'Toggle to enable a delay timer for lane changes when blind spot monitoring (BSM) detects a vehicle in your blind spot.':
+		'盲区监测（BSM）检测到盲区内有车辆时，启用变道延时。',
+	'When enabled, pressing the accelerator pedal will disengage longitudinal control.':
+		'启用后，踩下加速踏板会退出纵向控制。',
+	'Standard is recommended. In aggressive mode, sunnypilot will follow lead cars closer and be more aggressive with the gas and brake. In relaxed mode sunnypilot will stay further away from lead cars. On supported cars, you can cycle through these personalities with your steering wheel distance button.':
+		'建议使用标准模式。激进模式下，sunnypilot 会缩短跟车距离，并更积极地加速和制动。舒缓模式会保持更大的跟车距离。在支持的车型上，可用方向盘上的车距按钮切换这些模式。',
+	'Use vision path predictions to estimate the appropriate speed to drive through turns ahead.':
+		'根据视觉路径预测，估算通过前方弯道的适当车速。',
+	'Use map data to estimate the appropriate speed to drive through turns ahead.':
+		'根据地图数据，估算通过前方弯道的适当车速。',
+	'Enabling this will display warnings when a vehicle is detected in your blind spot as long as your car has BSM supported.':
+		'如果车辆支持盲区监测，启用后将在盲区检测到车辆时显示警告。',
+	'Display steering arc on the driving screen when lateral control is enabled.':
+		'横向控制启用时，在驾驶画面上显示转向弧线。',
+	'When enabled, visual turn indicators are drawn on the HUD.':
+		'启用后，在驾驶画面上显示转向指示。',
+	'Displays the name of the road the car is traveling on. The OpenStreetMap database of the location must be downloaded to fetch the road name.':
+		'显示车辆当前所在道路的名称。需要先下载当地的 OpenStreetMap 数据。',
+	'Show a timer on the HUD when the car is at a standstill.':
+		'车辆静止时，在驾驶画面上显示计时器。',
+	'Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting.':
+		'在屏幕左侧显示车辆实时加速和减速。显示的是车辆当前的实际动作，而非规划器请求的动作。',
+	'Display real-time parameters and metrics from various sources.':
+		'显示来自不同来源的实时参数与指标。',
+	'For applicable vehicles, always display the true vehicle current speed from wheel speed sensors.':
+		'在支持的车型上，始终使用轮速传感器显示车辆当前实际速度。',
+	'When enabled, the speedometer on the onroad screen is not displayed.':
+		'启用后，将隐藏行车画面上的车速表。',
+	"A chime and on-screen alert will play when the traffic light you are waiting for turns green and you have no vehicle in front of you. On-screen visual alert is only available on comma 3X. Note: This chime is only designed as a notification. It is the driver's responsibility to observe their environment and make decisions accordingly.":
+		'等待的信号灯变绿且前方无车时，会发出提示音并显示屏幕提醒。屏幕提醒仅在 comma 3X 上可用。提示音仅用于提醒，驾驶员仍须观察周围环境并自行判断。',
+	"A chime and on-screen alert will play when you are stopped, and the vehicle in front of you start moving. On-screen visual alert is only available on comma 3X. Note: This chime is only designed as a notification. It is the driver's responsibility to observe their environment and make decisions accordingly.":
+		'车辆停稳后，如果前车开始移动，会发出提示音并显示屏幕提醒。屏幕提醒仅在 comma 3X 上可用。提示音仅用于提醒，驾驶员仍须观察周围环境并自行判断。',
+	'Display a rainbow effect on the path the model wants to take. It does not affect driving in any way.':
+		'在模型规划路径上显示彩虹效果。此效果不会改变车辆的驾驶行为。',
+	'Controls state of the device after boot/sleep. Default: Device will boot/wake-up normally and will be ready to engage. Offroad: Device will be in Always Offroad mode after boot/wake-up.':
+		'设置设备启动或唤醒后的状态。「默认」会正常启动或唤醒，并可启用驾驶辅助。「非行车」会使设备在启动或唤醒后进入始终非行车模式。',
+	'Device will automatically shutdown after set time once the engine is turned off. 30h is the default.':
+		'发动机关闭后，设备将在设定时间到达时自动关机。默认值为 30 小时。',
+	'When enabled, software updates will be off. This requires a reboot to take effect.':
+		'启用后将停用软件更新，重启设备后生效。',
+	'ADB (Android Debug Bridge) allows connecting to your device over USB or over the network. See https://docs.comma.ai/how-to/connect-to-comma for more info.':
+		'ADB（Android 调试桥）可通过 USB 或网络连接设备。详情请见 https://docs.comma.ai/how-to/connect-to-comma 。',
+	"WARNING: sunnypilot longitudinal control is in alpha for this car and will disable Automatic Emergency Braking (AEB). On this car, sunnypilot defaults to the car's built-in ACC instead of sunnypilot's longitudinal control. Enable this to switch to sunnypilot longitudinal control. Enabling Experimental mode is recommended when enabling sunnypilot longitudinal control alpha. Changing this setting will restart sunnypilot if the car is powered on.":
+		'警告：本车型的 sunnypilot 纵向控制仍处于 Alpha 阶段，启用后会禁用自动紧急制动（AEB）。此车型默认使用原车自适应巡航（ACC）。打开此开关可切换到 sunnypilot 纵向控制，建议同时启用实验模式。车辆已通电时修改此设置会重启 sunnypilot。',
+	'Turn-by-turn navigation with a route map. Set a destination from comma connect.':
+		'提供带路线地图的逐向导航。请在 comma connect 中设置目的地。',
+	'Replaces normal lateral control with a deterministic test sequence. NOT for road use.':
+		'以预设测试序列替代正常的横向控制。禁止在公共道路上使用。',
+	'Replaces normal longitudinal control with a deterministic test sequence. NOT for road use.':
+		'以预设测试序列替代正常的纵向控制。禁止在公共道路上使用。',
+	'Toggle visibility of advanced sunnypilot controls. This only changes the visibility of the toggles; it does not change the actual enabled/disabled state.':
+		'控制 sunnypilot 高级开关是否显示。此项只影响显示，不改变各开关实际的启用状态。',
+	'Enables or disables the GitHub runner service.': '启用或停用 GitHub Runner 服务。',
+	'copyparty is a very capable file server, you can use it to download your routes, view your logs and even make some edits on some files from your browser. Requires you to connect to your comma locally via its IP address.':
+		'copyparty 是一个文件服务器。你可以通过浏览器下载行车路线、查看日志或编辑部分文件。需要在同一局域网内通过 comma 设备的 IP 地址连接。',
+	"Adds a gentle nudge toward lane center on top of the model's own steering, stronger when lane lines are clear. Yields around obstacles. Not available with the Default model.":
+		'在模型原有转向的基础上，加入轻微的车道居中修正。车道线清晰时，修正更明显；遇到障碍物时会让行。默认模型不支持此功能。',
+	'If you are driving at 20 mph (32 km/h) or below and have your blinker on, the car will plan a turn in that direction at the nearest drivable path. This prevents situations (like at red lights) where the car might plan the wrong turn direction.':
+		'车速不超过 20 英里/小时（32 公里/小时）且开启转向灯时，系统会沿最近可行驶的路径规划向灯光指示的方向转弯，以减少在红灯等情况下规划错转弯方向的情况。',
+	'Set the maximum speed for lane turn desires.': '设置允许规划转弯的最高车速。',
+	"Allow device to learn and adapt car's steering response time":
+		'让设备学习并适应车辆的转向响应时间。',
+	'Adjust the software delay when Live Learning Steer Delay is toggled off. The default software delay value is 0.2':
+		'关闭「实时学习转向延迟」时，手动调整软件延迟。默认值为 0.2。',
+	'Use a neural network for lateral control instead of the default torque controller.':
+		'使用神经网络进行横向控制，替代默认的扭矩控制器。',
+	"Virtually shift camera's perspective to move model's center to Left(+ values) or Right (- values)":
+		'虚拟偏移摄像头视角，使模型的中心向左（正值）或向右（负值）移动。',
+	'Use a multi-finger press on the infotainment screen to toggle MADS. This allows the use of full MADS functionality when enabled. Selecting a higher finger count may reduce accidental activations. Note: Setting this to Off will reset your MADS settings to default.':
+		'在中控屏上用多指按压来切换 MADS。启用后可使用完整的 MADS 功能。增加所需手指数可能减少误触。注意：设为「关闭」会将 MADS 设置恢复为默认值。',
+	'sunnypilot will not take over control of gas and brakes. Factory Toyota longitudinal control will be used.':
+		'sunnypilot 将不会接管加速和制动，车辆会继续使用原厂的 Toyota 纵向控制。',
+	'sunnypilot will allow some Toyota/Lexus cars to auto resume during stop and go traffic. This feature is only applicable to certain models that are able to use longitudinal control. This is an alpha feature. Use at your own risk.':
+		'sunnypilot 可让部分 Toyota/Lexus 车型在走走停停的路况下自动恢复行驶。仅适用于支持纵向控制的部分车型。此功能处于 Alpha 阶段，使用风险由驾驶员自行承担。',
+	'Enable smoother longitudinal control for TSS2 vehicles. Uses a custom speed-dependent integral gain curve for smoother traffic driving.':
+		'为 TSS2 车型启用更平顺的纵向控制。通过随车速变化的自定义积分增益曲线，改善车流中的行驶平顺性。',
+	'Remain Active': '保持启用',
+	Pause: '暂停',
+	Disengage: '退出驾驶辅助',
+	Nudge: '轻推方向盘确认',
+	Nudgeless: '无需轻推方向盘',
+	Aggressive: '激进',
+	Standard: '标准',
+	Relaxed: '舒缓',
+	Information: '信息提示',
+	Warning: '警告',
+	Assist: '辅助控制',
+	'Car State Only': '仅使用车辆数据',
+	'Map Data Only': '仅使用地图数据',
+	'Car State Priority': '车辆数据优先',
+	'Map Data Priority': '地图数据优先',
+	Combined: '结合车辆与地图数据',
+	Fixed: '固定值',
+	Percentage: '百分比',
+	Distance: '距离',
+	Speed: '速度',
+	Time: '时间',
+	All: '全部',
+	Bottom: '底部',
+	Right: '右侧',
+	'Right & Bottom': '右侧和底部',
+	Dynamic: '动态',
+	Predictive: '预测',
+	General: '常规',
+	Updates: '更新',
+	Camera: '摄像头',
+	'Developer UI': '开发者界面',
+	'30h (Default)': '30 小时（默认）',
+	'{count} hours': '{count} 小时',
+	'{count} model': '{count} 个模型',
+	'{count} models': '{count} 个模型',
+	'You are about to push {count} setting to {device}.': '即将向 {device} 推送 {count} 项设置。',
+	'You are about to push {count} settings to {device}.': '即将向 {device} 推送 {count} 项设置。',
+	'Hyundai / Kia / Genesis Settings': '现代 / 起亚 / 捷尼赛思设置',
+	'Subaru Settings': '斯巴鲁设置',
+	'Tesla Settings': '特斯拉设置',
+	'Toyota / Lexus Settings': '丰田 / 雷克萨斯设置'
 };
 const en: Record<string, string> = {
 	address: 'Enter a private IP address or a .local hostname.',
@@ -735,17 +881,24 @@ export function settingTitle(key: string, text: string) {
 	return locale.language === 'zh' ? (settingTitles[key] ?? t(text)) : text;
 }
 
-const displayDurationSettings = new Set([
+const durationSettings = new Set([
 	'OnroadScreenOffTimer',
 	'InteractivityTimeout',
-	'ScreenSaverTimeout'
+	'ScreenSaverTimeout',
+	'MaxTimeOffroad'
 ]);
 
 export function settingOptionLabel(key: string, label: string) {
-	if (locale.language === 'zh' && displayDurationSettings.has(key)) {
-		const duration = /^(\d+)\s*([sm])$/.exec(label);
+	if (locale.language === 'zh' && durationSettings.has(key)) {
+		const duration = /^(\d+)\s*([smh])$/.exec(label);
 		if (duration?.[1]) {
-			return t(duration[2] === 's' ? '{count} seconds' : '{count} minutes', {
+			const unit =
+				duration[2] === 'h'
+					? '{count} hours'
+					: duration[2] === 'm'
+						? '{count} minutes'
+						: '{count} seconds';
+			return t(unit, {
 				count: duration[1]
 			});
 		}
