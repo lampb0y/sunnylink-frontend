@@ -122,16 +122,15 @@ export class DeviceError extends Error {
 	}
 }
 
-export async function request<T>(
+export async function requestResponse(
 	peer: Pick<Peer, 'origin' | 'token'>,
 	path: string,
-	options: { method?: string; body?: unknown; signal?: AbortSignal } = {}
-): Promise<T> {
+	options: { method?: string; body?: unknown; signal: AbortSignal }
+): Promise<Response> {
 	const { method = 'GET', body, signal } = options;
 	const headers = new Headers();
 	if (peer.token) headers.set('Authorization', 'Bearer ' + peer.token);
 	if (body !== undefined) headers.set('Content-Type', 'application/json');
-	const timeout = AbortSignal.timeout(6500);
 	const response = await fetch(peer.origin + path, {
 		method,
 		headers,
@@ -139,10 +138,26 @@ export async function request<T>(
 		credentials: 'omit',
 		cache: 'no-store',
 		redirect: 'error',
-		signal: signal ? AbortSignal.any([signal, timeout]) : timeout
+		signal
+	});
+	if (!response.ok) {
+		const payload = await response.json().catch(() => null);
+		throw new DeviceError(payload?.error ?? 'device_error', response.status);
+	}
+	return response;
+}
+
+export async function request<T>(
+	peer: Pick<Peer, 'origin' | 'token'>,
+	path: string,
+	options: { method?: string; body?: unknown; signal?: AbortSignal } = {}
+): Promise<T> {
+	const timeout = AbortSignal.timeout(6500);
+	const response = await requestResponse(peer, path, {
+		...options,
+		signal: options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
 	});
 	const payload = await response.json().catch(() => null);
-	if (!response.ok) throw new DeviceError(payload?.error ?? 'device_error', response.status);
 	if (payload === null) throw new DeviceError('device_error', 502);
 	return payload as T;
 }

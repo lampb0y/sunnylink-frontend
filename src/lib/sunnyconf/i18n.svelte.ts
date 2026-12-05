@@ -14,6 +14,34 @@ const zh: Record<string, string> = {
 	Visuals: '视觉',
 	Display: '显示',
 	Maps: '地图',
+	'Drive recordings': '行车记录',
+	'Refresh recordings': '刷新行车记录',
+	'Loading recordings…': '正在加载行车记录…',
+	'No drive recordings found.': '未找到行车记录。',
+	'The device is indexing recordings. Refresh to see newly indexed trips.':
+		'设备正在整理行车记录，刷新后可查看新整理的行程。',
+	'This SunnyConf version does not provide the recordings API.':
+		'当前设备的 SunnyConf 版本不提供行车记录接口。',
+	'Could not load recordings. Check the device connection and try again.':
+		'无法加载行车记录，请检查设备连接后重试。',
+	'The device rejected the pairing credentials. Pair the device again.':
+		'设备拒绝了配对凭据，请重新配对。',
+	'Select a trip': '选择行程',
+	Trip: '行程',
+	Segment: '分段',
+	'Segment {number}': '第 {number} 段',
+	'Road (standard)': '道路（标清）',
+	'Road (HD)': '道路（高清）',
+	'Wide road (HD)': '广角道路（高清）',
+	'Driver (HD)': '驾驶员（高清）',
+	'Loading video…': '正在加载影像…',
+	'Video is unavailable for this segment and camera.': '该分段没有可用的机位影像。',
+	'Could not load video. Check the device connection and try again.':
+		'无法加载影像，请检查设备连接后重试。',
+	'This browser could not play this video. You can still download the MP4.':
+		'当前浏览器无法播放该影像，仍可下载 MP4 文件。',
+	'Retry video': '重新加载影像',
+	'Download MP4': '下载 MP4',
 	Vehicle: '车型',
 	Developer: '开发者',
 	Software: '软件',

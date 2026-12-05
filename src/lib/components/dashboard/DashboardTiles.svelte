@@ -10,6 +10,7 @@
 		Palette,
 		Map as MapIcon,
 		Car,
+		Video,
 		Wrench
 	} from 'lucide-svelte';
 
@@ -23,6 +24,7 @@
 		{ label: 'Cruise', icon: Wind, href: '/dashboard/settings/cruise' },
 		{ label: 'Visuals', icon: Palette, href: '/dashboard/settings/visuals' },
 		{ label: 'Maps', icon: MapIcon, href: '/dashboard/osm' },
+		{ label: 'Drive recordings', icon: Video, href: '/dashboard/drives' },
 		{ label: 'Vehicle', icon: Car, href: '/dashboard/settings/vehicle' },
 		{ label: 'Developer', icon: Wrench, href: '/dashboard/settings/developer' }
 	];

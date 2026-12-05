@@ -11,6 +11,7 @@
 	import {
 		Bot,
 		Car,
+		Video,
 		ChevronDown,
 		Gauge,
 		HardDrive,
@@ -85,7 +86,12 @@
 	// when there's no selection (typed URL, back-nav after clearing, etc.).
 	// /dashboard/devices, /dashboard/whats-new, /dashboard/preferences are the
 	// device-independent routes we never redirect away from.
-	const DEVICE_REQUIRED_PREFIXES = ['/dashboard/settings', '/dashboard/models', '/dashboard/osm'];
+	const DEVICE_REQUIRED_PREFIXES = [
+		'/dashboard/settings',
+		'/dashboard/models',
+		'/dashboard/osm',
+		'/dashboard/drives'
+	];
 	const isDeviceRequiredRoute = $derived(
 		pathname === '/dashboard' ||
 			DEVICE_REQUIRED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
@@ -224,6 +230,7 @@
 			'/dashboard/settings/software': 'Software',
 			'/dashboard/settings/developer': 'Developer',
 			'/dashboard/osm': 'Maps',
+			'/dashboard/drives': 'Drive recordings',
 			'/dashboard/preferences': 'Preferences',
 			'/dashboard/whats-new': "What's new"
 		};
@@ -294,6 +301,7 @@
 							{ icon: Palette, label: 'Visuals', href: '/dashboard/settings/visuals' },
 							{ icon: Monitor, label: 'Display', href: '/dashboard/settings/display' },
 							{ icon: MapIcon, label: 'Maps', href: '/dashboard/osm' },
+							{ icon: Video, label: 'Drive recordings', href: '/dashboard/drives' },
 							{ icon: Car, label: 'Vehicle', href: '/dashboard/settings/vehicle' },
 							{ icon: Package, label: 'Software', href: '/dashboard/settings/software' },
 							{ icon: Wrench, label: 'Developer', href: '/dashboard/settings/developer' }
